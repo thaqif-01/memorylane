@@ -1,0 +1,159 @@
+"use client";
+
+import { Check, Copy, Download, ExternalLink } from "lucide-react";
+import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
+import { useRef, useState } from "react";
+import { LogoMark } from "@/components/layout/logo";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { DemoNotice } from "@/components/ui/demo-badge";
+import { useDemoState } from "@/lib/demo-store";
+import { downloadBlob, slugify } from "@/lib/download";
+import { formatEventDate } from "@/lib/format";
+import { Feedback, PageHeader, Panel } from "./admin-ui";
+
+const COLOURS = [
+  { name: "Charcoal", value: "#26231F" },
+  { name: "Champagne", value: "#8A6C3A" },
+  { name: "Sage", value: "#56664A" },
+];
+
+const SIZES = [512, 1024, 2048];
+
+export function QrPanel() {
+  const { event } = useDemoState();
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [colour, setColour] = useState(COLOURS[0].value);
+  const [size, setSize] = useState(1024);
+  const [copied, setCopied] = useState(false);
+  const [feedback, setFeedback] = useState<{ tone: "success" | "error"; message: string } | null>(null);
+
+  // The dashboard renders only in the browser, so window is available here.
+  const url = `${window.location.origin}/event/demo`;
+
+  function download() {
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      setFeedback({ tone: "error", message: "The QR code isn't ready yet. Please try again." });
+      return;
+    }
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        setFeedback({ tone: "error", message: "Your browser couldn't create the image. Please try again." });
+        return;
+      }
+      downloadBlob(blob, `memorylane-qr-${slugify(event.name) || "event"}-${size}px.png`);
+      setFeedback({ tone: "success", message: `QR code saved as a ${size}×${size} PNG.` });
+    }, "image/png");
+  }
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setFeedback({ tone: "error", message: "Couldn't copy automatically. Select the link and copy it manually." });
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <PageHeader eyebrow="Share with guests" title="QR Code">
+        Print it on table cards, welcome signs or the back of the menu. Guests scan it and land on your invitation.
+      </PageHeader>
+
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
+        <Panel title="Preview">
+          {/* Table-card style preview */}
+          <div className="mx-auto max-w-sm rounded-2xl border border-line bg-white px-6 py-8 text-center shadow-soft">
+            <LogoMark className="mx-auto size-7 text-charcoal" />
+            <p className="mt-4 text-xs uppercase tracking-[0.22em] text-champagne-deep">Share your memories</p>
+            <p className="mt-2 font-serif text-2xl leading-tight text-charcoal">{event.name}</p>
+            <p className="mt-1 text-xs text-muted">{formatEventDate(event.date)}</p>
+            <div className="mx-auto mt-6 w-full max-w-60 rounded-xl border border-line p-3">
+              <QRCodeSVG value={url} size={512} level="M" fgColor={colour} bgColor="#FFFFFF" marginSize={1} title={`QR code linking to ${url}`} className="h-auto w-full" />
+            </div>
+            <p className="mt-5 text-sm text-ink">Scan with your phone camera</p>
+            <p className="mt-1 break-all text-xs text-muted">{url.replace(/^https?:\/\//, "")}</p>
+          </div>
+        </Panel>
+
+        <div className="space-y-6">
+          <Panel title="Download">
+            <div className="space-y-6">
+              <fieldset>
+                <legend className="text-sm font-medium text-charcoal">Colour</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {COLOURS.map((c) => (
+                    <button
+                      key={c.value}
+                      type="button"
+                      aria-pressed={colour === c.value}
+                      onClick={() => setColour(c.value)}
+                      className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm ${
+                        colour === c.value ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                      }`}
+                    >
+                      <span className="size-4 rounded-full" style={{ background: c.value }} aria-hidden />
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend className="text-sm font-medium text-charcoal">Image size</legend>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {SIZES.map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      aria-pressed={size === s}
+                      onClick={() => setSize(s)}
+                      className={`h-10 rounded-full border px-4 text-sm ${
+                        size === s ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                      }`}
+                    >
+                      {s} px
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-2 text-xs text-muted">1024 px prints sharply up to about 9 cm wide.</p>
+              </fieldset>
+              <Button onClick={download}>
+                <Download className="size-4" aria-hidden /> Download QR image
+              </Button>
+              {feedback && <Feedback tone={feedback.tone}>{feedback.message}</Feedback>}
+            </div>
+            {/* Off-screen canvas at the chosen export size. */}
+            <div className="hidden" aria-hidden>
+              <QRCodeCanvas ref={canvasRef} value={url} size={size} level="M" fgColor={colour} bgColor="#FFFFFF" marginSize={4} />
+            </div>
+          </Panel>
+
+          <Panel title="Event link">
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                readOnly
+                value={url}
+                aria-label="Guest invitation link"
+                onFocus={(e) => e.currentTarget.select()}
+                className="h-11 min-w-0 flex-1 rounded-full border border-line bg-white px-4 text-sm text-ink"
+              />
+              <Button variant="secondary" onClick={copy}>
+                {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+                {copied ? "Copied" : "Copy link"}
+              </Button>
+              <ButtonLink href="/event/demo" target="_blank" variant="ghost">
+                Open <ExternalLink className="size-4" aria-hidden />
+              </ButtonLink>
+            </div>
+            <DemoNotice className="mt-5">
+              In this prototype the QR code points to the sample event on whichever address you&apos;re viewing the
+              demo from. A real event would get its own short link.
+            </DemoNotice>
+          </Panel>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,218 @@
+"use client";
+
+import { Check, ExternalLink, RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { useId, useState, type FormEvent } from "react";
+import { InvitationPreviewCard } from "@/components/event/invitation-preview-card";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { demoActions, useDemoState } from "@/lib/demo-store";
+import { DEMO_EVENT } from "@/lib/mock-data";
+import { THEMES, THEME_LIST } from "@/lib/themes";
+import type { EventCategory, EventDetails } from "@/lib/types";
+import { Feedback, PageHeader, Panel, StatusPill } from "./admin-ui";
+
+type Draft = Pick<EventDetails, "name" | "welcomeMessage" | "category" | "date" | "venue">;
+
+const NAME_LIMIT = 80;
+const WELCOME_LIMIT = 240;
+
+const toDraft = (e: EventDetails): Draft => ({
+  name: e.name,
+  welcomeMessage: e.welcomeMessage,
+  category: e.category,
+  date: e.date,
+  venue: e.venue,
+});
+
+const inputClass =
+  "mt-2 w-full rounded-xl border border-line bg-white px-4 text-base text-charcoal focus:border-champagne focus:outline-none focus:ring-2 focus:ring-champagne/25";
+
+export function EventDetailsPanel() {
+  const { event } = useDemoState();
+  // The dashboard only renders after hydration, so this starts from saved data.
+  const [draft, setDraft] = useState<Draft>(() => toDraft(event));
+  const [errors, setErrors] = useState<Partial<Record<keyof Draft, string>>>({});
+  const [saved, setSaved] = useState(false);
+  const ids = { name: useId(), welcome: useId(), date: useId(), venue: useId() };
+
+  const dirty = JSON.stringify(draft) !== JSON.stringify(toDraft(event));
+
+  function set<K extends keyof Draft>(key: K, value: Draft[K]) {
+    setDraft((d) => ({ ...d, [key]: value }));
+    setSaved(false);
+    if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
+  }
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const next: typeof errors = {};
+    if (!draft.name.trim()) next.name = "Your event needs a name.";
+    if (draft.name.length > NAME_LIMIT) next.name = `Keep the name under ${NAME_LIMIT} characters.`;
+    if (!draft.welcomeMessage.trim()) next.welcomeMessage = "Add a short welcome for your guests.";
+    if (draft.welcomeMessage.length > WELCOME_LIMIT) next.welcomeMessage = `Keep the welcome under ${WELCOME_LIMIT} characters.`;
+    if (!draft.date) next.date = "Choose the event date.";
+    if (!draft.venue.trim()) next.venue = "Add a venue.";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+
+    demoActions.updateEvent({
+      ...draft,
+      name: draft.name.trim(),
+      welcomeMessage: draft.welcomeMessage.trim(),
+      venue: draft.venue.trim(),
+      // Each category has its own placeholder cover until custom covers exist.
+      coverImage: THEMES[draft.category].preview.cover,
+    });
+    setSaved(true);
+  }
+
+  function restoreDefaults() {
+    setDraft(toDraft(DEMO_EVENT));
+    setErrors({});
+    setSaved(false);
+  }
+
+  const previewTheme = THEMES[draft.category];
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Event management"
+        title="Event Details"
+        actions={
+          <ButtonLink href="/event/demo" target="_blank" variant="secondary">
+            View guest page <ExternalLink className="size-4" aria-hidden />
+          </ButtonLink>
+        }
+      >
+        Changes you save appear on the guest invitation, upload page and album straight away.
+      </PageHeader>
+
+      <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
+        <div className="space-y-6">
+          <Panel title="Guest submissions">
+            <div className="space-y-4">
+              <StatusPill open={event.submissionsOpen} />
+              <Switch
+                id="event-submissions"
+                label="Accept new memories"
+                description="Applies immediately. When closed, guests can still view the album but can't upload."
+                checked={event.submissionsOpen}
+                onChange={(open) => demoActions.updateEvent({ submissionsOpen: open })}
+              />
+            </div>
+          </Panel>
+
+          <Panel title="Invitation">
+            <form onSubmit={onSubmit} noValidate className="space-y-6">
+              <Field id={ids.name} label="Event name" error={errors.name} counter={`${draft.name.length}/${NAME_LIMIT}`}>
+                <input id={ids.name} value={draft.name} onChange={(e) => set("name", e.target.value)} className={`${inputClass} h-12`} aria-invalid={Boolean(errors.name)} />
+              </Field>
+
+              <Field id={ids.welcome} label="Welcome message" error={errors.welcomeMessage} counter={`${draft.welcomeMessage.length}/${WELCOME_LIMIT}`}>
+                <textarea
+                  id={ids.welcome}
+                  rows={3}
+                  value={draft.welcomeMessage}
+                  onChange={(e) => set("welcomeMessage", e.target.value)}
+                  className={`${inputClass} resize-none py-3 leading-relaxed`}
+                  aria-invalid={Boolean(errors.welcomeMessage)}
+                />
+              </Field>
+
+              <div className="grid gap-6 sm:grid-cols-2">
+                <Field id={ids.date} label="Date" error={errors.date}>
+                  <input id={ids.date} type="date" value={draft.date} onChange={(e) => set("date", e.target.value)} className={`${inputClass} h-12`} />
+                </Field>
+                <Field id={ids.venue} label="Venue" error={errors.venue}>
+                  <input id={ids.venue} value={draft.venue} onChange={(e) => set("venue", e.target.value)} className={`${inputClass} h-12`} />
+                </Field>
+              </div>
+
+              <fieldset>
+                <legend className="text-sm font-medium text-charcoal">Event category</legend>
+                <p className="mt-1 text-sm text-muted">Sets the visual theme guests see.</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {THEME_LIST.map((theme) => {
+                    const active = draft.category === theme.category;
+                    return (
+                      <label
+                        key={theme.category}
+                        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors ${
+                          active ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="category"
+                          value={theme.category}
+                          checked={active}
+                          onChange={() => set("category", theme.category as EventCategory)}
+                          className="mt-1 accent-charcoal"
+                        />
+                        <span>
+                          <span className="block text-sm font-medium text-charcoal">{theme.label}</span>
+                          <span className="mt-0.5 block text-xs leading-relaxed text-muted">{theme.summary}</span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              {saved && !dirty && (
+                <Feedback tone="success">
+                  Saved. <Link href="/event/demo" target="_blank" className="underline">Open the guest page</Link> to see your changes.
+                </Feedback>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2 border-t border-line pt-5">
+                <Button type="submit" disabled={!dirty}>
+                  <Check className="size-4" aria-hidden /> Save changes
+                </Button>
+                <Button variant="ghost" disabled={!dirty} onClick={() => { setDraft(toDraft(event)); setErrors({}); }}>
+                  Discard
+                </Button>
+                <Button variant="ghost" className="sm:ml-auto" onClick={restoreDefaults}>
+                  <RotateCcw className="size-4" aria-hidden /> Restore demo text
+                </Button>
+              </div>
+            </form>
+          </Panel>
+        </div>
+
+        <div className="xl:sticky xl:top-10 xl:self-start">
+          <Panel title="Live preview" description={dirty ? "Showing unsaved changes." : "Matches the guest page."}>
+            <InvitationPreviewCard
+              theme={previewTheme}
+              content={{ ...draft, cover: previewTheme.preview.cover }}
+            />
+            <Link href={`/themes/${previewTheme.slug}`} target="_blank" className="mt-4 inline-flex items-center gap-1 text-sm text-champagne-deep hover:underline">
+              Full {previewTheme.label.toLowerCase()} theme preview <ExternalLink className="size-3.5" aria-hidden />
+            </Link>
+          </Panel>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Field({ id, label, error, counter, children }: { id: string; label: string; error?: string; counter?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between">
+        <label htmlFor={id} className="text-sm font-medium text-charcoal">
+          {label}
+        </label>
+        {counter && <span className="text-xs text-muted">{counter}</span>}
+      </div>
+      {children}
+      {error && (
+        <p role="alert" className="mt-1.5 text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

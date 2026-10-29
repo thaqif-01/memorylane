@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-ivory: #fbf8f2;
+  --color-paper: #f5f0e6;
+  --color-sand: #ede5d6;
+  --color-line: #e4dccb;
+  --color-charcoal: #26231f;
+  --color-ink: #3a3631;
+  --color-muted: #6e675d;
+  --color-champagne: #b8975e;
+  --color-champagne-deep: #8a6c3a;
+  --color-champagne-soft: #efe4cf;
+  --color-sage: #8a9a7b;
+  --color-sage-deep: #56664a;
+  --color-sage-soft: #e4e9dc;
+  --color-danger: #a4372c;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --shadow-soft: 0 1px 2px rgb(38 35 31 / 0.04), 0 8px 24px -12px rgb(38 35 31 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(38 35 31 / 0.05), 0 18px 40px -18px rgb(38 35 31 / 0.25);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-fade-up: fade-up 0.5s ease-out both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-fun: var(--font-bricolage), var(--font-manrope), ui-sans-serif, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-champagne-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(26 24 21 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+dialog[open] {
+  animation: fade-up 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
