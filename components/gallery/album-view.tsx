@@ -3,7 +3,8 @@
 import { ArrowLeft, Camera, CheckCircle2, Download, ImageOff, Lock, MapPin, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { EvermoryEmblem, Logo } from "@/components/layout/logo";
+import { Logo } from "@/components/layout/logo";
+import { Botanical } from "@/components/ui/botanical";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { DemoBadge } from "@/components/ui/demo-badge";
 import { demoActions, useDemoState } from "@/lib/demo-store";
@@ -43,9 +44,12 @@ export function AlbumView() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-12 sm:px-8 sm:pt-16">
-        <section className="mx-auto max-w-2xl text-center">
-          <EvermoryEmblem className="mx-auto size-10 text-wine" />
+      <main className="relative mx-auto w-full max-w-7xl flex-1 overflow-x-clip px-4 pb-20 pt-12 sm:px-8 sm:pt-16">
+        {/* Rose sprays frame the album title like the opening page of a keepsake book. */}
+        <Botanical name="roseCornerSpray" className="absolute -left-10 top-0 hidden w-64 text-wine/40 lg:block" />
+        <Botanical name="roseCornerSpray" flip="x" className="absolute -right-10 top-0 hidden w-64 text-wine/40 lg:block" />
+        <section className="relative mx-auto max-w-2xl text-center">
+          <Botanical name="roseSprigDivider" className="mx-auto w-44 text-wine/75" />
           <h1 className="mt-4 font-serif text-[2.4rem] leading-tight sm:text-[3.4rem]">{event.name}</h1>
           <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-muted">
             <span className="font-bold text-wine">{formatEventDate(event.date)}</span>
@@ -103,8 +107,12 @@ export function AlbumView() {
             <MasonryGrid
               memories={shown}
               renderItem={(memory) => (
-                <MemoryCard memory={memory} onOpen={(m) => setOpenId(m.id)} highlighted={memory.id === lastAddedId}
+                <MemoryCard
+                  memory={memory}
+                  onOpen={(m) => setOpenId(m.id)}
+                  highlighted={memory.id === lastAddedId}
                   priority={memory.id === shown[0].id}
+                  index={shown.indexOf(memory)}
                 />
               )}
             />

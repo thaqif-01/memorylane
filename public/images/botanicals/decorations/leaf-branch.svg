@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 320" fill="none" stroke="#000" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Evermory botanical: slender vertical leaf branch for side accents. -->
+  <defs>
+    <g id="leaf">
+      <path d="M0 0C8-9 22-10 30 0C22 9 8 9 0 0Z" fill="#000" fill-opacity=".13"/>
+      <path d="M2 0C10-1 20-1 28 0" stroke-width=".8"/>
+    </g>
+  </defs>
+  <path d="M45 316c-5-66 7-126-1-186-6-50 6-90 2-124"/>
+  <use href="#leaf" transform="translate(45 292) rotate(-148) scale(.95)"/>
+  <use href="#leaf" transform="translate(46 266) rotate(-32) scale(.95)"/>
+  <use href="#leaf" transform="translate(47 238) rotate(-150) scale(.9)"/>
+  <use href="#leaf" transform="translate(48 210) rotate(-30) scale(.9)"/>
+  <use href="#leaf" transform="translate(47 182) rotate(-152) scale(.85)"/>
+  <use href="#leaf" transform="translate(45 154) rotate(-28) scale(.82)"/>
+  <use href="#leaf" transform="translate(43 126) rotate(-154) scale(.78)"/>
+  <use href="#leaf" transform="translate(44 98) rotate(-26) scale(.72)"/>
+  <use href="#leaf" transform="translate(46 72) rotate(-156) scale(.66)"/>
+  <use href="#leaf" transform="translate(47 48) rotate(-24) scale(.6)"/>
+  <use href="#leaf" transform="translate(46 26) rotate(-158) scale(.5)"/>
+  <use href="#leaf" transform="translate(46 8) rotate(-88) scale(.45)"/>
+</svg>

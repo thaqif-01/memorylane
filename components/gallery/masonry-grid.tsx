@@ -7,10 +7,10 @@ import type { Memory } from "@/lib/types";
 // stays left-to-right. One layout per breakpoint keeps it server-renderable
 // without measuring the window (hidden layouts don't load their images).
 const LAYOUTS = [
-  { columns: 1, className: "flex gap-4 sm:hidden" },
-  { columns: 2, className: "hidden gap-4 sm:flex lg:hidden" },
-  { columns: 3, className: "hidden gap-5 lg:flex xl:hidden" },
-  { columns: 4, className: "hidden gap-5 xl:flex" },
+  { columns: 1, className: "flex gap-6 sm:hidden" },
+  { columns: 2, className: "hidden gap-6 sm:flex lg:hidden" },
+  { columns: 3, className: "hidden gap-8 lg:flex xl:hidden" },
+  { columns: 4, className: "hidden gap-8 xl:flex" },
 ];
 
 function distribute(memories: Memory[], columns: number): Memory[][] {
@@ -31,7 +31,7 @@ export function MasonryGrid({ memories, renderItem }: { memories: Memory[]; rend
       {LAYOUTS.map((layout) => (
         <div key={layout.columns} className={layout.className}>
           {distribute(memories, layout.columns).map((column, i) => (
-            <ul key={i} className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
+            <ul key={i} className="flex min-w-0 flex-1 flex-col gap-6 lg:gap-8">
               {column.map((memory) => (
                 <li key={memory.id}>{renderItem(memory)}</li>
               ))}

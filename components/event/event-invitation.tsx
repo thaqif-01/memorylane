@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/layout/logo";
+import { Botanical } from "@/components/ui/botanical";
 import { formatEventDate } from "@/lib/format";
 import type { EventTheme } from "@/lib/themes";
 import type { ImageAsset } from "@/lib/types";
@@ -73,12 +74,21 @@ export function EventInvitation({
         </div>
       </div>
 
-      <main className="relative -mt-36 flex-1 px-4 pb-16 sm:-mt-44 sm:px-8">
+      <main className="relative -mt-36 flex-1 overflow-x-clip px-4 pb-16 sm:-mt-44 sm:px-8">
         {/* Arch-topped card: the brand motif, like a stationery cut-out. */}
         <section
           aria-labelledby="event-title"
-          className={`mx-auto max-w-xl rounded-t-full px-6 pb-10 pt-20 text-center sm:px-12 sm:pt-28 ${c.surface}`}
+          className={`relative mx-auto max-w-xl rounded-t-full px-6 pb-10 pt-20 text-center sm:px-12 sm:pt-28 ${c.surface}`}
         >
+          {theme.botanicals && (
+            <>
+              {/* Printed-invitation details: a fine inner border and rose sprays
+                  reaching in from outside the card, never over its content. */}
+              <div aria-hidden className="pointer-events-none absolute inset-2.5 rounded-t-full border border-wine/20" />
+              <Botanical name="roseCornerSpray" className="absolute -left-44 bottom-28 hidden w-56 text-wine/60 md:block" />
+              <Botanical name="roseCornerSpray" flip="x" className="absolute -right-44 bottom-28 hidden w-56 text-wine/60 md:block" />
+            </>
+          )}
           <ThemeOrnamentMark type={theme.ornament} className="mx-auto" />
           <p className={`mt-6 text-lg ${c.eyebrow}`}>{theme.invitationLabel}</p>
           <h1 id="event-title" className={`mt-2 text-[2.5rem] leading-[1.1] sm:text-[3.2rem] ${c.heading}`}>
@@ -115,6 +125,7 @@ export function EventInvitation({
               The hosts have closed new submissions. You can still browse the album.
             </p>
           )}
+          {theme.botanicals && <Botanical name="roseBloom" className="mx-auto mt-9 w-9 text-wine/60" />}
         </section>
 
         {children}

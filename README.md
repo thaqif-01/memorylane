@@ -37,6 +37,29 @@ Other scripts: `npm run lint`, `npm run build`, `npm start` (serves the producti
 | Logo | `components/layout/logo.tsx`: `Logo` (emblem + wordmark), `Logo variant="compact"` (wordmark only), `EvermoryEmblem` (standalone E in an arch) |
 | Favicon | `app/icon.svg`, plus `app/apple-icon.png` for home-screen icons |
 | Motif | The arch: around the E emblem, the hero photo and the guest invitation card |
+| Botanicals | Fine-line rose and leaf artwork used as stationery-style decoration (see below) |
+
+## Botanical artwork
+
+Decorative florals are lightweight, single-colour SVG line drawings. The site
+uses each one as a CSS mask and paints it in the surrounding text colour, so the
+same file appears in wine on cream and in cream on burgundy.
+
+| Artwork | File in `public/images/botanicals/` | Used for |
+| --- | --- | --- |
+| Rose corner spray | `florals/rose-corner-spray.svg` | Hero corners, wedding feature, invitation card, closing section, sign-in photo |
+| Single rose bloom | `florals/rose-bloom.svg` | Small ornaments, list markers, footer |
+| Rose sprig divider | `decorations/rose-sprig-divider.svg` | Section dividers, invitation and upload headers, album title |
+| Leaf branch | `decorations/leaf-branch.svg` | Side accents |
+
+Use them through the reusable component in `components/ui/botanical.tsx`, for
+example `<Botanical name="roseSprigDivider" className="w-44 text-wine/70" />`.
+The `flip` prop mirrors a drawing for other corners. Every drawing is listed in
+`lib/botanical-assets.ts`.
+
+To replace one, save your own **single-colour** SVG or transparent PNG at the
+same path. For a full-colour illustration, set its `mode` to `"image"` in
+`lib/botanical-assets.ts` so it is shown as-is instead of being recoloured.
 
 ## Routes
 
@@ -86,6 +109,7 @@ by saving your photo **at the same path with the same aspect ratio**:
 | # | What | Path in `public/images/` | Ratio |
 | --- | --- | --- | --- |
 | 1 | Homepage wedding hero | `wedding/home-hero-wedding.jpg` | 4:5 |
+| 1 | Hero detail photo (overlapping print) | `wedding/home-hero-detail.jpg` | 4:5 |
 | 2 | Wedding event cover | `wedding/wedding-cover.jpg` | 16:9 |
 | 2 | Wedding occasion card | `wedding/occasion-wedding.jpg` | 4:5 |
 | 3 | Wedding gallery samples (16) | `wedding/gallery/gallery-01-first-look.jpg` … `gallery-16-handwritten-note.jpg` | 4:5, 3:2 or 1:1 (named in `lib/image-assets.ts`) |

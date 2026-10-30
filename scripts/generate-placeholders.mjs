@@ -23,6 +23,7 @@ const SIZES = {
 const IMAGES = [
   // Homepage and wedding (the main product)
   ["wedding/home-hero-wedding.jpg", "4:5", "#3f1018", "#d9b9a4", ["#f6dccb", "#e7b3a4", "#fff3e6", "#8e3a46"], "#fff4ea"],
+  ["wedding/home-hero-detail.jpg", "4:5", "#f4e7dc", "#b98a86", ["#fff8f0", "#ecc6bd", "#d7a9a2"], null],
   ["wedding/wedding-cover.jpg", "16:9", "#f3e6d4", "#b98a86", ["#fff7ee", "#ecc9bd", "#d9aaa3", "#f6e3cf"], "#fffaf3"],
   ["wedding/occasion-wedding.jpg", "4:5", "#f2e5d2", "#a86a70", ["#fff8f0", "#eccbbf", "#c98f92"], "#fffaf3"],
 

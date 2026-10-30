@@ -10,15 +10,20 @@ interface MemoryCardProps {
   highlighted?: boolean;
   /** The first card is usually the largest visible image, so load it eagerly. */
   priority?: boolean;
+  /** Position in the album, used to vary the hand-placed tilt. */
+  index?: number;
 }
 
-// A scrapbook page rather than a data card: photo first, the guest's words in
-// italic serif, and only the name and heart underneath. No border; a soft
-// surface separates it from the cream page.
-export function MemoryCard({ memory, onOpen, highlighted, priority }: MemoryCardProps) {
+// Slight, varied tilts make the album read like prints placed in a scrapbook.
+// Phones keep cards straight so tapping stays easy.
+const TILTS = ["sm:-rotate-[0.8deg]", "sm:rotate-[0.6deg]", "sm:rotate-[1deg]", "sm:-rotate-[0.5deg]"];
+
+// A mounted print: the photo on a slim cream mat, the guest's words in italic
+// serif beneath it, and only the name and heart below that.
+export function MemoryCard({ memory, onOpen, highlighted, priority, index = 0 }: MemoryCardProps) {
   return (
     <article
-      className={`group overflow-hidden rounded-xl bg-card transition-shadow hover:shadow-soft ${
+      className={`group bg-card p-2.5 shadow-soft transition-transform duration-500 hover:rotate-0 ${TILTS[index % TILTS.length]} ${
         highlighted ? "ring-2 ring-wine ring-offset-4 ring-offset-ivory" : ""
       }`}
     >
@@ -34,12 +39,12 @@ export function MemoryCard({ memory, onOpen, highlighted, priority }: MemoryCard
           sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
           imageClassName="transition-transform duration-700 group-hover:scale-[1.02]"
         />
-        <p className="line-clamp-3 px-4 pt-4 font-serif text-[1.08rem] italic leading-snug text-burgundy">
+        <p className="line-clamp-4 px-2 pt-4 font-serif text-[1.1rem] italic leading-snug text-burgundy">
           &ldquo;{memory.caption}&rdquo;
         </p>
       </button>
-      <div className="flex items-center justify-between gap-3 px-4 pb-4 pt-3">
-        <p className="min-w-0 truncate text-[0.95rem] font-bold text-ink">{memory.guestName ?? "A guest"}</p>
+      <div className="flex items-center justify-between gap-3 px-2 pb-1.5 pt-3">
+        <p className="min-w-0 truncate text-xs uppercase tracking-[0.16em] text-muted">{memory.guestName ?? "A guest"}</p>
         <LikeButton memory={memory} />
       </div>
     </article>

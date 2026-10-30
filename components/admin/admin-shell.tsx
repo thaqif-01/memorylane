@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { EvermoryEmblem, Logo } from "@/components/layout/logo";
+import { Botanical } from "@/components/ui/botanical";
 import { demoActions, useDemoState, useHydrated } from "@/lib/demo-store";
 
 const NAV = [
@@ -87,6 +88,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         >
           <LogOut className="size-[1.1rem]" aria-hidden /> Sign Out
         </button>
+        <Botanical name="roseSprigDivider" className="mx-auto mt-4 w-36 text-cream/45" />
         <p className="mt-4 border-t border-cream/15 pt-4 text-sm leading-relaxed text-cream/75">
           Demo dashboard. Data lives in this browser and access is not secured.
         </p>

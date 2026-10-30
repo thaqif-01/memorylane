@@ -49,7 +49,7 @@ async function ThemePreview({ params }: { params: PageProps<"/themes/[slug]">["p
             <li key={sample.image.src} className={`overflow-hidden ${theme.classes.radius} ${theme.classes.surface}`}>
               <MemoryImage image={{ ...sample.image, width: 4, height: 5 }} sizes="(min-width: 640px) 30vw, 92vw" />
               <div className="p-4">
-                <p className={theme.ornament === "emblem" ? "font-serif text-lg italic leading-snug" : "leading-snug"}>
+                <p className={theme.ornament === "botanical" ? "font-serif text-lg italic leading-snug" : "leading-snug"}>
                   &ldquo;{sample.caption}&rdquo;
                 </p>
                 <p className={`mt-2 text-sm font-bold ${theme.classes.muted}`}>{sample.guestName}</p>

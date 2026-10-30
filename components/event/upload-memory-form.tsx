@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type DragEvent, type FormEvent } from "react";
 import { EvermoryEmblem } from "@/components/layout/logo";
+import { Botanical } from "@/components/ui/botanical";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { DemoBadge, DemoNotice } from "@/components/ui/demo-badge";
 import { demoActions, useDemoState } from "@/lib/demo-store";
@@ -138,6 +139,7 @@ export function UploadMemoryForm() {
             {status === "success" ? "Thank you for sharing" : "Share your memory"}
           </h1>
           <p className="mt-3 text-muted">{formatEventDate(event.date)}</p>
+          <Botanical name="roseSprigDivider" className="mx-auto mt-6 w-40 text-wine/70" />
         </div>
 
         {!event.submissionsOpen && status !== "success" ? (

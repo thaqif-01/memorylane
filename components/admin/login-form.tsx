@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { Logo } from "@/components/layout/logo";
+import { Botanical } from "@/components/ui/botanical";
 import { Button } from "@/components/ui/button";
 import { demoActions, useDemoState, useHydrated } from "@/lib/demo-store";
 import { galleryImages } from "@/lib/image-assets";
@@ -149,6 +150,7 @@ export function LoginForm() {
       <div className="relative hidden overflow-hidden bg-burgundy lg:block">
         <Image src={image.src} alt="" fill loading="eager" fetchPriority="high" sizes="55vw" className="object-cover opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-t from-burgundy/80 via-transparent to-transparent" />
+        <Botanical name="roseCornerSpray" className="absolute -left-6 -top-4 w-80 text-cream/45" />
         <figure className="absolute inset-x-12 bottom-12 max-w-md text-ivory">
           <blockquote className="font-serif text-3xl italic leading-snug">
             &ldquo;Table 7 before the chaos began. Thank you for seating all the cousins together.&rdquo;

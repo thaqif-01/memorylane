@@ -1,16 +1,10 @@
-import { EvermoryEmblem } from "@/components/layout/logo";
+import { Botanical } from "@/components/ui/botanical";
 import type { ThemeOrnament } from "@/lib/themes";
 
 // A small flourish above the event title that gives each theme its character.
 export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnament; className?: string }) {
-  if (type === "emblem") {
-    return (
-      <div className={`flex items-center justify-center gap-3 text-wine ${className}`} aria-hidden>
-        <span className="h-px w-12 bg-current opacity-40" />
-        <EvermoryEmblem className="size-7" />
-        <span className="h-px w-12 bg-current opacity-40" />
-      </div>
-    );
+  if (type === "botanical") {
+    return <Botanical name="roseSprigDivider" className={`w-44 text-wine/80 ${className}`} />;
   }
   if (type === "rule") {
     return (

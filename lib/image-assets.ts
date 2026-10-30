@@ -6,6 +6,7 @@
 // loads, so update them if a replacement uses a different ratio.
 //
 //   1. Homepage wedding hero ......... wedding/home-hero-wedding.jpg   (4:5)
+//      and its overlapping detail .... wedding/home-hero-detail.jpg    (4:5)
 //   2. Wedding event cover ........... wedding/wedding-cover.jpg       (16:9)
 //   3. Wedding gallery samples ....... wedding/gallery/*.jpg           (4:5, 3:2, 1:1)
 //   4. Corporate annual dinner ....... annual-dinner/*.jpg             (16:9 cover, 4:5 card)
@@ -19,11 +20,17 @@ const LANDSCAPE = { width: 1500, height: 1000 } as const; // 3:2
 const SQUARE = { width: 1200, height: 1200 } as const; // 1:1
 const WIDE = { width: 1920, height: 1080 } as const; // 16:9
 
-/** 1. Homepage hero. */
+/** 1. Homepage hero: the main photograph and a smaller overlapping detail shot. */
 export const homeHero: ImageAsset = {
   src: "/images/wedding/home-hero-wedding.jpg",
   ...PORTRAIT,
   alt: "A bride and groom laughing with their guests under warm evening lights",
+};
+
+export const homeHeroDetail: ImageAsset = {
+  src: "/images/wedding/home-hero-detail.jpg",
+  ...PORTRAIT,
+  alt: "A guest's photo of the bride's bouquet resting on a table",
 };
 
 /** 2 and 4 to 6. Event covers, used on the guest invitation page. */

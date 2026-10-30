@@ -5,7 +5,7 @@
 import { coverImages, galleryImages } from "./image-assets";
 import type { EventCategory, ImageAsset } from "./types";
 
-export type ThemeOrnament = "emblem" | "rule" | "confetti" | "dot";
+export type ThemeOrnament = "botanical" | "rule" | "confetti" | "dot";
 
 export interface EventTheme {
   category: EventCategory;
@@ -15,6 +15,8 @@ export interface EventTheme {
   ornament: ThemeOrnament;
   /** Line above the headline, e.g. "The wedding of". */
   invitationLabel: string;
+  /** Rose sprays and a stationery border around the invitation card. */
+  botanicals: boolean;
   /** Weddings lead with the couple's names; other events with the event title. */
   headline: "hosts" | "name";
   classes: {
@@ -48,9 +50,10 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     slug: "wedding",
     label: "Wedding",
     summary: "Burgundy and cream, romantic and invitation-like.",
-    ornament: "emblem",
+    ornament: "botanical",
     invitationLabel: "The wedding of",
     headline: "hosts",
+    botanicals: true,
     classes: {
       page: "bg-ivory text-ink",
       heading: "font-serif font-normal text-burgundy",
@@ -87,6 +90,7 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     ornament: "rule",
     invitationLabel: "You are invited to",
     headline: "name",
+    botanicals: false,
     classes: {
       page: "bg-burgundy text-cream",
       heading: "font-serif font-medium uppercase tracking-[0.04em] text-cream",
@@ -122,6 +126,7 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     ornament: "confetti",
     invitationLabel: "Come celebrate",
     headline: "name",
+    botanicals: false,
     classes: {
       page: "bg-[#fcf2e8] text-ink",
       heading: "font-serif font-semibold italic text-wine",
@@ -157,6 +162,7 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     ornament: "dot",
     invitationLabel: "Welcome to",
     headline: "name",
+    botanicals: true,
     classes: {
       page: "bg-[#f5f1eb] text-ink",
       heading: "font-serif font-normal text-burgundy",
