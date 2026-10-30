@@ -18,61 +18,60 @@ export function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-ivory/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm text-ink transition-colors hover:text-champagne-deep">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-[0.95rem] font-bold text-ink transition-colors hover:text-wine"
+            >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/admin/login" className="text-sm font-medium text-ink hover:text-charcoal">
+        <div className="hidden items-center gap-5 lg:flex">
+          <Link href="/admin/login" className="text-[0.95rem] font-bold text-ink transition-colors hover:text-wine">
             Sign In
           </Link>
-          <Link href="/event/demo" className={buttonClasses({ size: "sm" })}>
-            Try the demo
+          <Link href="/admin/login" className={buttonClasses({ size: "sm" })}>
+            Create Your Guestbook
           </Link>
         </div>
 
         <button
           type="button"
-          className="-mr-2 inline-flex size-10 items-center justify-center rounded-full text-charcoal hover:bg-charcoal/5 lg:hidden"
+          className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-burgundy hover:bg-burgundy/[0.06] lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
         </button>
       </div>
 
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-ivory px-5 pb-6 pt-2 lg:hidden">
           <ul className="divide-y divide-line">
-            {NAV_LINKS.map((link) => (
+            {[...NAV_LINKS, { href: "/themes", label: "Event Themes" }].map((link) => (
               <li key={link.href}>
-                <Link href={link.href} onClick={close} className="block py-3.5 font-serif text-xl text-charcoal">
+                <Link href={link.href} onClick={close} className="block py-3.5 font-serif text-xl text-burgundy">
                   {link.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/themes" onClick={close} className="block py-3.5 font-serif text-xl text-charcoal">
-                Theme Previews
-              </Link>
-            </li>
           </ul>
-          <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link href="/admin/login" onClick={close} className={buttonClasses()}>
+              Create Your Guestbook
+            </Link>
             <Link href="/admin/login" onClick={close} className={buttonClasses({ variant: "secondary" })}>
               Sign In
-            </Link>
-            <Link href="/event/demo" onClick={close} className={buttonClasses()}>
-              Try the demo
             </Link>
           </div>
         </nav>

@@ -3,7 +3,7 @@
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
 import { QRCodeCanvas, QRCodeSVG } from "qrcode.react";
 import { useRef, useState } from "react";
-import { LogoMark } from "@/components/layout/logo";
+import { EvermoryEmblem } from "@/components/layout/logo";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { DemoNotice } from "@/components/ui/demo-badge";
 import { useDemoState } from "@/lib/demo-store";
@@ -12,9 +12,9 @@ import { formatEventDate } from "@/lib/format";
 import { Feedback, PageHeader, Panel } from "./admin-ui";
 
 const COLOURS = [
-  { name: "Charcoal", value: "#26231F" },
-  { name: "Champagne", value: "#8A6C3A" },
-  { name: "Sage", value: "#56664A" },
+  { name: "Burgundy", value: "#3A000C" },
+  { name: "Wine", value: "#75162E" },
+  { name: "Black", value: "#111111" },
 ];
 
 const SIZES = [512, 1024, 2048];
@@ -41,7 +41,7 @@ export function QrPanel() {
         setFeedback({ tone: "error", message: "Your browser couldn't create the image. Please try again." });
         return;
       }
-      downloadBlob(blob, `memorylane-qr-${slugify(event.name) || "event"}-${size}px.png`);
+      downloadBlob(blob, `evermory-qr-${slugify(event.name) || "event"}-${size}px.png`);
       setFeedback({ tone: "success", message: `QR code saved as a ${size}×${size} PNG.` });
     }, "image/png");
   }
@@ -62,19 +62,19 @@ export function QrPanel() {
         Print it on table cards, welcome signs or the back of the menu. Guests scan it and land on your invitation.
       </PageHeader>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_1fr]">
+      <div className="grid gap-6 [&>*]:min-w-0 lg:grid-cols-[minmax(0,26rem)_1fr]">
         <Panel title="Preview">
           {/* Table-card style preview */}
-          <div className="mx-auto max-w-sm rounded-2xl border border-line bg-white px-6 py-8 text-center shadow-soft">
-            <LogoMark className="mx-auto size-7 text-charcoal" />
-            <p className="mt-4 text-xs uppercase tracking-[0.22em] text-champagne-deep">Share your memories</p>
-            <p className="mt-2 font-serif text-2xl leading-tight text-charcoal">{event.name}</p>
-            <p className="mt-1 text-xs text-muted">{formatEventDate(event.date)}</p>
+          <div className="mx-auto max-w-sm rounded-2xl border border-line bg-card px-6 py-8 text-center shadow-soft">
+            <EvermoryEmblem className="mx-auto size-9 text-wine" />
+            <p className="mt-4 font-serif text-lg italic text-wine">Share your memories</p>
+            <p className="mt-2 font-serif text-2xl leading-tight text-burgundy">{event.name}</p>
+            <p className="mt-1 text-sm text-muted">{formatEventDate(event.date)}</p>
             <div className="mx-auto mt-6 w-full max-w-60 rounded-xl border border-line p-3">
               <QRCodeSVG value={url} size={512} level="M" fgColor={colour} bgColor="#FFFFFF" marginSize={1} title={`QR code linking to ${url}`} className="h-auto w-full" />
             </div>
             <p className="mt-5 text-sm text-ink">Scan with your phone camera</p>
-            <p className="mt-1 break-all text-xs text-muted">{url.replace(/^https?:\/\//, "")}</p>
+            <p className="mt-1 break-all text-sm text-muted">{url.replace(/^https?:\/\//, "")}</p>
           </div>
         </Panel>
 
@@ -82,7 +82,7 @@ export function QrPanel() {
           <Panel title="Download">
             <div className="space-y-6">
               <fieldset>
-                <legend className="text-sm font-medium text-charcoal">Colour</legend>
+                <legend className="font-bold text-burgundy">Colour</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {COLOURS.map((c) => (
                     <button
@@ -90,8 +90,8 @@ export function QrPanel() {
                       type="button"
                       aria-pressed={colour === c.value}
                       onClick={() => setColour(c.value)}
-                      className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm ${
-                        colour === c.value ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                      className={`inline-flex h-11 items-center gap-2 rounded-lg border px-4 text-sm ${
+                        colour === c.value ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
                       }`}
                     >
                       <span className="size-4 rounded-full" style={{ background: c.value }} aria-hidden />
@@ -101,7 +101,7 @@ export function QrPanel() {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="text-sm font-medium text-charcoal">Image size</legend>
+                <legend className="font-bold text-burgundy">Image size</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {SIZES.map((s) => (
                     <button
@@ -109,15 +109,15 @@ export function QrPanel() {
                       type="button"
                       aria-pressed={size === s}
                       onClick={() => setSize(s)}
-                      className={`h-10 rounded-full border px-4 text-sm ${
-                        size === s ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                      className={`h-11 rounded-lg border px-4 text-sm ${
+                        size === s ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
                       }`}
                     >
                       {s} px
                     </button>
                   ))}
                 </div>
-                <p className="mt-2 text-xs text-muted">1024 px prints sharply up to about 9 cm wide.</p>
+                <p className="mt-2 text-sm text-muted">1024 px prints sharply up to about 9 cm wide.</p>
               </fieldset>
               <Button onClick={download}>
                 <Download className="size-4" aria-hidden /> Download QR image
@@ -137,7 +137,7 @@ export function QrPanel() {
                 value={url}
                 aria-label="Guest invitation link"
                 onFocus={(e) => e.currentTarget.select()}
-                className="h-11 min-w-0 flex-1 rounded-full border border-line bg-white px-4 text-sm text-ink"
+                className="h-11 min-w-0 flex-1 rounded-lg border border-line bg-card px-4 text-sm text-ink"
               />
               <Button variant="secondary" onClick={copy}>
                 {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}

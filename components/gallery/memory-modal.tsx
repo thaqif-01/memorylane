@@ -18,9 +18,20 @@ interface MemoryModalProps {
   /** Extra controls, e.g. organiser actions in the dashboard. */
   actions?: ReactNode;
   showLike?: boolean;
+  /** Organiser view adds upload time and moment; guests see just the memory. */
+  showDetails?: boolean;
 }
 
-export function MemoryModal({ memory, onClose, onPrev, onNext, position, actions, showLike = true }: MemoryModalProps) {
+export function MemoryModal({
+  memory,
+  onClose,
+  onPrev,
+  onNext,
+  position,
+  actions,
+  showLike = true,
+  showDetails = true,
+}: MemoryModalProps) {
   const isLocal = memory?.image.src.startsWith("data:") ?? false;
 
   return (
@@ -33,7 +44,7 @@ export function MemoryModal({ memory, onClose, onPrev, onNext, position, actions
             if (e.key === "ArrowRight" && onNext) onNext();
           }}
         >
-          <div className="relative flex items-center justify-center bg-[#1d1b18]">
+          <div className="relative flex items-center justify-center bg-[#1f0007]">
             <div
               className="relative w-full max-h-[62dvh] lg:max-h-[78dvh]"
               style={{ aspectRatio: `${memory.image.width} / ${memory.image.height}` }}
@@ -52,7 +63,7 @@ export function MemoryModal({ memory, onClose, onPrev, onNext, position, actions
                 type="button"
                 onClick={onPrev}
                 aria-label="Previous memory"
-                className="absolute left-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-charcoal shadow hover:bg-white"
+                className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-burgundy shadow hover:bg-white"
               >
                 <ChevronLeft className="size-5" />
               </button>
@@ -62,7 +73,7 @@ export function MemoryModal({ memory, onClose, onPrev, onNext, position, actions
                 type="button"
                 onClick={onNext}
                 aria-label="Next memory"
-                className="absolute right-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-charcoal shadow hover:bg-white"
+                className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-burgundy shadow hover:bg-white"
               >
                 <ChevronRight className="size-5" />
               </button>
@@ -70,14 +81,15 @@ export function MemoryModal({ memory, onClose, onPrev, onNext, position, actions
           </div>
           <div className="flex flex-col p-6">
             {position && (
-              <p className="text-xs uppercase tracking-[0.18em] text-muted">
+              <p className="text-sm text-muted">
                 {position.index + 1} of {position.total}
               </p>
             )}
-            <blockquote className="mt-3 font-serif text-2xl italic leading-snug text-charcoal">
+            <blockquote className="mt-3 font-serif text-2xl italic leading-snug text-burgundy">
               &ldquo;{memory.caption}&rdquo;
             </blockquote>
-            <p className="mt-5 font-medium text-ink">{memory.guestName ?? "Shared anonymously"}</p>
+            <p className="mt-5 font-bold text-ink">{memory.guestName ?? "Shared anonymously"}</p>
+            {showDetails && (
             <dl className="mt-4 space-y-2 text-sm text-muted">
               <div className="flex items-center gap-2">
                 <dt className="sr-only">Added</dt>
@@ -90,8 +102,9 @@ export function MemoryModal({ memory, onClose, onPrev, onNext, position, actions
                 <dd>{MOMENT_LABELS[memory.moment]}</dd>
               </div>
             </dl>
+            )}
             {memory.isGuestUpload && (
-              <p className="mt-4 rounded-lg bg-sage-soft px-3 py-2 text-xs text-sage-deep">
+              <p className="mt-4 rounded-lg bg-blush px-3 py-2 text-sm text-ink">
                 Added during this demo session. Stored only in this browser.
               </p>
             )}

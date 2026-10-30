@@ -6,11 +6,13 @@ interface MemoryImageProps {
   sizes: string;
   className?: string;
   imageClassName?: string;
-  preload?: boolean;
+  /** For the main above-the-fold image: load eagerly at high priority. */
+  priority?: boolean;
 }
 
-// Reserves the photo's exact aspect ratio before it loads so the grid never jumps.
-export function MemoryImage({ image, sizes, className = "", imageClassName = "", preload }: MemoryImageProps) {
+// Reusable photo frame. It reserves the photo's exact aspect ratio before the
+// image loads (no layout shift) and crops with object-cover (never stretches).
+export function MemoryImage({ image, sizes, className = "", imageClassName = "", priority }: MemoryImageProps) {
   const isLocalUpload = image.src.startsWith("data:") || image.src.startsWith("blob:");
   return (
     <div
@@ -22,7 +24,8 @@ export function MemoryImage({ image, sizes, className = "", imageClassName = "",
         alt={image.alt}
         fill
         sizes={sizes}
-        preload={preload}
+        loading={priority ? "eager" : undefined}
+        fetchPriority={priority ? "high" : undefined}
         unoptimized={isLocalUpload}
         className={`object-cover ${imageClassName}`}
       />

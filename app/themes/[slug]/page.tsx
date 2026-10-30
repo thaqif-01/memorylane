@@ -49,10 +49,10 @@ async function ThemePreview({ params }: { params: PageProps<"/themes/[slug]">["p
             <li key={sample.image.src} className={`overflow-hidden ${theme.classes.radius} ${theme.classes.surface}`}>
               <MemoryImage image={{ ...sample.image, width: 4, height: 5 }} sizes="(min-width: 640px) 30vw, 92vw" />
               <div className="p-4">
-                <p className={theme.ornament === "floral" ? "font-serif text-lg italic leading-snug" : "text-[0.95rem] leading-snug"}>
+                <p className={theme.ornament === "emblem" ? "font-serif text-lg italic leading-snug" : "leading-snug"}>
                   &ldquo;{sample.caption}&rdquo;
                 </p>
-                <p className={`mt-2 text-xs uppercase tracking-[0.14em] ${theme.classes.muted}`}>{sample.guestName}</p>
+                <p className={`mt-2 text-sm font-bold ${theme.classes.muted}`}>{sample.guestName}</p>
               </div>
             </li>
           ))}
@@ -67,13 +67,13 @@ async function ThemePreview({ params }: { params: PageProps<"/themes/[slug]">["p
 
 function PreviewBar({ current }: { current: EventTheme }) {
   return (
-    <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 text-charcoal backdrop-blur">
+    <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 text-burgundy backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-center gap-3 text-sm">
-          <Link href="/themes" className="inline-flex items-center gap-1.5 text-ink hover:text-charcoal">
+          <Link href="/themes" className="inline-flex items-center gap-1.5 text-ink hover:text-burgundy">
             <ArrowLeft className="size-4" aria-hidden /> All themes
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-champagne-soft px-2.5 py-0.5 text-xs text-champagne-deep">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-blush px-2.5 py-0.5 text-sm text-wine">
             <Eye className="size-3.5" aria-hidden /> Theme preview
           </span>
         </div>
@@ -84,8 +84,8 @@ function PreviewBar({ current }: { current: EventTheme }) {
                 <Link
                   href={`/themes/${theme.slug}`}
                   aria-current={theme.slug === current.slug ? "page" : undefined}
-                  className={`block whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${
-                    theme.slug === current.slug ? "bg-charcoal text-ivory" : "text-ink hover:bg-charcoal/5"
+                  className={`block whitespace-nowrap rounded-lg px-3 py-2 text-sm ${
+                    theme.slug === current.slug ? "bg-burgundy text-ivory" : "text-ink hover:bg-burgundy/5"
                   }`}
                 >
                   {theme.label}

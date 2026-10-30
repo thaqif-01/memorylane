@@ -1,9 +1,16 @@
-// Central map of every image the prototype uses.
+// Central map of every image Evermory uses.
 //
-// To replace a placeholder, drop a new file at the same path in public/images
-// (keeping the aspect ratio listed beside it) or point `src` at a new file here.
-// Width and height are used to reserve space and avoid layout shift, so update
-// them if the replacement has a different ratio.
+// To replace a placeholder, save the real photo at the same path in
+// public/images with the same aspect ratio (noted beside each group), or point
+// `src` at a new file here. Width and height reserve space before the image
+// loads, so update them if a replacement uses a different ratio.
+//
+//   1. Homepage wedding hero ......... wedding/home-hero-wedding.jpg   (4:5)
+//   2. Wedding event cover ........... wedding/wedding-cover.jpg       (16:9)
+//   3. Wedding gallery samples ....... wedding/gallery/*.jpg           (4:5, 3:2, 1:1)
+//   4. Corporate annual dinner ....... annual-dinner/*.jpg             (16:9 cover, 4:5 card)
+//   5. Birthday celebration .......... birthday/*.jpg                  (16:9 cover, 4:5 card)
+//   6. Special event ................. special-events/*.jpg            (16:9 cover, 4:5 card)
 
 import type { ImageAsset } from "./types";
 
@@ -12,85 +19,91 @@ const LANDSCAPE = { width: 1500, height: 1000 } as const; // 3:2
 const SQUARE = { width: 1200, height: 1200 } as const; // 1:1
 const WIDE = { width: 1920, height: 1080 } as const; // 16:9
 
-export const brandingImages = {
-  heroReception: {
-    src: "/images/branding/hero-reception.jpg",
-    ...PORTRAIT,
-    alt: "Guests raising glasses beneath warm string lights at an evening reception",
-  },
-  finalCtaTablescape: {
-    src: "/images/branding/final-cta-tablescape.jpg",
-    ...WIDE,
-    alt: "A long candlelit dinner table set for celebration",
-  },
-  hostsOrganiser: {
-    src: "/images/branding/hosts-organiser.jpg",
-    ...LANDSCAPE,
-    alt: "An organiser reviewing guest photos on a laptop beside fresh flowers",
-  },
-} satisfies Record<string, ImageAsset>;
+/** 1. Homepage hero. */
+export const homeHero: ImageAsset = {
+  src: "/images/wedding/home-hero-wedding.jpg",
+  ...PORTRAIT,
+  alt: "A bride and groom laughing with their guests under warm evening lights",
+};
 
-export const occasionImages = {
-  wedding: {
-    src: "/images/wedding/occasion-wedding.jpg",
-    ...PORTRAIT,
-    alt: "Ivory florals and a bride's veil catching soft afternoon light",
-  },
-  annualDinner: {
-    src: "/images/annual-dinner/occasion-annual-dinner.jpg",
-    ...PORTRAIT,
-    alt: "A ballroom set for a corporate gala, lit in deep gold",
-  },
-  birthday: {
-    src: "/images/birthday/occasion-birthday.jpg",
-    ...PORTRAIT,
-    alt: "Colourful balloons and confetti over a birthday table",
-  },
-  specialEvents: {
-    src: "/images/special-events/occasion-special-events.jpg",
-    ...PORTRAIT,
-    alt: "Family and friends gathered in a bright, airy hall",
-  },
-} satisfies Record<string, ImageAsset>;
-
+/** 2 and 4 to 6. Event covers, used on the guest invitation page. */
 export const coverImages = {
   wedding: {
     src: "/images/wedding/wedding-cover.jpg",
     ...WIDE,
-    alt: "Aisyah and Daniel framed by a garden arch of ivory roses",
+    alt: "Aisyah and Daniel beneath a garden arch of blush and ivory roses",
   },
   annualDinner: {
     src: "/images/annual-dinner/annual-dinner-cover.jpg",
     ...WIDE,
-    alt: "A darkened ballroom with a gold-lit stage",
+    alt: "A ballroom set for a formal company dinner, lit in deep red",
   },
   birthday: {
     src: "/images/birthday/birthday-cover.jpg",
     ...WIDE,
-    alt: "Balloons, streamers and a party table in bright daylight",
+    alt: "Soft balloons and a celebration table in warm afternoon light",
   },
   specialEvents: {
     src: "/images/special-events/special-events-cover.jpg",
     ...WIDE,
-    alt: "A long communal table in a light-filled hall",
+    alt: "Family and friends gathered around a long table in a bright hall",
   },
 } satisfies Record<string, ImageAsset>;
 
+/** Covers the organiser can choose from in Event Details. */
+export const COVER_OPTIONS: { key: keyof typeof coverImages; label: string }[] = [
+  { key: "wedding", label: "Garden wedding" },
+  { key: "annualDinner", label: "Ballroom dinner" },
+  { key: "birthday", label: "Birthday table" },
+  { key: "specialEvents", label: "Family gathering" },
+];
+
+/** Occasion cards on the homepage. */
+export const occasionImages = {
+  wedding: {
+    src: "/images/wedding/occasion-wedding.jpg",
+    ...PORTRAIT,
+    alt: "A bride's veil and bouquet in soft afternoon light",
+  },
+  annualDinner: {
+    src: "/images/annual-dinner/occasion-annual-dinner.jpg",
+    ...PORTRAIT,
+    alt: "Guests in evening wear at a company gala",
+  },
+  birthday: {
+    src: "/images/birthday/occasion-birthday.jpg",
+    ...PORTRAIT,
+    alt: "A birthday cake with candles surrounded by friends",
+  },
+  specialEvents: {
+    src: "/images/special-events/occasion-special-events.jpg",
+    ...PORTRAIT,
+    alt: "Three generations of a family sharing a meal",
+  },
+} satisfies Record<string, ImageAsset>;
+
+/** 3. Aisyah & Daniel's sample wedding album. */
+const gallery = (file: string, size: { width: number; height: number }, alt: string): ImageAsset => ({
+  src: `/images/wedding/gallery/${file}`,
+  ...size,
+  alt,
+});
+
 export const galleryImages = {
-  firstLook: { src: "/images/gallery/gallery-01-first-look.jpg", ...PORTRAIT, alt: "Daniel turning to see Aisyah for the first time" },
-  ceremonyAisle: { src: "/images/gallery/gallery-02-ceremony-aisle.jpg", ...LANDSCAPE, alt: "Guests lining the garden aisle during the ceremony" },
-  ringExchange: { src: "/images/gallery/gallery-03-ring-exchange.jpg", ...SQUARE, alt: "Close-up of the ring exchange" },
-  familyPortrait: { src: "/images/gallery/gallery-04-family-portrait.jpg", ...LANDSCAPE, alt: "Both families together on the lawn" },
-  grandparents: { src: "/images/gallery/gallery-05-grandparents.jpg", ...PORTRAIT, alt: "Aisyah's grandparents sharing a quiet moment" },
-  gardenFlorals: { src: "/images/gallery/gallery-06-garden-florals.jpg", ...PORTRAIT, alt: "Garden roses and baby's breath along the pergola" },
-  candlelitTable: { src: "/images/gallery/gallery-07-candlelit-table.jpg", ...LANDSCAPE, alt: "Candlelit reception tables before dinner" },
-  firstDance: { src: "/images/gallery/gallery-08-first-dance.jpg", ...PORTRAIT, alt: "The couple's first dance under warm lights" },
-  cakeCutting: { src: "/images/gallery/gallery-09-cake-cutting.jpg", ...SQUARE, alt: "Cutting the three-tier wedding cake" },
-  friendsLaughing: { src: "/images/gallery/gallery-10-friends-laughing.jpg", ...LANDSCAPE, alt: "University friends laughing at their table" },
-  sparklerExit: { src: "/images/gallery/gallery-11-sparkler-exit.jpg", ...PORTRAIT, alt: "A tunnel of sparklers for the send-off" },
-  bouquetDetail: { src: "/images/gallery/gallery-12-bouquet-detail.jpg", ...SQUARE, alt: "Detail of the blush and ivory bouquet" },
-  kompangArrival: { src: "/images/gallery/gallery-13-kompang-arrival.jpg", ...LANDSCAPE, alt: "The kompang troupe welcoming the couple" },
-  littleGuests: { src: "/images/gallery/gallery-14-little-guests.jpg", ...PORTRAIT, alt: "Two flower girls sharing a secret" },
-  goldenHour: { src: "/images/gallery/gallery-15-golden-hour.jpg", ...LANDSCAPE, alt: "The couple walking through the garden at golden hour" },
-  handwrittenNote: { src: "/images/gallery/gallery-16-handwritten-note.jpg", ...PORTRAIT, alt: "A handwritten note left on the guest table" },
+  firstLook: gallery("gallery-01-first-look.jpg", PORTRAIT, "Daniel turning to see Aisyah for the first time"),
+  ceremonyAisle: gallery("gallery-02-ceremony-aisle.jpg", LANDSCAPE, "Guests lining the garden aisle during the ceremony"),
+  ringExchange: gallery("gallery-03-ring-exchange.jpg", SQUARE, "Close-up of the ring exchange"),
+  familyPortrait: gallery("gallery-04-family-portrait.jpg", LANDSCAPE, "Both families together on the lawn"),
+  grandparents: gallery("gallery-05-grandparents.jpg", PORTRAIT, "Aisyah's grandparents sharing a quiet moment"),
+  gardenFlorals: gallery("gallery-06-garden-florals.jpg", PORTRAIT, "Garden roses along the pergola"),
+  candlelitTable: gallery("gallery-07-candlelit-table.jpg", LANDSCAPE, "Candlelit reception tables before dinner"),
+  firstDance: gallery("gallery-08-first-dance.jpg", PORTRAIT, "The couple's first dance under warm lights"),
+  cakeCutting: gallery("gallery-09-cake-cutting.jpg", SQUARE, "Cutting the three-tier wedding cake"),
+  friendsLaughing: gallery("gallery-10-friends-laughing.jpg", LANDSCAPE, "University friends laughing at their table"),
+  sparklerExit: gallery("gallery-11-sparkler-exit.jpg", PORTRAIT, "A tunnel of sparklers for the send-off"),
+  bouquetDetail: gallery("gallery-12-bouquet-detail.jpg", SQUARE, "Detail of the blush and ivory bouquet"),
+  kompangArrival: gallery("gallery-13-kompang-arrival.jpg", LANDSCAPE, "The kompang troupe welcoming the couple"),
+  littleGuests: gallery("gallery-14-little-guests.jpg", PORTRAIT, "Two flower girls sharing a secret"),
+  goldenHour: gallery("gallery-15-golden-hour.jpg", LANDSCAPE, "The couple walking through the garden at golden hour"),
+  handwrittenNote: gallery("gallery-16-handwritten-note.jpg", PORTRAIT, "A handwritten note left on the guest table"),
 } satisfies Record<string, ImageAsset>;

@@ -1,10 +1,11 @@
-// Visual themes for the guest-facing event pages. Each theme reuses the same
-// page structure (components/event/EventInvitation.tsx) and only swaps styling.
+// Event-specific looks for the guest pages. These are variations inside the
+// Evermory brand (same logo, same type families), not separate brands. Every
+// theme reuses components/event/event-invitation.tsx; only styling changes.
 
 import { coverImages, galleryImages } from "./image-assets";
 import type { EventCategory, ImageAsset } from "./types";
 
-export type ThemeOrnament = "floral" | "rule" | "confetti" | "grid";
+export type ThemeOrnament = "emblem" | "rule" | "confetti" | "dot";
 
 export interface EventTheme {
   category: EventCategory;
@@ -12,6 +13,10 @@ export interface EventTheme {
   label: string;
   summary: string;
   ornament: ThemeOrnament;
+  /** Line above the headline, e.g. "The wedding of". */
+  invitationLabel: string;
+  /** Weddings lead with the couple's names; other events with the event title. */
+  headline: "hosts" | "name";
   classes: {
     page: string;
     heading: string;
@@ -25,7 +30,7 @@ export interface EventTheme {
     coverFade: string;
     radius: string;
   };
-  /** Content used only on the /themes preview pages. */
+  /** Sample content shown only on the /themes preview pages. */
   preview: {
     name: string;
     hosts: string;
@@ -42,19 +47,22 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     category: "wedding",
     slug: "wedding",
     label: "Wedding",
-    summary: "Elegant ivory, champagne and soft floral linework.",
-    ornament: "floral",
+    summary: "Burgundy and cream, romantic and invitation-like.",
+    ornament: "emblem",
+    invitationLabel: "The wedding of",
+    headline: "hosts",
     classes: {
-      page: "bg-ivory text-charcoal",
-      heading: "font-serif font-normal",
-      eyebrow: "font-sans text-xs uppercase tracking-[0.28em] text-champagne-deep",
+      page: "bg-ivory text-ink",
+      heading: "font-serif font-normal text-burgundy",
+      eyebrow: "font-serif italic text-wine",
       muted: "text-muted",
-      accent: "text-champagne-deep",
+      accent: "text-wine",
       rule: "border-line",
-      surface: "bg-white/70 border border-line",
-      primaryButton: "bg-charcoal text-ivory hover:bg-ink rounded-full",
-      secondaryButton: "border border-charcoal/20 text-charcoal hover:bg-white rounded-full",
-      coverFade: "from-ivory via-ivory/30 to-transparent",
+      // The shadow lifts the invitation card over the cover photo.
+      surface: "bg-card shadow-soft",
+      primaryButton: "bg-maroon text-cream hover:bg-burgundy rounded-lg",
+      secondaryButton: "border border-burgundy/70 bg-cream/40 text-burgundy hover:bg-cream rounded-lg",
+      coverFade: "from-ivory via-ivory/10 to-transparent",
       radius: "rounded-2xl",
     },
     preview: {
@@ -75,20 +83,22 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     category: "annual-dinner",
     slug: "annual-dinner",
     label: "Corporate Annual Dinner",
-    summary: "Sophisticated charcoal with muted gold and confident type.",
+    summary: "Dark burgundy, formal and composed.",
     ornament: "rule",
+    invitationLabel: "You are invited to",
+    headline: "name",
     classes: {
-      page: "bg-[#161514] text-[#F2EDE3]",
-      heading: "font-serif font-medium uppercase tracking-[0.06em]",
-      eyebrow: "font-sans text-xs uppercase tracking-[0.32em] text-[#C2A56E]",
-      muted: "text-[#A9A194]",
-      accent: "text-[#C2A56E]",
-      rule: "border-white/12",
-      surface: "bg-white/[0.04] border border-white/10",
-      primaryButton: "bg-[#C2A56E] text-[#161514] hover:bg-[#D3B984] rounded-sm",
-      secondaryButton: "border border-white/25 text-[#F2EDE3] hover:bg-white/5 rounded-sm",
-      coverFade: "from-[#161514] via-[#161514]/40 to-transparent",
-      radius: "rounded-sm",
+      page: "bg-burgundy text-cream",
+      heading: "font-serif font-medium uppercase tracking-[0.04em] text-cream",
+      eyebrow: "font-sans text-sm font-bold uppercase tracking-[0.12em] text-[#D8C2A0]",
+      muted: "text-cream/80",
+      accent: "text-[#D8C2A0]",
+      rule: "border-cream/15",
+      surface: "bg-[#4a0613] border border-cream/10",
+      primaryButton: "bg-cream text-burgundy hover:bg-ivory rounded-md",
+      secondaryButton: "border border-cream/45 text-cream hover:bg-cream/10 rounded-md",
+      coverFade: "from-burgundy via-burgundy/30 to-transparent",
+      radius: "rounded-md",
     },
     preview: {
       name: "Halcyon Group Annual Dinner 2026",
@@ -108,19 +118,21 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     category: "birthday",
     slug: "birthday",
     label: "Birthday",
-    summary: "Joyful, colourful and modern, with playful confetti accents.",
+    summary: "Warm cream with soft celebratory colour.",
     ornament: "confetti",
+    invitationLabel: "Come celebrate",
+    headline: "name",
     classes: {
-      page: "bg-[#FFF8EF] text-[#2B2340]",
-      heading: "font-fun font-extrabold tracking-tight",
-      eyebrow: "font-fun text-sm font-semibold text-[#E5574F]",
-      muted: "text-[#6B6280]",
-      accent: "text-[#E5574F]",
-      rule: "border-[#2B2340]/10",
-      surface: "bg-white border-2 border-[#2B2340]/8",
-      primaryButton: "bg-[#E5574F] text-white hover:bg-[#D2463F] rounded-full",
-      secondaryButton: "border-2 border-[#2B2340] text-[#2B2340] hover:bg-[#FFD166] rounded-full",
-      coverFade: "from-[#FFF8EF] via-[#FFF8EF]/30 to-transparent",
+      page: "bg-[#fcf2e8] text-ink",
+      heading: "font-serif font-semibold italic text-wine",
+      eyebrow: "font-sans text-sm font-bold text-[#a8423c]",
+      muted: "text-muted",
+      accent: "text-[#a8423c]",
+      rule: "border-[#ecd3c4]",
+      surface: "bg-white border border-[#f0dbcf]",
+      primaryButton: "bg-wine text-cream hover:bg-maroon rounded-full",
+      secondaryButton: "border border-wine/60 bg-white/60 text-wine hover:bg-[#f8e3da] rounded-full",
+      coverFade: "from-[#fcf2e8] via-[#fcf2e8]/10 to-transparent",
       radius: "rounded-3xl",
     },
     preview: {
@@ -141,20 +153,22 @@ export const THEMES: Record<EventCategory, EventTheme> = {
     category: "special-event",
     slug: "special-event",
     label: "Special Event",
-    summary: "Neutral, flexible and contemporary for any gathering.",
-    ornament: "grid",
+    summary: "Neutral and modern, ready for any gathering.",
+    ornament: "dot",
+    invitationLabel: "Welcome to",
+    headline: "name",
     classes: {
-      page: "bg-[#F4F3F0] text-[#1F2321]",
-      heading: "font-sans font-semibold tracking-tight",
-      eyebrow: "font-sans text-xs font-medium uppercase tracking-[0.2em] text-sage-deep",
-      muted: "text-[#5F6662]",
-      accent: "text-sage-deep",
-      rule: "border-[#1F2321]/10",
-      surface: "bg-white border border-[#1F2321]/10",
-      primaryButton: "bg-[#1F2321] text-white hover:bg-black rounded-lg",
-      secondaryButton: "border border-[#1F2321]/25 text-[#1F2321] hover:bg-white rounded-lg",
-      coverFade: "from-[#F4F3F0] via-[#F4F3F0]/30 to-transparent",
-      radius: "rounded-xl",
+      page: "bg-[#f5f1eb] text-ink",
+      heading: "font-serif font-normal text-burgundy",
+      eyebrow: "font-sans text-sm font-bold text-wine",
+      muted: "text-muted",
+      accent: "text-wine",
+      rule: "border-[#ddd3c8]",
+      surface: "bg-white border border-[#e4dbd0]",
+      primaryButton: "bg-burgundy text-cream hover:bg-maroon rounded-md",
+      secondaryButton: "border border-burgundy/45 text-burgundy hover:bg-white rounded-md",
+      coverFade: "from-[#f5f1eb] via-[#f5f1eb]/10 to-transparent",
+      radius: "rounded-lg",
     },
     preview: {
       name: "The Lim Family Reunion",
@@ -180,7 +194,7 @@ export function themeBySlug(slug: string): EventTheme | undefined {
 
 export const CATEGORY_LABELS: Record<EventCategory, string> = {
   wedding: "Wedding",
-  "annual-dinner": "Annual dinner",
+  "annual-dinner": "Corporate annual dinner",
   birthday: "Birthday",
   "special-event": "Special event",
 };

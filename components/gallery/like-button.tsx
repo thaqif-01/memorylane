@@ -13,15 +13,15 @@ export function LikeButton({ memory, size = "sm" }: { memory: Memory; size?: "sm
       onClick={() => demoActions.toggleLike(memory.id)}
       aria-pressed={liked}
       aria-label={liked ? `Remove your heart (${memory.likes})` : `Send a heart (${memory.likes})`}
-      className={`inline-flex items-center gap-1.5 rounded-full border transition-colors ${
-        size === "md" ? "h-10 px-4 text-sm" : "h-8 px-3 text-xs"
+      className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border transition-colors ${
+        size === "md" ? "px-5 text-base" : "px-3.5 text-sm"
       } ${
         liked
-          ? "border-[#c4574f]/30 bg-[#c4574f]/10 text-[#a8443d]"
-          : "border-line bg-white text-ink hover:border-charcoal/25"
+          ? "border-wine/30 bg-blush text-wine"
+          : "border-line bg-card text-ink hover:border-wine/40 hover:text-wine active:bg-blush"
       }`}
     >
-      <Heart className={`${size === "md" ? "size-4" : "size-3.5"} ${liked ? "fill-current" : ""}`} aria-hidden />
+      <Heart className={`size-4 ${liked ? "fill-current" : ""}`} aria-hidden />
       <span className="tabular-nums">{memory.likes}</span>
     </button>
   );

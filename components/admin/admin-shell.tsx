@@ -1,10 +1,10 @@
 "use client";
 
-import { CalendarHeart, ExternalLink, FlaskConical, Images, LayoutDashboard, Loader2, LogOut, QrCode, Settings } from "lucide-react";
+import { CalendarHeart, ExternalLink, Images, LayoutDashboard, Loader2, LogOut, QrCode, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { Logo } from "@/components/layout/logo";
+import { EvermoryEmblem, Logo } from "@/components/layout/logo";
 import { demoActions, useDemoState, useHydrated } from "@/lib/demo-store";
 
 const NAV = [
@@ -30,8 +30,11 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   if (!hydrated || !adminSignedIn) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-paper text-sm text-muted" role="status">
-        <Loader2 className="mr-2 size-4 animate-spin" aria-hidden /> Checking your demo session…
+      <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-paper text-muted" role="status">
+        <EvermoryEmblem className="size-10 text-wine" />
+        <p className="flex items-center gap-2">
+          <Loader2 className="size-4 animate-spin" aria-hidden /> Opening your Evermory dashboard…
+        </p>
       </div>
     );
   }
@@ -44,29 +47,33 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
 
   return (
-    <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[16.5rem_1fr]">
+    <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[17rem_1fr]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line bg-ivory px-5 py-6 lg:flex">
-        <Logo />
-        <div className="mt-8 rounded-xl border border-line bg-white p-3.5">
-          <p className="text-[0.7rem] uppercase tracking-[0.18em] text-muted">Event</p>
-          <p className="mt-1 font-serif text-lg leading-tight text-charcoal">{event.name}</p>
-          <Link href="/event/demo" target="_blank" className="mt-2 inline-flex items-center gap-1 text-xs text-champagne-deep hover:underline">
-            View guest page <ExternalLink className="size-3" aria-hidden />
+      <aside className="sticky top-0 hidden h-dvh flex-col bg-burgundy px-5 py-7 text-cream lg:flex">
+        <Logo tone="light" />
+        <div className="mt-9 rounded-xl border border-cream/15 p-4">
+          <p className="text-sm text-cream/75">Your event</p>
+          <p className="mt-1 font-serif text-lg leading-snug text-cream">{event.name}</p>
+          <Link
+            href="/event/demo"
+            target="_blank"
+            className="mt-2 inline-flex items-center gap-1 text-sm text-cream/85 underline-offset-4 hover:text-cream hover:underline"
+          >
+            View guest page <ExternalLink className="size-3.5" aria-hidden />
           </Link>
         </div>
-        <nav aria-label="Dashboard" className="mt-6 flex-1">
+        <nav aria-label="Dashboard" className="mt-7 flex-1">
           <ul className="space-y-1">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                    isActive(item.href) ? "bg-charcoal text-ivory" : "text-ink hover:bg-charcoal/5"
+                  className={`flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-bold transition-colors ${
+                    isActive(item.href) ? "bg-wine text-cream" : "text-cream/85 hover:bg-cream/10 hover:text-cream"
                   }`}
                 >
-                  <item.icon className="size-4" aria-hidden />
+                  <item.icon className="size-[1.1rem]" aria-hidden />
                   {item.label}
                 </Link>
               </li>
@@ -76,37 +83,36 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={signOut}
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-ink transition-colors hover:bg-charcoal/5"
+          className="flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-bold text-cream/85 transition-colors hover:bg-cream/10 hover:text-cream"
         >
-          <LogOut className="size-4" aria-hidden /> Sign Out
+          <LogOut className="size-[1.1rem]" aria-hidden /> Sign Out
         </button>
-        <p className="mt-4 flex items-start gap-2 border-t border-line pt-4 text-xs leading-relaxed text-muted">
-          <FlaskConical className="mt-0.5 size-3.5 shrink-0 text-champagne-deep" aria-hidden />
+        <p className="mt-4 border-t border-cream/15 pt-4 text-sm leading-relaxed text-cream/75">
           Demo dashboard. Data lives in this browser and access is not secured.
         </p>
       </aside>
 
-      {/* Mobile and tablet top bar */}
-      <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 backdrop-blur lg:hidden">
-        <div className="flex h-14 items-center justify-between px-4">
-          <Logo />
+      {/* Phone and tablet: burgundy top bar with scrollable section tabs */}
+      <div className="sticky top-0 z-30 bg-burgundy text-cream lg:hidden">
+        <div className="flex h-16 items-center justify-between px-4">
+          <Logo tone="light" />
           <button
             type="button"
             onClick={signOut}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-ink hover:bg-charcoal/5"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-bold text-cream/90 hover:bg-cream/10"
           >
             <LogOut className="size-4" aria-hidden /> Sign Out
           </button>
         </div>
-        <nav aria-label="Dashboard" className="overflow-x-auto px-2 pb-2">
-          <ul className="flex gap-1">
+        <nav aria-label="Dashboard" className="overflow-x-auto px-3 pb-3">
+          <ul className="flex gap-1.5">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3.5 py-2 text-sm ${
-                    isActive(item.href) ? "bg-charcoal text-ivory" : "text-ink hover:bg-charcoal/5"
+                  className={`flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[0.95rem] font-bold ${
+                    isActive(item.href) ? "bg-wine text-cream" : "text-cream/85 hover:bg-cream/10"
                   }`}
                 >
                   <item.icon className="size-4" aria-hidden />
@@ -118,7 +124,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </nav>
       </div>
 
-      <main className="min-w-0 px-4 py-8 sm:px-8 lg:px-10 lg:py-10">{children}</main>
+      <main className="min-w-0 px-4 py-8 sm:px-8 lg:px-12 lg:py-12">{children}</main>
     </div>
   );
 }

@@ -72,7 +72,7 @@ export async function downloadMemoriesZip(
     event.name,
     `${formatEventDate(event.date)} · ${event.venue}`,
     "",
-    "Downloaded from the MemoryLane demo. Captions and guest names are listed below.",
+    "Downloaded from the Evermory demo. Captions and guest names are listed below.",
     "",
   ];
 

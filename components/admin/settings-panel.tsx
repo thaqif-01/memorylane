@@ -47,7 +47,7 @@ export function SettingsPanel() {
 
       {message && <Feedback tone="success">{message}</Feedback>}
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-2">
         <Panel title="Gallery visibility" description="Who can browse the shared album.">
           <fieldset>
             <legend className="sr-only">Gallery visibility</legend>
@@ -58,7 +58,7 @@ export function SettingsPanel() {
                   <label
                     key={option.value}
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
-                      active ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                      active ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
                     }`}
                   >
                     <input
@@ -66,11 +66,11 @@ export function SettingsPanel() {
                       name="visibility"
                       checked={active}
                       onChange={() => update({ visibility: option.value })}
-                      className="mt-1 accent-charcoal"
+                      className="mt-1 accent-burgundy"
                     />
                     <option.icon className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
                     <span>
-                      <span className="block text-sm font-medium text-charcoal">{option.title}</span>
+                      <span className="block font-bold text-burgundy">{option.title}</span>
                       <span className="mt-0.5 block text-sm text-muted">{option.body}</span>
                     </span>
                   </label>
@@ -83,14 +83,14 @@ export function SettingsPanel() {
         <Panel title="Access code" description="Shared with guests when the album uses an access code.">
           <div className="space-y-4">
             <label className="block">
-              <span className="text-sm font-medium text-charcoal">Code</span>
+              <span className="font-bold text-burgundy">Code</span>
               <input
                 value={settings.accessCode}
                 onChange={(e) =>
                   update({ accessCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) })
                 }
                 disabled={settings.visibility !== "access-code"}
-                className="mt-2 h-12 w-full rounded-xl border border-line bg-white px-4 font-mono text-lg tracking-[0.2em] text-charcoal focus:border-champagne focus:outline-none focus:ring-2 focus:ring-champagne/25 disabled:bg-paper disabled:text-muted"
+                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 font-mono text-lg tracking-[0.2em] text-burgundy focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25 disabled:bg-paper disabled:text-muted"
               />
             </label>
             <Button

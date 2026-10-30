@@ -1,13 +1,16 @@
-# MemoryLane
+# Evermory
 
-**Every guest. Every moment. One beautiful collection.**
+**Every moment, remembered forever.**
 
-An interactive frontend prototype of a digital guestbook: guests scan a QR code,
-add a photo and a caption, and everything gathers in one shared album the hosts
-can manage and download.
+Evermory is a digital wedding guestbook. Guests scan a QR code, add a photo and
+a few words, and everything gathers in one album the couple can keep. It also
+adapts to corporate annual dinners, birthdays and other special events.
 
 > **This is a demo.** There is no backend, database, real authentication or
 > file storage. Everything runs in the browser with sample data.
+
+(The project folder and repository are still called `memorylane`, the
+prototype's earlier name. Renaming them is optional and doesn't affect the site.)
 
 ## Run locally
 
@@ -23,39 +26,45 @@ Open http://localhost:3000.
 Other scripts: `npm run lint`, `npm run build`, `npm start` (serves the production build).
 
 **Demo organiser sign-in** (also shown on the sign-in page):
-`host@memorylane.demo` / `memories2026`
+`host@evermory.demo` / `memories2026`
+
+## Brand
+
+| | |
+| --- | --- |
+| Colours | Burgundy `#3A000C` (headings, footer, admin sidebar), Dark maroon `#550B18` (primary buttons), Wine `#75162E` (accent, active states), Warm cream `#F2E5C5` (bands, text on burgundy). Lighter creams for page and card backgrounds are derived from it in `app/globals.css`. |
+| Type | Playfair Display for headings and the wordmark, Lato for body, buttons and navigation |
+| Logo | `components/layout/logo.tsx`: `Logo` (emblem + wordmark), `Logo variant="compact"` (wordmark only), `EvermoryEmblem` (standalone E in an arch) |
+| Favicon | `app/icon.svg`, plus `app/apple-icon.png` for home-screen icons |
+| Motif | The arch: around the E emblem, the hero photo and the guest invitation card |
 
 ## Routes
 
 | Route | What it is |
 | --- | --- |
-| `/` | Marketing homepage: hero, how it works, occasions, sample album, for hosts, CTA |
-| `/event/demo` | Guest invitation for Aisyah & Daniel's wedding (themed by event category) |
-| `/event/demo/upload` | Guest upload: camera or library, preview, caption, name, confirmation |
-| `/event/demo/album` | Shared album: masonry grid, moment filters, sorting, detail modal, hearts |
+| `/` | Wedding-focused homepage: hero, how it works, occasions, sample album, for hosts |
+| `/event/demo` | Guest invitation for Aisyah & Daniel's wedding (styled by event category) |
+| `/event/demo/upload` | Guest upload: take or choose a photo, preview, caption, name, moment |
+| `/event/demo/album` | Shared album: masonry gallery, captions, names, hearts, photo detail view |
 | `/admin/login` | Simulated organiser sign-in |
-| `/admin` | Dashboard overview: stats, recent uploads, event status, download all |
-| `/admin/memories` | Manage memories: search, filter, preview, hide, delete, single or ZIP download |
-| `/admin/event` | Edit event name, welcome message, date, venue, category; open/close submissions |
+| `/admin` | Overview: totals, recent uploads, event status, download all |
+| `/admin/memories` | Manage memories: preview, download, select, ZIP, hide, delete |
+| `/admin/event` | Edit couple names, event title, date, venue, welcome message, cover image, category |
 | `/admin/qr` | QR code preview, colour and size options, PNG download, copy link |
 | `/admin/settings` | Gallery visibility, access code, participation toggles, reset demo data |
-| `/themes` and `/themes/[wedding, annual-dinner, birthday, special-event]` | Theme previews |
+| `/themes` and `/themes/[wedding, annual-dinner, birthday, special-event]` | Event theme previews |
 
 ## Project structure
 
 ```
-app/                     Routes (App Router)
-  admin/login/           Sign-in page
-  admin/(dashboard)/     Dashboard pages, wrapped by the demo session guard
-  event/demo/            Invitation, upload and album
-  themes/                Theme previews
+app/                     Routes (App Router), global styles, favicon
 components/
   layout/                Header, footer, logo, demo strip
   marketing/             Homepage sections
-  event/                 Invitation (shared by all themes), upload form, preview card
-  gallery/               Album, masonry grid, memory card and modal, like button
+  event/                 Invitation (shared by every theme), upload form, preview card
+  gallery/               Album, masonry grid, memory card and modal, heart button
   admin/                 Dashboard shell and panels
-  ui/                    Button, modal (native <dialog>), switch, demo badge
+  ui/                    Button, modal (native <dialog>), switch, demo label
 lib/
   types.ts               Event, memory and settings types
   mock-data.ts           Sample event, 16 seed memories, occasions, demo credentials
@@ -71,15 +80,22 @@ scripts/generate-placeholders.mjs
 
 ## Replacing the placeholder images
 
-All images are local placeholders in `public/images/`, grouped as `branding/`,
-`wedding/`, `annual-dinner/`, `birthday/`, `special-events/` and `gallery/`.
-Each file name says what the final photo should show, and the label baked into
-each placeholder gives its aspect ratio.
+Every image is a soft, clearly labelled placeholder. Replace them one at a time
+by saving your photo **at the same path with the same aspect ratio**:
 
-To replace one, save your photo **at the same path with the same aspect ratio**
-(4:5 portrait, 3:2 landscape, 1:1 square or 16:9 cover). If the ratio changes,
-update its `width`/`height` in `lib/image-assets.ts` so the layout reserves the
-right space. Alt text lives in the same file.
+| # | What | Path in `public/images/` | Ratio |
+| --- | --- | --- | --- |
+| 1 | Homepage wedding hero | `wedding/home-hero-wedding.jpg` | 4:5 |
+| 2 | Wedding event cover | `wedding/wedding-cover.jpg` | 16:9 |
+| 2 | Wedding occasion card | `wedding/occasion-wedding.jpg` | 4:5 |
+| 3 | Wedding gallery samples (16) | `wedding/gallery/gallery-01-first-look.jpg` … `gallery-16-handwritten-note.jpg` | 4:5, 3:2 or 1:1 (named in `lib/image-assets.ts`) |
+| 4 | Corporate annual dinner | `annual-dinner/annual-dinner-cover.jpg`, `annual-dinner/occasion-annual-dinner.jpg` | 16:9, 4:5 |
+| 5 | Birthday celebration | `birthday/birthday-cover.jpg`, `birthday/occasion-birthday.jpg` | 16:9, 4:5 |
+| 6 | Special event | `special-events/special-events-cover.jpg`, `special-events/occasion-special-events.jpg` | 16:9, 4:5 |
+
+If a replacement uses a different ratio, update its `width`/`height` in
+`lib/image-assets.ts` so the layout reserves the right space. Alt text lives in
+the same file. Images are always cropped with `object-cover`, never stretched.
 
 `node scripts/generate-placeholders.mjs` recreates any missing placeholder. It
 never overwrites existing files unless you pass `--force`.
@@ -88,16 +104,16 @@ never overwrites existing files unless you pass `--force`.
 
 | Feature | In this prototype | Needs a real backend later |
 | --- | --- | --- |
-| Guest uploads | Resized in the browser, stored as data URLs in `localStorage`; may vanish on refresh or when storage fills | Upload to object storage, server-side validation, virus/NSFW checks |
-| Album and likes | Shared React state mirrored to `localStorage`, per browser only | Database tables, real-time updates across guests, one heart per guest |
+| Guest uploads | Resized in the browser, stored as data URLs in `localStorage`; may vanish on refresh or when storage fills | Upload to object storage, server-side validation, moderation |
+| Album and hearts | Shared React state mirrored to `localStorage`, per browser only | Database tables, real-time updates across guests, one heart per guest |
 | Organiser sign-in | Compares against the demo credentials in the browser; sets a `sessionStorage` flag (no password stored). **Not security.** | Real auth (e.g. Supabase Auth), server-side session checks, row-level security |
 | Dashboard protection | Client-side redirect only | Server-verified access to every admin route and API |
-| Event editing, submissions open/closed | Saved in `localStorage` | Persisted per event, enforced on upload |
+| Event editing, submissions open/closed, cover choice | Saved in `localStorage` | Persisted per event, enforced on upload, real cover uploads |
 | Gallery visibility, access code, approval | Visual settings only, not enforced | Enforcement in the API and storage policies |
 | Hide / delete | Changes local demo state | Soft delete, audit trail, storage cleanup |
 | Downloads and ZIP | Built in the browser with JSZip from the images on this site | Server-side ZIP of original files for large events |
 | QR code | Generated in the browser, links to `/event/demo` on the current host | Per-event short links |
-| Multiple events | One sample event | Event creation, ownership, billing |
+| Creating a guestbook | "Create Your Wedding Guestbook" opens the demo dashboard | Sign-up, event creation, payments |
 
 `lib/demo-store.ts` is the single integration point: replace the bodies of
 `demoActions` with API calls and the initial `load()` with a fetch, and the
@@ -107,7 +123,7 @@ components can stay as they are. Supabase is intentionally **not** installed yet
 
 No environment variables are needed.
 
-1. Push this folder to its own GitHub repository.
+1. Push this folder to its GitHub repository.
 2. On vercel.com, choose **Add New → Project** and import the repository.
    Vercel detects Next.js automatically; keep the default build settings.
 3. Click **Deploy**. Every later push to the main branch redeploys.

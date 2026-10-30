@@ -34,7 +34,8 @@ interface PersistedState {
   settings: GallerySettings;
 }
 
-const STORAGE_KEY = "memorylane-demo-v1";
+// v2: image paths moved in the Evermory redesign, so v1 data would show broken photos.
+const STORAGE_KEY = "memorylane-demo-v2";
 const ADMIN_FLAG_KEY = "memorylane-demo-admin";
 
 function initialState(): DemoState {

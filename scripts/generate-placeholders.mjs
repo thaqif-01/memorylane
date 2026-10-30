@@ -21,38 +21,36 @@ const SIZES = {
 
 // [file, ratio, gradient from, gradient to, glow colours, sparkle colour or null]
 const IMAGES = [
-  ["branding/hero-reception.jpg", "4:5", "#3a2f25", "#c9a877", ["#f3d9a4", "#e7b98a", "#fff1d6", "#9b7a52"], "#fff4dc"],
-  ["branding/final-cta-tablescape.jpg", "16:9", "#2d2720", "#8c7354", ["#e9c993", "#f6e3bf", "#b78c5b"], "#ffefcf"],
-  ["branding/hosts-organiser.jpg", "3:2", "#e9e2d4", "#b9b39f", ["#f7f1e4", "#a3ac92", "#d8c7a5"], null],
+  // Homepage and wedding (the main product)
+  ["wedding/home-hero-wedding.jpg", "4:5", "#3f1018", "#d9b9a4", ["#f6dccb", "#e7b3a4", "#fff3e6", "#8e3a46"], "#fff4ea"],
+  ["wedding/wedding-cover.jpg", "16:9", "#f3e6d4", "#b98a86", ["#fff7ee", "#ecc9bd", "#d9aaa3", "#f6e3cf"], "#fffaf3"],
+  ["wedding/occasion-wedding.jpg", "4:5", "#f2e5d2", "#a86a70", ["#fff8f0", "#eccbbf", "#c98f92"], "#fffaf3"],
 
-  ["wedding/wedding-cover.jpg", "16:9", "#efe6d8", "#b89c74", ["#fff8ec", "#e8cfa8", "#c7b28e", "#f4e6d2"], "#fffaf0"],
-  ["wedding/occasion-wedding.jpg", "4:5", "#f1e8da", "#c4a57a", ["#fffaf1", "#e9d2ae", "#d3b9b0"], "#fffaf0"],
+  // Other occasions
+  ["annual-dinner/annual-dinner-cover.jpg", "16:9", "#1f0006", "#5a1622", ["#8c3341", "#3f0a14", "#c9a88c"], "#e8d3b8"],
+  ["annual-dinner/occasion-annual-dinner.jpg", "4:5", "#220007", "#64202c", ["#9b4050", "#45101a", "#d1b394"], "#ecd8bd"],
+  ["birthday/birthday-cover.jpg", "16:9", "#fbeee2", "#e8b2a6", ["#ffd9c7", "#f3b7b3", "#f6dcb0", "#fff3ea"], "#ffffff"],
+  ["birthday/occasion-birthday.jpg", "4:5", "#fcefe3", "#e3a69c", ["#ffd3c1", "#f0aeb0", "#f7dbae"], "#ffffff"],
+  ["special-events/special-events-cover.jpg", "16:9", "#efe8de", "#a89590", ["#f9f5ef", "#d7c7bd", "#e6d2c8"], null],
+  ["special-events/occasion-special-events.jpg", "4:5", "#ece4d9", "#9a8580", ["#f8f3ec", "#d3c0b6", "#e8d8cc"], "#ffffff"],
 
-  ["annual-dinner/annual-dinner-cover.jpg", "16:9", "#141312", "#3b342a", ["#a88a55", "#6d5a3c", "#d6b77a"], "#f0d79c"],
-  ["annual-dinner/occasion-annual-dinner.jpg", "4:5", "#171614", "#4a3f30", ["#b8975f", "#5d4f3b", "#e2c58c"], "#f2dba6"],
-
-  ["birthday/birthday-cover.jpg", "16:9", "#ffe9d6", "#f7a98f", ["#ffd166", "#ef6f6c", "#5bc0be", "#ffb4a2"], "#ffffff"],
-  ["birthday/occasion-birthday.jpg", "4:5", "#fff0de", "#f4a28c", ["#ffd166", "#ef6f6c", "#7bdff2", "#f6bd60"], "#ffffff"],
-
-  ["special-events/special-events-cover.jpg", "16:9", "#e9e7e2", "#9fa39a", ["#f7f6f2", "#c3c8bc", "#d9d2c3"], null],
-  ["special-events/occasion-special-events.jpg", "4:5", "#e6e3dc", "#8f968a", ["#f8f7f3", "#b9c0b0", "#d8cdb8"], "#ffffff"],
-
-  ["gallery/gallery-01-first-look.jpg", "4:5", "#f2e9db", "#c8a982", ["#fff7ea", "#e7cda6", "#d9bfa6"], null],
-  ["gallery/gallery-02-ceremony-aisle.jpg", "3:2", "#efe7da", "#a99a7c", ["#fffaf0", "#d8c8a6", "#b5bfa3"], "#fffaf0"],
-  ["gallery/gallery-03-ring-exchange.jpg", "1:1", "#f5ede2", "#cfae7d", ["#fff4dc", "#e9c98f", "#f2dcc2"], "#fff9ea"],
-  ["gallery/gallery-04-family-portrait.jpg", "3:2", "#e8e3d6", "#8f9b7f", ["#f6f2e7", "#b9c4a6", "#d7c9a9"], null],
-  ["gallery/gallery-05-grandparents.jpg", "4:5", "#eadfcd", "#9c7f5f", ["#f9ecd6", "#c9a57d", "#a88b6c"], null],
-  ["gallery/gallery-06-garden-florals.jpg", "4:5", "#eef0e6", "#8d9c7a", ["#f9f3ea", "#c8d1b4", "#e6c9c0", "#a6b48e"], null],
-  ["gallery/gallery-07-candlelit-table.jpg", "3:2", "#2b241d", "#7a6145", ["#f0cf94", "#c79a60", "#ffe7b8"], "#ffeec8"],
-  ["gallery/gallery-08-first-dance.jpg", "4:5", "#221d19", "#5d4a36", ["#e8c58c", "#a17d52", "#f8e2b4"], "#fff0cf"],
-  ["gallery/gallery-09-cake-cutting.jpg", "1:1", "#f4ece0", "#c9ad8a", ["#fffaf2", "#ecd9bd", "#e2c6b0"], "#fffaf0"],
-  ["gallery/gallery-10-friends-laughing.jpg", "3:2", "#efe2cf", "#c08f63", ["#ffe8c6", "#e2b083", "#f5d2a4"], null],
-  ["gallery/gallery-11-sparkler-exit.jpg", "4:5", "#15120f", "#3f3123", ["#d9a25a", "#8a6235", "#f6cf8c"], "#ffe4a8"],
-  ["gallery/gallery-12-bouquet-detail.jpg", "1:1", "#f3ebe3", "#b99b93", ["#fff6f0", "#e6c6bd", "#cdb6a0", "#b8c2a3"], null],
-  ["gallery/gallery-13-kompang-arrival.jpg", "3:2", "#ecdfc8", "#a5865c", ["#fbeacb", "#d4b07a", "#c2a27a"], "#fff6e0"],
-  ["gallery/gallery-14-little-guests.jpg", "4:5", "#f1eadf", "#b3a487", ["#fff8ee", "#dccdb0", "#c4cbb3"], null],
-  ["gallery/gallery-15-golden-hour.jpg", "3:2", "#f6d9a8", "#b27b4c", ["#ffeec6", "#f2b872", "#e39a63"], "#fff3d6"],
-  ["gallery/gallery-16-handwritten-note.jpg", "4:5", "#f5efe4", "#cbbca2", ["#fffbf3", "#e5d8bf", "#d6c6a8"], null],
+  // Aisyah & Daniel's sample wedding album
+  ["wedding/gallery/gallery-01-first-look.jpg", "4:5", "#f4e8da", "#c0928a", ["#fff7ee", "#ecc8bb", "#ddb2a8"], null],
+  ["wedding/gallery/gallery-02-ceremony-aisle.jpg", "3:2", "#f1e6d8", "#a98a80", ["#fffaf2", "#e0c7b9", "#cdb3a2"], "#fffaf2"],
+  ["wedding/gallery/gallery-03-ring-exchange.jpg", "1:1", "#f6ebe0", "#c99784", ["#fff4e6", "#efcab4", "#f3dccc"], "#fff9f0"],
+  ["wedding/gallery/gallery-04-family-portrait.jpg", "3:2", "#ece2d4", "#9c8478", ["#f7f0e5", "#d6c1b0", "#e4cfbd"], null],
+  ["wedding/gallery/gallery-05-grandparents.jpg", "4:5", "#eddfcd", "#8f6a62", ["#f9ead8", "#cfa596", "#a9807a"], null],
+  ["wedding/gallery/gallery-06-garden-florals.jpg", "4:5", "#f2e9df", "#a77c7e", ["#fbf2ea", "#e8c4c0", "#d6a6a8", "#c9b5a0"], null],
+  ["wedding/gallery/gallery-07-candlelit-table.jpg", "3:2", "#2c0a10", "#7a3a3c", ["#f0c6a4", "#b9706a", "#ffe2c8"], "#ffecd8"],
+  ["wedding/gallery/gallery-08-first-dance.jpg", "4:5", "#250810", "#6b2a34", ["#e9b9a0", "#9a4b52", "#f8dcc6"], "#fff0e0"],
+  ["wedding/gallery/gallery-09-cake-cutting.jpg", "1:1", "#f6ece2", "#c9a094", ["#fffaf4", "#eed6c8", "#e4bfb3"], "#fffaf3"],
+  ["wedding/gallery/gallery-10-friends-laughing.jpg", "3:2", "#f1e2d2", "#bd8576", ["#ffe6d4", "#e3ad9b", "#f4cdb6"], null],
+  ["wedding/gallery/gallery-11-sparkler-exit.jpg", "4:5", "#170409", "#4a1620", ["#d9906e", "#7e3038", "#f6c8a2"], "#ffe2c4"],
+  ["wedding/gallery/gallery-12-bouquet-detail.jpg", "1:1", "#f5ebe5", "#b88a8e", ["#fff6f2", "#e8c2c0", "#cfa7a2", "#d9c3b0"], null],
+  ["wedding/gallery/gallery-13-kompang-arrival.jpg", "3:2", "#efe0cc", "#a2766a", ["#fbe7d2", "#d6a890", "#c49a88"], "#fff5e8"],
+  ["wedding/gallery/gallery-14-little-guests.jpg", "4:5", "#f3eae0", "#b0948c", ["#fff8f0", "#ddc6b8", "#cdb2ac"], null],
+  ["wedding/gallery/gallery-15-golden-hour.jpg", "3:2", "#f5d9bf", "#b0675a", ["#ffecd6", "#f0b49a", "#de8f7e"], "#fff2e2"],
+  ["wedding/gallery/gallery-16-handwritten-note.jpg", "4:5", "#f6efe6", "#c4aa9e", ["#fffbf5", "#e6d4c6", "#d8c0b2"], null],
 ];
 
 // Small deterministic PRNG so placeholders are identical between runs.

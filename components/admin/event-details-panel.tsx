@@ -1,8 +1,10 @@
 "use client";
 
 import { Check, ExternalLink, RotateCcw } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
+import { COVER_OPTIONS, coverImages } from "@/lib/image-assets";
 import { InvitationPreviewCard } from "@/components/event/invitation-preview-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -12,21 +14,24 @@ import { THEMES, THEME_LIST } from "@/lib/themes";
 import type { EventCategory, EventDetails } from "@/lib/types";
 import { Feedback, PageHeader, Panel, StatusPill } from "./admin-ui";
 
-type Draft = Pick<EventDetails, "name" | "welcomeMessage" | "category" | "date" | "venue">;
+type Draft = Pick<EventDetails, "hosts" | "name" | "welcomeMessage" | "category" | "date" | "venue" | "coverImage">;
 
+const HOSTS_LIMIT = 60;
 const NAME_LIMIT = 80;
 const WELCOME_LIMIT = 240;
 
 const toDraft = (e: EventDetails): Draft => ({
+  hosts: e.hosts,
   name: e.name,
   welcomeMessage: e.welcomeMessage,
   category: e.category,
   date: e.date,
   venue: e.venue,
+  coverImage: e.coverImage,
 });
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-line bg-white px-4 text-base text-charcoal focus:border-champagne focus:outline-none focus:ring-2 focus:ring-champagne/25";
+  "mt-2 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25";
 
 export function EventDetailsPanel() {
   const { event } = useDemoState();
@@ -34,7 +39,8 @@ export function EventDetailsPanel() {
   const [draft, setDraft] = useState<Draft>(() => toDraft(event));
   const [errors, setErrors] = useState<Partial<Record<keyof Draft, string>>>({});
   const [saved, setSaved] = useState(false);
-  const ids = { name: useId(), welcome: useId(), date: useId(), venue: useId() };
+  const ids = { hosts: useId(), name: useId(), welcome: useId(), date: useId(), venue: useId() };
+  const hostsLabel = draft.category === "wedding" ? "Couple names" : "Hosted by";
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(toDraft(event));
 
@@ -47,7 +53,9 @@ export function EventDetailsPanel() {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const next: typeof errors = {};
-    if (!draft.name.trim()) next.name = "Your event needs a name.";
+    if (!draft.hosts.trim()) next.hosts = draft.category === "wedding" ? "Add the couple's names." : "Add who is hosting.";
+    if (draft.hosts.length > HOSTS_LIMIT) next.hosts = `Keep this under ${HOSTS_LIMIT} characters.`;
+    if (!draft.name.trim()) next.name = "Your event needs a title.";
     if (draft.name.length > NAME_LIMIT) next.name = `Keep the name under ${NAME_LIMIT} characters.`;
     if (!draft.welcomeMessage.trim()) next.welcomeMessage = "Add a short welcome for your guests.";
     if (draft.welcomeMessage.length > WELCOME_LIMIT) next.welcomeMessage = `Keep the welcome under ${WELCOME_LIMIT} characters.`;
@@ -58,11 +66,10 @@ export function EventDetailsPanel() {
 
     demoActions.updateEvent({
       ...draft,
+      hosts: draft.hosts.trim(),
       name: draft.name.trim(),
       welcomeMessage: draft.welcomeMessage.trim(),
       venue: draft.venue.trim(),
-      // Each category has its own placeholder cover until custom covers exist.
-      coverImage: THEMES[draft.category].preview.cover,
     });
     setSaved(true);
   }
@@ -89,7 +96,7 @@ export function EventDetailsPanel() {
         Changes you save appear on the guest invitation, upload page and album straight away.
       </PageHeader>
 
-      <div className="grid gap-6 xl:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-6 [&>*]:min-w-0 xl:grid-cols-[1.25fr_1fr]">
         <div className="space-y-6">
           <Panel title="Guest submissions">
             <div className="space-y-4">
@@ -106,7 +113,11 @@ export function EventDetailsPanel() {
 
           <Panel title="Invitation">
             <form onSubmit={onSubmit} noValidate className="space-y-6">
-              <Field id={ids.name} label="Event name" error={errors.name} counter={`${draft.name.length}/${NAME_LIMIT}`}>
+              <Field id={ids.hosts} label={hostsLabel} error={errors.hosts} counter={`${draft.hosts.length}/${HOSTS_LIMIT}`}>
+                <input id={ids.hosts} value={draft.hosts} onChange={(e) => set("hosts", e.target.value)} className={`${inputClass} h-12`} aria-invalid={Boolean(errors.hosts)} />
+              </Field>
+
+              <Field id={ids.name} label="Event title" error={errors.name} counter={`${draft.name.length}/${NAME_LIMIT}`}>
                 <input id={ids.name} value={draft.name} onChange={(e) => set("name", e.target.value)} className={`${inputClass} h-12`} aria-invalid={Boolean(errors.name)} />
               </Field>
 
@@ -131,7 +142,39 @@ export function EventDetailsPanel() {
               </div>
 
               <fieldset>
-                <legend className="text-sm font-medium text-charcoal">Event category</legend>
+                <legend className="font-bold text-burgundy">Cover image</legend>
+                <p className="mt-1 text-sm text-muted">Placeholder covers for now. Your own photos can replace them later.</p>
+                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {COVER_OPTIONS.map((option) => {
+                    const cover = coverImages[option.key];
+                    const active = draft.coverImage.src === cover.src;
+                    return (
+                      <label key={option.key} className="cursor-pointer">
+                        <input
+                          type="radio"
+                          name="cover"
+                          checked={active}
+                          onChange={() => set("coverImage", cover)}
+                          className="peer sr-only"
+                        />
+                        <span
+                          className={`relative block aspect-[16/9] overflow-hidden rounded-lg border-2 bg-sand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-wine ${
+                            active ? "border-wine" : "border-transparent hover:border-line"
+                          }`}
+                        >
+                          <Image src={cover.src} alt="" fill sizes="160px" className="object-cover" />
+                        </span>
+                        <span className={`mt-1.5 block text-sm ${active ? "font-bold text-burgundy" : "text-muted"}`}>
+                          {option.label}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend className="font-bold text-burgundy">Event category</legend>
                 <p className="mt-1 text-sm text-muted">Sets the visual theme guests see.</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {THEME_LIST.map((theme) => {
@@ -140,7 +183,7 @@ export function EventDetailsPanel() {
                       <label
                         key={theme.category}
                         className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors ${
-                          active ? "border-charcoal bg-white" : "border-line bg-white/60 hover:border-charcoal/30"
+                          active ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
                         }`}
                       >
                         <input
@@ -149,11 +192,11 @@ export function EventDetailsPanel() {
                           value={theme.category}
                           checked={active}
                           onChange={() => set("category", theme.category as EventCategory)}
-                          className="mt-1 accent-charcoal"
+                          className="mt-1 accent-burgundy"
                         />
                         <span>
-                          <span className="block text-sm font-medium text-charcoal">{theme.label}</span>
-                          <span className="mt-0.5 block text-xs leading-relaxed text-muted">{theme.summary}</span>
+                          <span className="block font-bold text-burgundy">{theme.label}</span>
+                          <span className="mt-0.5 block text-sm leading-relaxed text-muted">{theme.summary}</span>
                         </span>
                       </label>
                     );
@@ -186,9 +229,9 @@ export function EventDetailsPanel() {
           <Panel title="Live preview" description={dirty ? "Showing unsaved changes." : "Matches the guest page."}>
             <InvitationPreviewCard
               theme={previewTheme}
-              content={{ ...draft, cover: previewTheme.preview.cover }}
+              content={{ ...draft, cover: draft.coverImage }}
             />
-            <Link href={`/themes/${previewTheme.slug}`} target="_blank" className="mt-4 inline-flex items-center gap-1 text-sm text-champagne-deep hover:underline">
+            <Link href={`/themes/${previewTheme.slug}`} target="_blank" className="mt-4 inline-flex items-center gap-1 text-sm text-wine hover:underline">
               Full {previewTheme.label.toLowerCase()} theme preview <ExternalLink className="size-3.5" aria-hidden />
             </Link>
           </Panel>
@@ -202,10 +245,10 @@ function Field({ id, label, error, counter, children }: { id: string; label: str
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="text-sm font-medium text-charcoal">
+        <label htmlFor={id} className="font-bold text-burgundy">
           {label}
         </label>
-        {counter && <span className="text-xs text-muted">{counter}</span>}
+        {counter && <span className="text-sm text-muted">{counter}</span>}
       </div>
       {children}
       {error && (

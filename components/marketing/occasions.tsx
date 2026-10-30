@@ -1,83 +1,78 @@
-import { ArrowUpRight } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
 import { OCCASIONS } from "@/lib/mock-data";
-import type { EventCategory } from "@/lib/types";
 import { SectionHeading } from "./section-heading";
 
-// Each occasion card previews the personality of its event theme.
-const TREATMENTS: Record<EventCategory, { card: string; title: string; kicker: string; body: string; link: string }> = {
-  wedding: {
-    card: "bg-white border border-line",
-    title: "font-serif text-3xl italic text-charcoal",
-    kicker: "text-champagne-deep",
-    body: "text-muted",
-    link: "text-charcoal",
-  },
-  "annual-dinner": {
-    card: "bg-[#161514] text-[#F2EDE3]",
-    title: "font-serif text-[1.6rem] font-medium uppercase tracking-[0.08em]",
-    kicker: "text-[#C2A56E]",
-    body: "text-[#B5AD9F]",
-    link: "text-[#C2A56E]",
-  },
-  birthday: {
-    card: "bg-[#FFF1E4] border-2 border-[#2B2340]/8",
-    title: "font-fun text-3xl font-extrabold tracking-tight text-[#2B2340]",
-    kicker: "text-[#E5574F] font-semibold",
-    body: "text-[#5E566F]",
-    link: "text-[#E5574F]",
-  },
-  "special-event": {
-    card: "bg-sage-soft",
-    title: "font-sans text-2xl font-semibold tracking-tight text-[#1F2321]",
-    kicker: "text-sage-deep",
-    body: "text-[#555C57]",
-    link: "text-[#1F2321]",
-  },
-};
+const WEDDING_INCLUDES = [
+  "An invitation-style page for guests",
+  "A shared album of every photo and wish",
+  "A private dashboard for the two of you",
+  "Your QR code, ready to print",
+];
 
+// Weddings are the product, so they get a full-width feature. The other
+// occasions are available but sit in a quieter supporting row.
 export function Occasions() {
-  return (
-    <section id="occasions" aria-labelledby="occasions-title" className="bg-paper">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading id="occasions-title" eyebrow="Occasions" title="Made for the gatherings that matter.">
-            Every event gets a guestbook styled to suit it, from candlelit ballrooms to backyard birthdays.
-          </SectionHeading>
-          <Link href="/themes" className="inline-flex items-center gap-1.5 text-sm font-medium text-charcoal hover:text-champagne-deep">
-            Compare all themes <ArrowUpRight className="size-4" aria-hidden />
-          </Link>
-        </div>
+  const [wedding, ...others] = OCCASIONS;
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {OCCASIONS.map((occasion) => {
-            const t = TREATMENTS[occasion.category];
-            return (
-              <article key={occasion.category} className={`group flex flex-col overflow-hidden rounded-2xl ${t.card}`}>
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <Image
-                    src={occasion.image.src}
-                    alt={occasion.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className={`text-xs uppercase tracking-[0.18em] ${t.kicker}`}>{occasion.kicker}</p>
-                  <h3 className={`mt-3 ${t.title}`}>{occasion.title}</h3>
-                  <p className={`mt-3 flex-1 text-[0.95rem] leading-relaxed ${t.body}`}>{occasion.description}</p>
-                  <Link
-                    href={`/themes/${occasion.category}`}
-                    className={`mt-6 inline-flex items-center gap-1.5 text-sm font-medium ${t.link} hover:underline`}
-                  >
-                    Preview this theme <ArrowUpRight className="size-4" aria-hidden />
-                  </Link>
-                </div>
-              </article>
-            );
-          })}
+  return (
+    <section id="occasions" aria-labelledby="occasions-title" className="bg-ivory">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+        <SectionHeading id="occasions-title" eyebrow="Occasions" title="Made first and foremost for weddings.">
+          Evermory is built around the wedding day, and adapts beautifully to the other celebrations in your life.
+        </SectionHeading>
+
+        <article className="mt-14 grid overflow-hidden rounded-2xl bg-card shadow-soft md:grid-cols-[0.9fr_1.1fr]">
+          <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[32rem]">
+            <Image
+              src={wedding.image.src}
+              alt={wedding.image.alt}
+              fill
+              sizes="(min-width: 768px) 42vw, 92vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-7 sm:p-12">
+            <p className="font-serif text-lg italic text-wine">{wedding.kicker}</p>
+            <h3 className="mt-2 font-serif text-[2.4rem] leading-tight">{wedding.title}</h3>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-ink">{wedding.description}</p>
+            <ul className="mt-7 space-y-3">
+              {WEDDING_INCLUDES.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-ink">
+                  <Check className="mt-1 size-4 shrink-0 text-wine" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/event/demo">Explore Sample Wedding</ButtonLink>
+              <ButtonLink href="/themes/wedding" variant="secondary">
+                Preview the wedding theme
+              </ButtonLink>
+            </div>
+          </div>
+        </article>
+
+        <div className="mt-14">
+          <p className="font-serif text-xl text-burgundy">Also for</p>
+          <ul className="mt-5 grid gap-6 border-t border-line pt-6 md:grid-cols-3">
+            {others.map((occasion) => (
+              <li key={occasion.category}>
+                <Link href={`/themes/${occasion.category}`} className="group flex items-start gap-4">
+                  <span className="relative size-20 shrink-0 overflow-hidden rounded-t-full bg-sand">
+                    <Image src={occasion.image.src} alt="" fill sizes="80px" className="object-cover" />
+                  </span>
+                  <span>
+                    <span className="block font-serif text-xl text-burgundy group-hover:underline">{occasion.title}</span>
+                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{occasion.description}</span>
+                    <span className="mt-2 block text-sm font-bold text-wine">Preview theme</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

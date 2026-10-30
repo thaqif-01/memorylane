@@ -21,7 +21,8 @@ export const DEMO_SETTINGS: GallerySettings = {
   visibility: "link",
   accessCode: "AISYAH24",
   requireApproval: false,
-  allowGuestDownloads: true,
+  // Off by default so the album shows only photos, captions and hearts.
+  allowGuestDownloads: false,
 };
 
 /**
@@ -29,7 +30,7 @@ export const DEMO_SETTINGS: GallerySettings = {
  * never written to browser storage. This is not real authentication.
  */
 export const DEMO_CREDENTIALS = {
-  email: "host@memorylane.demo",
+  email: "host@evermory.demo",
   password: "memories2026",
   hostName: "Aisyah",
 } as const;
@@ -108,26 +109,23 @@ export const OCCASIONS: Occasion[] = [
   },
   {
     category: "annual-dinner",
-    title: "Annual Dinners",
+    title: "Corporate Annual Dinners",
     kicker: "Recognition worth remembering",
-    description:
-      "Collect every award moment, team photo and stage performance in one tasteful album your whole organisation can revisit.",
+    description: "Award moments, team tables and stage performances, gathered for the whole company to revisit.",
     image: occasionImages.annualDinner,
   },
   {
     category: "birthday",
     title: "Birthdays",
     kicker: "Big numbers, bigger smiles",
-    description:
-      "First birthdays, surprise thirties, a grandmother's eightieth. Let everyone add their photo and a few words for the guest of honour.",
+    description: "First birthdays to eightieths, with a photo and a wish from everyone who came.",
     image: occasionImages.birthday,
   },
   {
     category: "special-event",
     title: "Special Events",
-    kicker: "Reunions, launches, gatherings",
-    description:
-      "A flexible, understated guestbook for family reunions, graduations, retirements and anything else worth gathering for.",
+    kicker: "Engagements, anniversaries, reunions",
+    description: "A flexible guestbook for engagement parties, anniversaries and family gatherings.",
     image: occasionImages.specialEvents,
   },
 ];

@@ -6,16 +6,25 @@ interface SectionHeadingProps {
   children?: ReactNode;
   align?: "left" | "center";
   id?: string;
+  tone?: "dark" | "light";
 }
 
-export function SectionHeading({ eyebrow, title, children, align = "left", id }: SectionHeadingProps) {
+// Section labels are set in italic Playfair rather than tracked uppercase:
+// it reads like a line of handwriting on stationery and is the site's voice.
+export function SectionHeading({ eyebrow, title, children, align = "left", id, tone = "dark" }: SectionHeadingProps) {
+  const light = tone === "light";
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="text-xs font-medium uppercase tracking-[0.28em] text-champagne-deep">{eyebrow}</p>
-      <h2 id={id} className="mt-4 font-serif text-4xl leading-[1.08] tracking-tight text-charcoal sm:text-5xl">
+      <p className={`font-serif text-lg italic ${light ? "text-cream/80" : "text-wine"}`}>{eyebrow}</p>
+      <h2
+        id={id}
+        className={`mt-3 font-serif text-[2.1rem] leading-[1.15] sm:text-[2.75rem] ${light ? "text-cream" : "text-burgundy"}`}
+      >
         {title}
       </h2>
-      {children && <div className="mt-5 text-lg leading-relaxed text-muted">{children}</div>}
+      {children && (
+        <div className={`mt-5 text-lg leading-relaxed ${light ? "text-cream/85" : "text-muted"}`}>{children}</div>
+      )}
     </div>
   );
 }

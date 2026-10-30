@@ -1,36 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Cormorant_Garamond, Manrope } from "next/font/google";
+import { Lato, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Playfair Display: high-contrast editorial serif for headings and the wordmark.
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-});
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
-// Only used by the birthday theme.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+// Lato: warm, highly legible sans for body copy, buttons and navigation.
+// Lato ships 400 and 700 only, so "semibold" UI text renders at 700.
+const lato = Lato({
+  variable: "--font-lato",
   subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "MemoryLane · Every guest. Every moment. One beautiful collection.",
-    template: "%s · MemoryLane",
+    default: "Evermory · Every Moment, Remembered Forever",
+    template: "%s · Evermory",
   },
-  description:
-    "MemoryLane is a digital guestbook where guests add photos and a few words to your wedding, annual dinner or celebration. Interactive demo.",
+  description: "A beautiful digital guestbook for weddings, celebrations and special events.",
+  applicationName: "Evermory",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f2",
+  themeColor: "#3a000c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -38,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={`${manrope.variable} ${cormorant.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${playfair.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

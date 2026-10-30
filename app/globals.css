@@ -1,30 +1,43 @@
 @import "tailwindcss";
 
+/*
+ * Evermory brand tokens.
+ * Burgundy and cream carry the brand; wine is the single accent. Success and
+ * danger are status colours only and never used decoratively.
+ */
 @theme {
-  --color-ivory: #fbf8f2;
-  --color-paper: #f5f0e6;
-  --color-sand: #ede5d6;
-  --color-line: #e4dccb;
-  --color-charcoal: #26231f;
-  --color-ink: #3a3631;
-  --color-muted: #6e675d;
-  --color-champagne: #b8975e;
-  --color-champagne-deep: #8a6c3a;
-  --color-champagne-soft: #efe4cf;
-  --color-sage: #8a9a7b;
-  --color-sage-deep: #56664a;
-  --color-sage-soft: #e4e9dc;
-  --color-danger: #a4372c;
+  /* Brand */
+  --color-burgundy: #3a000c; /* headings, footer, admin sidebar */
+  --color-maroon: #550b18; /* primary buttons */
+  --color-wine: #75162e; /* accent: links, active states, focus */
+  --color-cream: #f2e5c5; /* brand cream: bands, text on burgundy */
 
-  --shadow-soft: 0 1px 2px rgb(38 35 31 / 0.04), 0 8px 24px -12px rgb(38 35 31 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(38 35 31 / 0.05), 0 18px 40px -18px rgb(38 35 31 / 0.25);
+  /* Warm neutrals derived from the cream */
+  --color-ivory: #fbf6ec; /* page background */
+  --color-paper: #f6eddb; /* alternate section / admin workspace */
+  --color-card: #fffdf8; /* cards and inputs */
+  --color-sand: #eadcc0; /* image placeholders while loading */
+  --color-line: #e3d4b6; /* borders */
+  --color-blush: #f6e6df; /* soft wine tint for icon wells and notices */
 
-  --animate-fade-up: fade-up 0.5s ease-out both;
+  /* Text */
+  --color-ink: #3b2526; /* body copy */
+  --color-muted: #6b5552; /* secondary copy, 5.5:1 on cream */
+
+  /* Status */
+  --color-success: #3f6a48;
+  --color-success-soft: #e4ece1;
+  --color-danger: #b3261e;
+
+  --shadow-soft: 0 1px 2px rgb(58 0 12 / 0.04), 0 10px 28px -16px rgb(58 0 12 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(58 0 12 / 0.06), 0 24px 48px -24px rgb(58 0 12 / 0.32);
+
+  --animate-fade-up: fade-up 0.4s ease-out both;
 
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -34,9 +47,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
-  --font-fun: var(--font-bricolage), var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
 }
 
 :root {
@@ -50,27 +62,46 @@ html {
 
 body {
   background: var(--color-ivory);
-  color: var(--color-charcoal);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Base layer so utility classes (e.g. a theme's text-cream heading) still win. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--color-burgundy);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="switch"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 ::selection {
-  background: var(--color-champagne-soft);
+  background: var(--color-cream);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-champagne);
+  outline: 2px solid var(--color-wine);
   outline-offset: 2px;
 }
 
 dialog::backdrop {
-  background: rgb(26 24 21 / 0.72);
+  background: rgb(36 0 8 / 0.72);
   backdrop-filter: blur(4px);
 }
 
 dialog[open] {
-  animation: fade-up 0.25s ease-out both;
+  animation: fade-up 0.2s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

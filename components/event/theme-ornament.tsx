@@ -1,27 +1,20 @@
+import { EvermoryEmblem } from "@/components/layout/logo";
 import type { ThemeOrnament } from "@/lib/themes";
 
-// Small decorative flourish that gives each theme its own character.
+// A small flourish above the event title that gives each theme its character.
 export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnament; className?: string }) {
-  if (type === "floral") {
+  if (type === "emblem") {
     return (
-      <svg viewBox="0 0 160 28" fill="none" className={`h-7 w-40 text-champagne ${className}`} aria-hidden>
-        <path d="M4 14h62M94 14h62" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-        {[18, 34, 50].map((x) => (
-          <g key={x} stroke="currentColor" strokeWidth="1">
-            <path d={`M${x} 14c3-5 8-6 10-6-1 4-5 7-10 6Z`} />
-            <path d={`M${x} 14c3 5 8 6 10 6-1-4-5-7-10-6Z`} />
-            <path d={`M${160 - x} 14c-3-5-8-6-10-6 1 4 5 7 10 6Z`} />
-            <path d={`M${160 - x} 14c-3 5-8 6-10 6 1-4 5-7 10-6Z`} />
-          </g>
-        ))}
-        <circle cx="80" cy="14" r="5.5" stroke="currentColor" strokeWidth="1" />
-        <circle cx="80" cy="14" r="1.8" fill="currentColor" />
-      </svg>
+      <div className={`flex items-center justify-center gap-3 text-wine ${className}`} aria-hidden>
+        <span className="h-px w-12 bg-current opacity-40" />
+        <EvermoryEmblem className="size-7" />
+        <span className="h-px w-12 bg-current opacity-40" />
+      </div>
     );
   }
   if (type === "rule") {
     return (
-      <div className={`flex items-center justify-center gap-3 text-[#C2A56E] ${className}`} aria-hidden>
+      <div className={`flex items-center justify-center gap-3 text-[#D8C2A0] ${className}`} aria-hidden>
         <span className="h-px w-16 bg-current opacity-60" />
         <span className="size-2 rotate-45 border border-current" />
         <span className="h-px w-16 bg-current opacity-60" />
@@ -29,14 +22,15 @@ export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnamen
     );
   }
   if (type === "confetti") {
+    // Soft celebratory tones only: blush, peach, butter and the brand wine.
     const pieces = [
-      ["bg-[#FFD166]", "rounded-full size-2.5"],
-      ["bg-[#E5574F]", "rotate-12 size-2.5 rounded-[2px]"],
-      ["bg-[#5BC0BE]", "rounded-full size-2"],
-      ["bg-[#7B61FF]", "-rotate-12 h-1.5 w-4 rounded-full"],
-      ["bg-[#FFD166]", "rotate-45 size-2 rounded-[2px]"],
-      ["bg-[#E5574F]", "rounded-full size-2"],
-      ["bg-[#5BC0BE]", "rotate-[30deg] h-1.5 w-3.5 rounded-full"],
+      ["bg-[#efb7ae]", "rounded-full size-2.5"],
+      ["bg-wine", "rotate-12 size-2 rounded-[2px]"],
+      ["bg-[#f3cf9e]", "rounded-full size-2"],
+      ["bg-[#e8a3a0]", "-rotate-12 h-1.5 w-4 rounded-full"],
+      ["bg-[#f3cf9e]", "rotate-45 size-2 rounded-[2px]"],
+      ["bg-wine", "rounded-full size-1.5"],
+      ["bg-[#efb7ae]", "rotate-[30deg] h-1.5 w-3.5 rounded-full"],
     ];
     return (
       <div className={`flex items-center justify-center gap-2.5 ${className}`} aria-hidden>
@@ -47,10 +41,10 @@ export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnamen
     );
   }
   return (
-    <div className={`flex items-center justify-center gap-2 text-sage-deep ${className}`} aria-hidden>
-      <span className="h-px w-10 bg-current opacity-40" />
+    <div className={`flex items-center justify-center gap-2 text-wine ${className}`} aria-hidden>
+      <span className="h-px w-10 bg-current opacity-30" />
       <span className="size-1.5 rounded-full bg-current" />
-      <span className="h-px w-10 bg-current opacity-40" />
+      <span className="h-px w-10 bg-current opacity-30" />
     </div>
   );
 }

@@ -1,31 +1,52 @@
 import Link from "next/link";
 
-export function LogoMark({ className = "size-7" }: { className?: string }) {
+// Evermory brand marks.
+//
+// - EvermoryEmblem: the standalone E inside an arch. The arch is the brand
+//   motif (a venue doorway, a stationery cut-out); the E is drawn as a Didone
+//   letter, thick stem and fine arms, to echo Playfair Display.
+// - Logo: the main horizontal lockup (emblem + wordmark).
+// - Logo variant="compact": the wordmark alone, for tight spaces.
+//
+// The same geometry is used for the favicon in app/icon.svg.
+
+export function EvermoryEmblem({ className = "size-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden>
-      <rect x="3.5" y="3.5" width="25" height="25" rx="7" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M8 23.5c3.2-1.2 4.6-3.6 5.6-6.2 1.2-3 3-5.6 7.4-6.8"
-        stroke="var(--color-champagne)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <circle cx="22.5" cy="10" r="2" fill="var(--color-champagne)" />
+    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden>
+      <path d="M8.5 36.5V17.5a11.5 11.5 0 0 1 23 0v19Z" stroke="currentColor" strokeWidth="1.3" />
+      <g fill="currentColor">
+        <rect x="14.6" y="15" width="2.8" height="15" />
+        <rect x="14.6" y="15" width="10.6" height="1.35" />
+        <rect x="23.9" y="15" width="1.3" height="3.4" />
+        <rect x="14.6" y="21.8" width="7.6" height="1.25" />
+        <rect x="21.4" y="20.6" width="0.9" height="3.6" />
+        <rect x="14.6" y="28.65" width="11" height="1.35" />
+        <rect x="24.3" y="26.4" width="1.3" height="3.6" />
+      </g>
     </svg>
   );
 }
 
-export function Logo({ href = "/", tone = "dark" }: { href?: string; tone?: "dark" | "light" }) {
+export function Wordmark({ className = "" }: { className?: string }) {
+  return <span className={`font-serif font-medium leading-none tracking-[0.01em] ${className}`}>Evermory</span>;
+}
+
+interface LogoProps {
+  href?: string;
+  tone?: "dark" | "light";
+  variant?: "full" | "compact";
+  className?: string;
+}
+
+export function Logo({ href = "/", tone = "dark", variant = "full", className = "" }: LogoProps) {
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2.5 ${tone === "light" ? "text-ivory" : "text-charcoal"}`}
-      aria-label="MemoryLane home"
+      className={`inline-flex items-center gap-2.5 ${tone === "light" ? "text-cream" : "text-burgundy"} ${className}`}
+      aria-label="Evermory home"
     >
-      <LogoMark />
-      <span className="font-serif text-[1.55rem] leading-none tracking-tight">
-        Memory<span className="italic">Lane</span>
-      </span>
+      {variant === "full" && <EvermoryEmblem className="size-9" />}
+      <Wordmark className="text-[1.6rem]" />
     </Link>
   );
 }
