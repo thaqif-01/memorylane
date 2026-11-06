@@ -1,12 +1,14 @@
 "use client";
 
 // Browser side of a guest submission:
-//   1. resize each photo (full size + gallery thumbnail) on a canvas,
+//   1. draw the chosen frame, then resize each photo (full size + gallery
+//      thumbnail) on a canvas,
 //   2. ask the server for signed upload URLs,
 //   3. PUT the files straight to Supabase Storage with real progress,
 //   4. ask the server to record the memories.
 // The server re-checks everything in steps 2 and 4; nothing here is trusted.
 
+import { drawFramed, samplePhoto, FRAMES, type FrameDetails, type FrameId, type FrameSource } from "./frames";
 import type { UploadSlotsResponse } from "./types";
 
 const FULL_EDGE = 2560;
@@ -20,7 +22,7 @@ export interface PreparedPhoto {
   height: number;
 }
 
-type Decoded = { source: CanvasImageSource; width: number; height: number; close: () => void };
+type Decoded = FrameSource & { close: () => void };
 
 async function decode(file: File): Promise<Decoded> {
   if ("createImageBitmap" in window) {
@@ -44,7 +46,7 @@ async function decode(file: File): Promise<Decoded> {
   return { source: img, width: img.naturalWidth, height: img.naturalHeight, close: () => URL.revokeObjectURL(url) };
 }
 
-function render(image: Decoded, maxEdge: number, quality: number): Promise<{ blob: Blob; width: number; height: number }> {
+function render(image: FrameSource, maxEdge: number, quality: number): Promise<{ blob: Blob; width: number; height: number }> {
   const scale = Math.min(1, maxEdge / Math.max(image.width, image.height));
   const width = Math.max(1, Math.round(image.width * scale));
   const height = Math.max(1, Math.round(image.height * scale));
@@ -67,14 +69,43 @@ function render(image: Decoded, maxEdge: number, quality: number): Promise<{ blo
   });
 }
 
-/** Resizes a photo to a high-quality JPEG (longest edge 2560px) plus a 720px thumbnail. */
-export async function preparePhoto(file: File): Promise<PreparedPhoto> {
+/**
+ * Draws the chosen frame (if any), then resizes to a high-quality JPEG
+ * (longest edge 2560px) plus a 720px thumbnail.
+ */
+export async function preparePhoto(file: File, frame: FrameId = "none", details?: FrameDetails): Promise<PreparedPhoto> {
   const image = await decode(file);
   try {
-    let full = await render(image, FULL_EDGE, 0.86);
-    if (full.blob.size > MAX_BYTES) full = await render(image, FULL_EDGE, 0.72);
-    const thumb = await render(image, THUMB_EDGE, 0.8);
+    let source: FrameSource = image;
+    if (frame !== "none" && details) {
+      const framed = await drawFramed(image, frame, FULL_EDGE, details);
+      source = { source: framed, width: framed.width, height: framed.height };
+    }
+    let full = await render(source, FULL_EDGE, 0.86);
+    if (full.blob.size > MAX_BYTES) full = await render(source, FULL_EDGE, 0.72);
+    const thumb = await render(source, THUMB_EDGE, 0.8);
     return { full: full.blob, thumb: thumb.blob, width: full.width, height: full.height };
+  } finally {
+    image.close();
+  }
+}
+
+/**
+ * Small previews of one photo (or a stand-in) in every frame, as object URLs.
+ * The caller revokes them.
+ */
+export async function renderFramePreviews(file: File | null, details: FrameDetails, edge = 420): Promise<Record<FrameId, string>> {
+  const image: Decoded = file ? await decode(file) : { ...samplePhoto(), close: () => {} };
+  try {
+    const entries = await Promise.all(
+      FRAMES.map(async ({ id }) => {
+        const canvas = await drawFramed(image, id, edge, details);
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+        if (!blob) throw new Error("We couldn't preview the frames.");
+        return [id, URL.createObjectURL(blob)] as const;
+      }),
+    );
+    return Object.fromEntries(entries) as Record<FrameId, string>;
   } finally {
     image.close();
   }
@@ -132,7 +163,7 @@ export interface SubmitProgress {
 
 export async function submitMemories(
   slug: string,
-  input: { files: File[]; guestName: string; caption: string },
+  input: { files: File[]; guestName: string; caption: string; frame?: FrameId; frameDetails?: FrameDetails },
   onProgress: (progress: SubmitProgress) => void,
   signal?: AbortSignal,
 ): Promise<number> {
@@ -141,7 +172,7 @@ export async function submitMemories(
   const prepared: PreparedPhoto[] = [];
   for (const [i, file] of files.entries()) {
     signal?.throwIfAborted();
-    prepared.push(await preparePhoto(file));
+    prepared.push(await preparePhoto(file, input.frame, input.frameDetails));
     onProgress({ phase: "preparing", fraction: ((i + 1) / files.length) * 0.1 });
   }
 

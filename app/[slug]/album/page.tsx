@@ -8,7 +8,7 @@ import { Floral } from "@/components/wedding/floral";
 import { ShareMemoriesButton, ShareMemoriesProvider } from "@/components/wedding/share-memories";
 import { WeddingAlbum } from "@/components/wedding/wedding-album";
 import { WeddingFooter } from "@/components/wedding/wedding-invitation";
-import { coupleNames, eventDateLabel } from "@/lib/events/format";
+import { coupleNames, eventDateLabel, frameDetails } from "@/lib/events/format";
 import { getPublicEvent } from "@/lib/events/server";
 
 export async function generateMetadata({ params }: PageProps<"/[slug]/album">): Promise<Metadata> {
@@ -42,7 +42,12 @@ async function AlbumContent({ params }: { params: PageProps<"/[slug]/album">["pa
   if (!event) notFound();
 
   return (
-    <ShareMemoriesProvider slug={event.slug} uploadsEnabled={event.uploadsEnabled} albumHref={`/${event.slug}/album`}>
+    <ShareMemoriesProvider
+      slug={event.slug}
+      uploadsEnabled={event.uploadsEnabled}
+      albumHref={`/${event.slug}/album`}
+      frameDetails={frameDetails(event)}
+    >
       <main className="flex-1 overflow-x-clip">
         <header className="relative isolate overflow-clip px-5 pb-10 pt-6 text-center sm:pb-14">
           <Floral name="corner" priority sizes="(min-width: 640px) 340px, 52vw" className="absolute -left-[10vw] -top-[8vw] -z-10 w-[52vw] max-w-[340px] opacity-90 sm:-left-12 sm:-top-12" />

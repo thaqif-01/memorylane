@@ -3,8 +3,9 @@
 import { Camera, Check, ImagePlus, Loader2, Lock, X } from "lucide-react";
 import Link from "next/link";
 import { createContext, use, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { FRAMES, type FrameDetails, type FrameId } from "@/lib/events/frames";
 import { CAPTION_MAX, GUEST_NAME_MAX, MAX_PHOTOS_PER_SUBMISSION } from "@/lib/events/limits";
-import { submitMemories, type SubmitProgress } from "@/lib/events/upload-client";
+import { renderFramePreviews, submitMemories, type SubmitProgress } from "@/lib/events/upload-client";
 import { ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/image-utils";
 import { Floral } from "./floral";
 
@@ -30,11 +31,14 @@ export function ShareMemoriesProvider({
   slug,
   uploadsEnabled,
   albumHref,
+  frameDetails,
   children,
 }: {
   slug: string;
   uploadsEnabled: boolean;
   albumHref: string;
+  /** The couple's names and date, printed by some photo frames. */
+  frameDetails: FrameDetails;
   children: ReactNode;
 }) {
   const [isOpen, setOpen] = useState(false);
@@ -48,6 +52,7 @@ export function ShareMemoriesProvider({
         <ShareDialog
           slug={slug}
           albumHref={albumHref}
+          frameDetails={frameDetails}
           open={isOpen}
           onClose={() => setOpen(false)}
           onShared={() => setVersion((v) => v + 1)}
@@ -107,15 +112,21 @@ const PHASE_LABEL: Record<SubmitProgress["phase"], string> = {
   saving: "Adding them to the album…",
 };
 
+function revokeAll(urls: Record<string, string>) {
+  Object.values(urls).forEach((url) => URL.revokeObjectURL(url));
+}
+
 function ShareDialog({
   slug,
   albumHref,
+  frameDetails,
   open,
   onClose,
   onShared,
 }: {
   slug: string;
   albumHref: string;
+  frameDetails: FrameDetails;
   open: boolean;
   onClose: () => void;
   onShared: () => void;
@@ -142,7 +153,37 @@ function ShareDialog({
   const [progress, setProgress] = useState<SubmitProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<number | null>(null);
+  const [frame, setFrame] = useState<FrameId>("none");
+  const [previews, setPreviews] = useState<Record<FrameId, string> | null>(null);
   const busy = progress !== null;
+
+  // Frame previews use the guest's first photo, or a stand-in until they pick one.
+  const firstFile = picked[0]?.file ?? null;
+  const previewRef = useRef<Record<FrameId, string> | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    renderFramePreviews(firstFile, frameDetails, 560)
+      .then((urls) => {
+        if (cancelled) return revokeAll(urls);
+        const old = previewRef.current;
+        previewRef.current = urls;
+        setPreviews(urls);
+        if (old) revokeAll(old);
+      })
+      .catch(() => {
+        // Previews are a nicety; the frame is still applied on upload.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, firstFile, frameDetails]);
+  useEffect(
+    () => () => {
+      if (previewRef.current) revokeAll(previewRef.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const dialog = ref.current;
@@ -220,7 +261,7 @@ function ShareDialog({
     try {
       const saved = await submitMemories(
         slug,
-        { files: picked.map((p) => p.file), guestName, caption: wish.trim() },
+        { files: picked.map((p) => p.file), guestName, caption: wish.trim(), frame, frameDetails },
         setProgress,
         abort.current.signal,
       );
@@ -348,6 +389,51 @@ function ShareDialog({
                         ))}
                       </ul>
                     </>
+                  )}
+                </fieldset>
+
+                <fieldset disabled={busy}>
+                  <legend className="text-sm font-bold uppercase tracking-[0.18em] text-bb-slate">Choose a frame</legend>
+                  <div className="mt-3 grid grid-cols-4 gap-2">
+                    {FRAMES.map((option) => {
+                      const selected = option.id === frame;
+                      return (
+                        <button
+                          key={option.id}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setFrame(option.id)}
+                          className={`flex flex-col items-center gap-1.5 rounded-2xl p-1.5 transition-colors ${selected ? "bg-white ring-2 ring-bb-slate" : "hover:bg-white/70"}`}
+                        >
+                          <span className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl bg-bb-sky/60">
+                            {previews ? (
+                              // eslint-disable-next-line @next/next/no-img-element -- local canvas preview
+                              <img src={previews[option.id]} alt="" className="max-h-full max-w-full object-contain" />
+                            ) : (
+                              <Loader2 className="size-4 animate-spin text-bb-slate" aria-hidden />
+                            )}
+                            {selected && (
+                              <span className="absolute right-1 top-1 inline-flex size-5 items-center justify-center rounded-full bg-bb-ink text-white">
+                                <Check className="size-3" aria-hidden />
+                              </span>
+                            )}
+                          </span>
+                          <span className="text-xs font-bold text-bb-ink">{option.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-2.5 text-sm text-bb-slate">
+                    {FRAMES.find((option) => option.id === frame)?.hint}
+                    {frame !== "none" && picked.length > 1 ? " Used for all your photos." : ""}
+                  </p>
+                  {frame !== "none" && previews && (
+                    // eslint-disable-next-line @next/next/no-img-element -- local canvas preview
+                    <img
+                      src={previews[frame]}
+                      alt={`Preview of ${picked.length > 0 ? "your photo" : "a photo"} in the ${FRAMES.find((o) => o.id === frame)?.name} frame`}
+                      className="mx-auto mt-4 max-h-80 w-auto max-w-[78%] rounded-md shadow-[0_18px_40px_-22px_rgb(37_54_74/0.55)]"
+                    />
                   )}
                 </fieldset>
 

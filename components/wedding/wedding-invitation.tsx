@@ -1,6 +1,6 @@
 import { Images } from "lucide-react";
 import Link from "next/link";
-import { coupleNames, DEFAULT_WELCOME, eventDateLabel, venueLabel } from "@/lib/events/format";
+import { coupleNames, DEFAULT_WELCOME, eventDateLabel, frameDetails, venueLabel } from "@/lib/events/format";
 import type { WeddingEvent } from "@/lib/events/types";
 import { Floral } from "./floral";
 import { ShareMemoriesButton, ShareMemoriesProvider } from "./share-memories";
@@ -12,7 +12,7 @@ export function WeddingInvitation({ event }: { event: WeddingEvent }) {
   const albumHref = `/${event.slug}/album`;
 
   return (
-    <ShareMemoriesProvider slug={event.slug} uploadsEnabled={event.uploadsEnabled} albumHref={albumHref}>
+    <ShareMemoriesProvider slug={event.slug} uploadsEnabled={event.uploadsEnabled} albumHref={albumHref} frameDetails={frameDetails(event)}>
       <main className="flex-1 overflow-x-clip">
         <Hero event={event} albumHref={albumHref} />
         <Welcome event={event} />
