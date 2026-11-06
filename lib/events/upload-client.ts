@@ -46,6 +46,19 @@ async function decode(file: File): Promise<Decoded> {
   return { source: img, width: img.naturalWidth, height: img.naturalHeight, close: () => URL.revokeObjectURL(url) };
 }
 
+/** The photo flipped left to right, the way a selfie looked on the camera screen. */
+function mirror(image: FrameSource): FrameSource {
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("This browser can't prepare photos. Please try another browser.");
+  ctx.translate(image.width, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(image.source, 0, 0, image.width, image.height);
+  return { source: canvas, width: image.width, height: image.height };
+}
+
 function render(image: FrameSource, maxEdge: number, quality: number): Promise<{ blob: Blob; width: number; height: number }> {
   const scale = Math.min(1, maxEdge / Math.max(image.width, image.height));
   const width = Math.max(1, Math.round(image.width * scale));
@@ -73,12 +86,17 @@ function render(image: FrameSource, maxEdge: number, quality: number): Promise<{
  * Draws the chosen frame (if any), then resizes to a high-quality JPEG
  * (longest edge 2560px) plus a 720px thumbnail.
  */
-export async function preparePhoto(file: File, frame: FrameId = "none", details?: FrameDetails): Promise<PreparedPhoto> {
+export async function preparePhoto(
+  file: File,
+  frame: FrameId = "none",
+  details?: FrameDetails,
+  flip = false,
+): Promise<PreparedPhoto> {
   const image = await decode(file);
   try {
-    let source: FrameSource = image;
+    let source: FrameSource = flip ? mirror(image) : image;
     if (frame !== "none" && details) {
-      const framed = await drawFramed(image, frame, FULL_EDGE, details);
+      const framed = await drawFramed(source, frame, FULL_EDGE, details);
       source = { source: framed, width: framed.width, height: framed.height };
     }
     let full = await render(source, FULL_EDGE, 0.86);
@@ -94,12 +112,18 @@ export async function preparePhoto(file: File, frame: FrameId = "none", details?
  * Small previews of one photo (or a stand-in) in every frame, as object URLs.
  * The caller revokes them.
  */
-export async function renderFramePreviews(file: File | null, details: FrameDetails, edge = 420): Promise<Record<FrameId, string>> {
+export async function renderFramePreviews(
+  file: File | null,
+  details: FrameDetails,
+  edge = 420,
+  flip = false,
+): Promise<Record<FrameId, string>> {
   const image: Decoded = file ? await decode(file) : { ...samplePhoto(), close: () => {} };
   try {
+    const photo = file && flip ? mirror(image) : image;
     const entries = await Promise.all(
       FRAMES.map(async ({ id }) => {
-        const canvas = await drawFramed(image, id, edge, details);
+        const canvas = await drawFramed(photo, id, edge, details);
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
         if (!blob) throw new Error("We couldn't preview the frames.");
         return [id, URL.createObjectURL(blob)] as const;
@@ -163,7 +187,15 @@ export interface SubmitProgress {
 
 export async function submitMemories(
   slug: string,
-  input: { files: File[]; guestName: string; caption: string; frame?: FrameId; frameDetails?: FrameDetails },
+  input: {
+    files: File[];
+    guestName: string;
+    caption: string;
+    frame?: FrameId;
+    frameDetails?: FrameDetails;
+    /** Per photo: flip left to right before framing. */
+    flips?: boolean[];
+  },
   onProgress: (progress: SubmitProgress) => void,
   signal?: AbortSignal,
 ): Promise<number> {
@@ -172,7 +204,7 @@ export async function submitMemories(
   const prepared: PreparedPhoto[] = [];
   for (const [i, file] of files.entries()) {
     signal?.throwIfAborted();
-    prepared.push(await preparePhoto(file, input.frame, input.frameDetails));
+    prepared.push(await preparePhoto(file, input.frame, input.frameDetails, input.flips?.[i] ?? false));
     onProgress({ phase: "preparing", fraction: ((i + 1) / files.length) * 0.1 });
   }
 

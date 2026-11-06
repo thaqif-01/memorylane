@@ -1,8 +1,9 @@
 "use client";
 
-import { Camera, Check, ImagePlus, Loader2, Lock, X } from "lucide-react";
+import { Camera, Check, FlipHorizontal2, ImagePlus, Loader2, Lock, X } from "lucide-react";
 import Link from "next/link";
 import { createContext, use, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { isFrontCameraPhoto } from "@/lib/events/exif";
 import { FRAMES, type FrameDetails, type FrameId } from "@/lib/events/frames";
 import { CAPTION_MAX, GUEST_NAME_MAX, MAX_PHOTOS_PER_SUBMISSION } from "@/lib/events/limits";
 import { renderFramePreviews, submitMemories, type SubmitProgress } from "@/lib/events/upload-client";
@@ -103,6 +104,8 @@ interface Picked {
   key: string;
   file: File;
   url: string;
+  /** Flip left to right before sharing. */
+  flip: boolean;
 }
 
 const NAME_KEY = "evermory-guest-name";
@@ -159,11 +162,12 @@ function ShareDialog({
 
   // Frame previews use the guest's first photo, or a stand-in until they pick one.
   const firstFile = picked[0]?.file ?? null;
+  const firstFlip = picked[0]?.flip ?? false;
   const previewRef = useRef<Record<FrameId, string> | null>(null);
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    renderFramePreviews(firstFile, frameDetails, 560)
+    renderFramePreviews(firstFile, frameDetails, 560, firstFlip)
       .then((urls) => {
         if (cancelled) return revokeAll(urls);
         const old = previewRef.current;
@@ -177,7 +181,7 @@ function ShareDialog({
     return () => {
       cancelled = true;
     };
-  }, [open, firstFile, frameDetails]);
+  }, [open, firstFile, firstFlip, frameDetails]);
   useEffect(
     () => () => {
       if (previewRef.current) revokeAll(previewRef.current);
@@ -215,25 +219,40 @@ function ShareDialog({
     setProgress(null);
   }
 
-  function addFiles(list: FileList | null) {
+  /**
+   * `fromCamera`: taken just now with "Take a photo". iPhones save selfies the
+   * opposite way round from the mirrored camera screen, so front-camera shots
+   * start flipped to match what the guest saw. Gallery photos stay as they are.
+   */
+  async function addFiles(list: FileList | null, fromCamera = false) {
     if (!list || list.length === 0) return;
-    const next = [...picked];
+    const files = Array.from(list);
+    const room = MAX_PHOTOS_PER_SUBMISSION - picked.length;
     const problems: string[] = [];
-    for (const file of Array.from(list)) {
-      if (next.length >= MAX_PHOTOS_PER_SUBMISSION) {
+    const accepted: File[] = [];
+    for (const file of files) {
+      if (accepted.length >= room) {
         problems.push(`You can share up to ${MAX_PHOTOS_PER_SUBMISSION} photos at a time. Send the rest in another round.`);
         break;
       }
       const problem = validateImageFile(file);
-      if (problem) {
-        problems.push(`${file.name}: ${problem}`);
-        continue;
-      }
-      next.push({ key: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`, file, url: URL.createObjectURL(file) });
+      if (problem) problems.push(`${file.name}: ${problem}`);
+      else accepted.push(file);
     }
-    setPicked(next);
+    const flips = fromCamera ? await Promise.all(accepted.map(isFrontCameraPhoto)) : accepted.map(() => false);
+    const added = accepted.map((file, i) => ({
+      key: `${file.name}-${file.size}-${file.lastModified}-${Math.random()}`,
+      file,
+      url: URL.createObjectURL(file),
+      flip: flips[i],
+    }));
+    setPicked((current) => [...current, ...added].slice(0, MAX_PHOTOS_PER_SUBMISSION));
     setNotices(problems);
     setError(null);
+  }
+
+  function toggleFlip(key: string) {
+    setPicked((current) => current.map((p) => (p.key === key ? { ...p, flip: !p.flip } : p)));
   }
 
   function remove(key: string) {
@@ -261,7 +280,7 @@ function ShareDialog({
     try {
       const saved = await submitMemories(
         slug,
-        { files: picked.map((p) => p.file), guestName, caption: wish.trim(), frame, frameDetails },
+        { files: picked.map((p) => p.file), flips: picked.map((p) => p.flip), guestName, caption: wish.trim(), frame, frameDetails },
         setProgress,
         abort.current.signal,
       );
@@ -352,8 +371,8 @@ function ShareDialog({
                       Take a photo
                     </button>
                   </div>
-                  <input ref={galleryInput} type="file" accept={ACCEPT_ATTRIBUTE} multiple hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
-                  <input ref={cameraInput} type="file" accept={ACCEPT_ATTRIBUTE} capture="environment" hidden onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }} />
+                  <input ref={galleryInput} type="file" accept={ACCEPT_ATTRIBUTE} multiple hidden onChange={(e) => { void addFiles(e.target.files); e.target.value = ""; }} />
+                  <input ref={cameraInput} type="file" accept={ACCEPT_ATTRIBUTE} capture="environment" hidden onChange={(e) => { void addFiles(e.target.files, true); e.target.value = ""; }} />
                   <p className="mt-2.5 text-sm text-bb-slate">
                     JPG, PNG or WebP, up to 10 MB each. Up to {MAX_PHOTOS_PER_SUBMISSION} photos at a time.
                   </p>
@@ -376,7 +395,11 @@ function ShareDialog({
                           <li key={p.key} className="relative aspect-square overflow-hidden rounded-xl bg-bb-sky">
                             {/* Local blob preview; next/image can't optimise object URLs. */}
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={p.url} alt={`Selected photo ${i + 1}`} className="size-full object-cover" />
+                            <img
+                              src={p.url}
+                              alt={`Selected photo ${i + 1}`}
+                              className={`size-full object-cover transition-transform duration-300 ${p.flip ? "-scale-x-100" : ""}`}
+                            />
                             <button
                               type="button"
                               onClick={() => remove(p.key)}
@@ -385,9 +408,22 @@ function ShareDialog({
                             >
                               <X className="size-4" aria-hidden />
                             </button>
+                            <button
+                              type="button"
+                              onClick={() => toggleFlip(p.key)}
+                              aria-pressed={p.flip}
+                              aria-label={`Flip photo ${i + 1}`}
+                              className={`absolute bottom-1 left-1 inline-flex size-9 items-center justify-center rounded-full backdrop-blur-sm transition-colors ${p.flip ? "bg-white text-bb-ink" : "bg-bb-ink/75 text-white hover:bg-bb-ink"}`}
+                            >
+                              <FlipHorizontal2 className="size-4" aria-hidden />
+                            </button>
                           </li>
                         ))}
                       </ul>
+                      <p className="mt-2 text-xs text-bb-slate">
+                        Selfies taken here are saved the way you saw them on screen. Tap{" "}
+                        <FlipHorizontal2 className="inline size-3.5 align-[-2px]" aria-label="flip" /> to flip any photo.
+                      </p>
                     </>
                   )}
                 </fieldset>
