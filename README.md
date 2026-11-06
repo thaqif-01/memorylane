@@ -6,8 +6,13 @@ Evermory is a digital wedding guestbook. Guests scan a QR code, add a photo and
 a few words, and everything gathers in one album the couple can keep. It also
 adapts to corporate annual dinners, birthdays and other special events.
 
-> **This is a demo.** There is no backend, database, real authentication or
-> file storage. Everything runs in the browser with sample data.
+The site has two parts:
+
+- **Real customer events** at `/[slug]` (the first is `/thaqif-aina`), backed by
+  Supabase: database, photo storage, organiser sign-in and Row Level Security.
+  See [Customer events (Supabase)](#customer-events-supabase).
+- **The marketing site and sample demo** (`/`, `/event/demo`, `/admin`,
+  `/themes`), which still runs entirely in the browser with sample data.
 
 (The project folder and repository are still called `memorylane`, the
 prototype's earlier name. Renaming them is optional and doesn't affect the site.)
@@ -76,6 +81,10 @@ same path. For a full-colour illustration, set its `mode` to `"image"` in
 | `/admin/qr` | QR code preview, colour and size options, PNG download, copy link |
 | `/admin/settings` | Gallery visibility, access code, participation toggles, reset demo data |
 | `/themes` and `/themes/[wedding, annual-dinner, birthday, special-event]` | Event theme previews |
+| `/[slug]` | **Real event.** Guest invitation from the QR code, with "Share Your Memories" upload |
+| `/[slug]/album` | **Real event.** Shared gallery of every guest's photos |
+| `/[slug]/admin/login` | **Real event.** Organiser sign-in (Supabase Auth) |
+| `/[slug]/admin` | **Real event.** Dashboard: overview, manage/delete/ZIP memories, event settings, cover image, QR code |
 
 ## Project structure
 
@@ -139,13 +148,116 @@ never overwrites existing files unless you pass `--force`.
 | QR code | Generated in the browser, links to `/event/demo` on the current host | Per-event short links |
 | Creating a guestbook | "Create Your Wedding Guestbook" opens the demo dashboard | Sign-up, event creation, payments |
 
-`lib/demo-store.ts` is the single integration point: replace the bodies of
-`demoActions` with API calls and the initial `load()` with a fetch, and the
-components can stay as they are. Supabase is intentionally **not** installed yet.
+This table describes the sample demo only. Real customer events use Supabase
+(see above) and share none of this simulated state.
+
+## Customer events (Supabase)
+
+Every customer event (`thaqif-aina`, later `daniel-aishah`, `akmal-sarah`, …)
+runs on the same code and the same Supabase project. An event is a row in
+`events`; its guest page, album, dashboard, storage folder and organisers all
+hang off that row. **Adding a wedding means adding rows, not copying code.**
+
+### How it fits together
+
+| Piece | Where |
+| --- | --- |
+| Schema, RLS, storage bucket and policies | `supabase/migrations/20261106000000_events_memories.sql` |
+| First event (Alt Thaqif & Nuren Aina) | `supabase/seed/01_thaqif_aina_event.sql` |
+| Give an organiser access to an event | `supabase/seed/02_link_organiser.sql` |
+| Supabase clients (browser, organiser session, anon, service role) | `lib/supabase/` |
+| Data access layer and the organiser access check | `lib/events/server.ts` |
+| Guest upload API (signed upload URLs, then record) | `app/api/events/[slug]/uploads`, `app/api/events/[slug]/memories` |
+| Organiser server actions (delete, settings, cover, downloads) | `app/[slug]/admin/actions.ts` |
+| Pages | `app/[slug]/…` |
+| Baby blue floral theme components | `components/wedding/` |
+| Watercolour florals (generated, replaceable) | `public/images/botanicals/wedding/`, `scripts/generate-wedding-florals.mjs` |
+| Session refresh for organiser pages | `proxy.ts` |
+
+### Security model
+
+- **Guests** (anonymous) can read active events and their memories. They cannot
+  write to any table or touch storage directly. A submission is two server
+  requests: the first checks the event is active and uploads are open, then
+  hands out one signed upload URL per photo for a path the server chooses
+  (`events/<event id>/memories/<memory id>/…`). The second checks each file
+  exists in storage, is at most 10 MB and is JPG/PNG/WebP, then writes the rows
+  with the service role. The bucket enforces the same size and type limits.
+- **Photos are private.** The `memories` bucket is not public; the album gets
+  signed URLs that expire after an hour.
+- **Organisers** sign in with Supabase Auth. Every dashboard page and server
+  action calls `getOrganiserAccess(slug)`, which verifies the session with
+  Supabase and checks `event_organisers` for that exact event. Their changes
+  then run through their own session, so RLS checks again in the database: an
+  organiser can only read, edit or delete their own event, even with a forged
+  request. They can edit presentation fields only (not slug, theme or active).
+- **Nobody can create events or organiser links through the API**: do that in
+  the SQL editor.
+- The service role key is read only in `lib/supabase/server.ts`, which imports
+  `server-only`, so bundling it into browser code fails the build.
+
+### One-time setup
+
+1. **Create a Supabase project** at supabase.com (region: Southeast Asia
+   (Singapore) is closest to Malaysian guests).
+2. **Run the SQL** in Supabase → SQL Editor, in this order:
+   `supabase/migrations/20261106000000_events_memories.sql`, then
+   `supabase/seed/01_thaqif_aina_event.sql`. This creates the tables, policies,
+   the private `memories` bucket (10 MB limit, JPG/PNG/WebP only) and the
+   `thaqif-aina` event.
+3. **Turn off public sign-ups**: Authentication → Sign In / Providers → keep
+   Email enabled, switch off "Allow new users to sign up".
+4. **Create the organiser**: Authentication → Users → Add user → Create new
+   user, with their email and a strong password, tick "Auto Confirm User".
+5. **Link them to the event**: put their email in
+   `supabase/seed/02_link_organiser.sql` and run it. It should return one row.
+6. **Environment variables**: copy `.env.example` to `.env.local` and fill in
+   the values from Project Settings → API (Data API / API Keys). Add the same
+   four variables in Vercel → evermory → Settings → Environment Variables
+   (Production and Preview), then redeploy.
+
+| Variable | Secret? |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | No |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`; legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works) | No |
+| `SUPABASE_SECRET_KEY` (`sb_secret_…`; legacy `SUPABASE_SERVICE_ROLE_KEY` also works) | **Yes**: server only |
+| `NEXT_PUBLIC_SITE_URL` (`https://guestbook.nyoptech.my`) | No |
+
+### Adding another wedding
+
+```sql
+insert into public.events (slug, groom_name, bride_name)
+values ('daniel-aishah', 'Daniel', 'Aishah');
+```
+
+Then create that couple's organiser user and run `02_link_organiser.sql` with
+the new slug and email. Their pages are live at `/daniel-aishah` immediately.
+
+### Testing an event
+
+- Guest: open `/thaqif-aina` on a phone, tap **Share Your Memories**, choose or
+  take photos, add a name and wish, submit, then open **View the Album**.
+- Organiser: `/thaqif-aina/admin/login`. Check totals, delete a photo, select
+  several and download a ZIP (photos plus `memories.csv` and `README.txt`),
+  change the date/venue in Settings and see the guest page update, upload a
+  cover image, pause uploads, and download the QR PNG.
+- Access: sign in as an organiser of a different event and open
+  `/thaqif-aina/admin`; you should see "This dashboard isn't yours".
+
+### Known limits
+
+- No rate limiting or CAPTCHA on guest uploads yet; a determined visitor could
+  upload many photos. Worth adding before large public events.
+- If a guest closes the page mid-upload, already-uploaded files can remain in
+  storage without a database row (invisible to everyone). A periodic cleanup
+  could remove them.
+- Photos are stored resized to 2560px on the long edge (plenty for prints up
+  to roughly A4), not as the camera's original file.
 
 ## Deploying the prototype to Vercel
 
-No environment variables are needed.
+The sample demo needs no environment variables. Customer events need the four
+Supabase variables listed under [One-time setup](#one-time-setup).
 
 1. Push this folder to its GitHub repository.
 2. On vercel.com, choose **Add New → Project** and import the repository.

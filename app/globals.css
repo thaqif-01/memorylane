@@ -29,6 +29,18 @@
   --color-success-soft: #e4ece1;
   --color-danger: #b3261e;
 
+  /*
+   * Baby blue floral wedding theme (customer event pages under /[slug] only).
+   * Separate names, so the Evermory brand tokens above are untouched.
+   */
+  --color-bb-sky: #dcebfa; /* baby blue: washes, selected states */
+  --color-bb-soft: #a9c9e8; /* soft blue: rules, borders, accents */
+  --color-bb-mist: #f5f8fc; /* page background */
+  --color-bb-line: #d6e4f2; /* hairlines on mist */
+  --color-bb-slate: #526d8c; /* secondary text, 5:1 on mist */
+  --color-bb-ink: #25364a; /* headings, body, primary buttons */
+  --color-bb-deep: #34506e; /* primary button hover */
+
   --shadow-soft: 0 1px 2px rgb(58 0 12 / 0.04), 0 10px 28px -16px rgb(58 0 12 / 0.18);
   --shadow-lift: 0 2px 6px rgb(58 0 12 / 0.06), 0 24px 48px -24px rgb(58 0 12 / 0.32);
 
@@ -49,6 +61,9 @@
 @theme inline {
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  /* Wedding theme fonts, loaded only by app/[slug]/layout.tsx. */
+  --font-wedding: var(--font-wedding-serif), ui-serif, Georgia, serif;
+  --font-script: var(--font-wedding-script), cursive;
 }
 
 :root {
@@ -102,6 +117,25 @@ dialog::backdrop {
 
 dialog[open] {
   animation: fade-up 0.2s ease-out both;
+}
+
+/* Wedding theme dialogs: a misty blue veil instead of the burgundy one. */
+dialog.bb-dialog::backdrop {
+  background: rgb(37 54 74 / 0.55);
+  backdrop-filter: blur(6px);
+}
+
+/* Wedding headings use the theme ink, not the brand burgundy (base layer, so utilities still win). */
+@layer base {
+  .bb-theme :where(h1, h2, h3) {
+    color: var(--color-bb-ink);
+  }
+}
+.bb-theme ::selection {
+  background: var(--color-bb-sky);
+}
+.bb-theme :focus-visible {
+  outline-color: var(--color-bb-slate);
 }
 
 @media (prefers-reduced-motion: reduce) {
