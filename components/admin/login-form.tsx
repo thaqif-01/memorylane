@@ -52,19 +52,19 @@ export function LoginForm() {
       <div className="flex flex-col px-5 py-8 sm:px-10">
         <div className="flex items-center justify-between">
           <Logo />
-          <Link href="/" className="inline-flex items-center gap-1.5 text-sm text-ink hover:text-burgundy">
-            <ArrowLeft className="size-4" aria-hidden /> Back to home
+          <Link href="/demo" className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink hover:text-forest">
+            <ArrowLeft className="size-4" aria-hidden /> Back to demo
           </Link>
         </div>
 
         <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
-          <p className="font-serif text-lg italic text-wine">Organiser sign in</p>
-          <h1 className="mt-3 font-serif text-5xl text-burgundy">Welcome back</h1>
+          <p className="font-serif text-lg italic text-moss">Organiser sign in</p>
+          <h1 className="mt-3 font-serif text-5xl text-forest">Welcome back</h1>
           <p className="mt-3 text-muted">Sign in to manage your event, review memories and download your album.</p>
 
           <form onSubmit={onSubmit} noValidate className="mt-10 space-y-5">
             <div>
-              <label htmlFor={emailId} className="font-bold text-burgundy">
+              <label htmlFor={emailId} className="font-bold text-forest">
                 Email
               </label>
               <input
@@ -73,11 +73,11 @@ export function LoginForm() {
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25"
+                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-forest focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/25"
               />
             </div>
             <div>
-              <label htmlFor={passwordId} className="font-bold text-burgundy">
+              <label htmlFor={passwordId} className="font-bold text-forest">
                 Password
               </label>
               <div className="relative mt-2">
@@ -87,14 +87,14 @@ export function LoginForm() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="h-12 w-full rounded-xl border border-line bg-card pl-4 pr-12 text-base text-burgundy focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25"
+                  className="h-12 w-full rounded-xl border border-line bg-card pl-4 pr-12 text-base text-forest focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/25"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-1.5 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:bg-burgundy/5 hover:text-burgundy"
+                  className="absolute right-1.5 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted hover:bg-forest/5 hover:text-forest"
                 >
                   {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 </button>
@@ -118,15 +118,15 @@ export function LoginForm() {
             </Button>
           </form>
 
-          <aside className="mt-8 rounded-2xl border border-wine/30 bg-blush/40 p-5" aria-labelledby="demo-access">
-            <h2 id="demo-access" className="flex items-center gap-2 font-bold text-burgundy">
-              <FlaskConical className="size-4 text-wine" aria-hidden /> Demo access
+          <aside className="mt-8 rounded-2xl border border-moss/30 bg-tint/40 p-5" aria-labelledby="demo-access">
+            <h2 id="demo-access" className="flex items-center gap-2 font-bold text-forest">
+              <FlaskConical className="size-4 text-moss" aria-hidden /> Demo access
             </h2>
             <dl className="mt-3 grid grid-cols-[5rem_1fr] gap-y-1 text-sm">
               <dt className="text-muted">Email</dt>
-              <dd className="font-mono text-[0.82rem] text-burgundy">{DEMO_CREDENTIALS.email}</dd>
+              <dd className="font-mono text-[0.82rem] text-forest">{DEMO_CREDENTIALS.email}</dd>
               <dt className="text-muted">Password</dt>
-              <dd className="font-mono text-[0.82rem] text-burgundy">{DEMO_CREDENTIALS.password}</dd>
+              <dd className="font-mono text-[0.82rem] text-forest">{DEMO_CREDENTIALS.password}</dd>
             </dl>
             <Button
               variant="secondary"
@@ -147,15 +147,15 @@ export function LoginForm() {
         </main>
       </div>
 
-      <div className="relative hidden overflow-hidden bg-burgundy lg:block">
+      <div className="relative hidden overflow-hidden bg-forest lg:block">
         <Image src={image.src} alt="" fill loading="eager" fetchPriority="high" sizes="55vw" className="object-cover opacity-90" />
-        <div className="absolute inset-0 bg-gradient-to-t from-burgundy/80 via-transparent to-transparent" />
-        <Botanical name="roseCornerSpray" className="absolute -left-6 -top-4 w-80 text-cream/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-transparent" />
+        <Botanical name="roseCornerSpray" className="absolute -left-6 -top-4 w-80 text-mist/45" />
         <figure className="absolute inset-x-12 bottom-12 max-w-md text-ivory">
           <blockquote className="font-serif text-3xl italic leading-snug">
             &ldquo;Table 7 before the chaos began. Thank you for seating all the cousins together.&rdquo;
           </blockquote>
-          <figcaption className="mt-4 text-sm text-cream/80">Kavin · Aisyah &amp; Daniel&apos;s wedding</figcaption>
+          <figcaption className="mt-4 text-sm text-mist/80">Kavin · Aisyah &amp; Daniel&apos;s wedding</figcaption>
         </figure>
       </div>
     </div>

@@ -33,6 +33,28 @@ export const homeHeroDetail: ImageAsset = {
   alt: "A guest's photo of the bride's bouquet resting on a table",
 };
 
+/**
+ * 0. Marketing homepage (Deep Forest / Sage palette placeholders).
+ *    Replace each file in public/images/marketing with a real event photo,
+ *    same 4:5 portrait ratio:
+ *      hero-celebration.jpg ... guests celebrating, phones out, warm light
+ *      hero-guest-phone.jpg ... unused spare, a guest scanning the QR card
+ *      events-wedding.jpg ..... a wedding or engagement moment
+ *      events-corporate.jpg ... a corporate event or annual dinner
+ *      events-birthday.jpg .... a birthday celebration
+ *      events-family.jpg ...... a family gathering or reunion
+ */
+const marketing = (file: string, alt: string): ImageAsset => ({ src: `/images/marketing/${file}`, ...PORTRAIT, alt });
+
+export const marketingImages = {
+  hero: marketing("hero-celebration.jpg", "Guests at a celebration sharing photos from their phones"),
+  guestPhone: marketing("hero-guest-phone.jpg", "A guest scanning the event QR code on a table card"),
+  wedding: marketing("events-wedding.jpg", "A couple and their guests at a wedding reception"),
+  corporate: marketing("events-corporate.jpg", "Colleagues at a company annual dinner"),
+  birthday: marketing("events-birthday.jpg", "Friends gathered around a birthday cake"),
+  family: marketing("events-family.jpg", "Three generations of a family at a reunion"),
+} satisfies Record<string, ImageAsset>;
+
 /** 2 and 4 to 6. Event covers, used on the guest invitation page. */
 export const coverImages = {
   wedding: {

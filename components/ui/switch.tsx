@@ -12,7 +12,7 @@ export function Switch({ checked, onChange, label, description, id }: SwitchProp
   return (
     <div className="flex items-start justify-between gap-6">
       <div>
-        <p id={id ? `${id}-label` : undefined} className="text-sm font-medium text-burgundy">
+        <p id={id ? `${id}-label` : undefined} className="text-sm font-medium text-forest">
           {label}
         </p>
         {description && <p className="mt-1 text-sm leading-relaxed text-muted">{description}</p>}
@@ -25,7 +25,7 @@ export function Switch({ checked, onChange, label, description, id }: SwitchProp
         aria-labelledby={id ? `${id}-label` : undefined}
         onClick={() => onChange(!checked)}
         className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-          checked ? "bg-success" : "bg-burgundy/20"
+          checked ? "bg-success" : "bg-forest/20"
         }`}
       >
         <span

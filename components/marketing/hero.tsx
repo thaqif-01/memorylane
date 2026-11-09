@@ -1,68 +1,66 @@
-import { QrCode } from "lucide-react";
 import Image from "next/image";
+import { EvermoryEmblem } from "@/components/layout/logo";
 import { Botanical } from "@/components/ui/botanical";
 import { ButtonLink } from "@/components/ui/button";
-import { homeHero, homeHeroDetail } from "@/lib/image-assets";
+import { marketingImages } from "@/lib/image-assets";
+import { EventQr } from "./event-qr";
 
+// Headline and product promise on the left; on the right, an event photograph
+// with the printed QR table card guests actually meet, which explains the
+// product at a glance.
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-ivory">
-      {/* Rose sprays grow in from the corners, kept clear of the copy. */}
-      <Botanical name="roseCornerSpray" className="absolute -left-14 -top-10 w-56 text-wine/55 sm:w-72 lg:-left-10 lg:w-[22rem]" />
-      <Botanical name="roseCornerSpray" flip="xy" className="absolute -bottom-12 -right-16 hidden w-80 text-wine/45 lg:block" />
+      <Botanical name="leafBranch" className="absolute -left-6 top-24 hidden w-16 -rotate-[18deg] text-sage/60 lg:block" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-36 sm:px-8 sm:pt-44 lg:grid-cols-12 lg:gap-8 lg:pb-32 lg:pt-36">
-        <div className="lg:col-span-6 lg:pt-10">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-wine">The digital wedding guestbook</p>
-          <h1 className="mt-6 font-serif text-[2.7rem] leading-[1.06] sm:text-[3.6rem] lg:text-[4.1rem]">
-            <span className="block">Every guest.</span>
-            <span className="block sm:pl-10">Every moment.</span>
-            <em className="mt-1 block text-wine sm:pl-20">Every memory worth keeping.</em>
+      <div className="relative mx-auto grid max-w-7xl gap-14 px-4 pb-20 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-28 lg:pt-20">
+        <div className="lg:col-span-6">
+          <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Digital event guestbook</p>
+          <h1 className="mt-5 font-serif text-[2.55rem] leading-[1.08] text-forest sm:text-[3.5rem] lg:text-[4rem]">
+            Every guest has a moment worth remembering.
           </h1>
-          <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink">
-            Your guests capture the moments you might miss. From heartfelt wishes to joyful celebrations, bring every
-            memory together in one beautiful collection.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink">
+            Bring every photo, video and message together in one beautiful place. One QR code. Every guest. Every memory.
           </p>
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/admin/login" size="lg">
-              Create Your Wedding Guestbook
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/demo" size="lg">
+              Explore Demo
             </ButtonLink>
-            <ButtonLink href="/event/demo" size="lg" variant="secondary">
-              Explore Sample Wedding
+            <ButtonLink href="/#templates" size="lg" variant="secondary">
+              View Templates
             </ButtonLink>
           </div>
-          <p className="mt-8 flex items-start gap-2.5 text-[0.95rem] text-muted">
-            <QrCode className="mt-0.5 size-[1.1rem] shrink-0 text-wine" aria-hidden />
-            Guests don&apos;t need an app. They scan a QR code and share from their phone.
+          <p className="mt-9 max-w-md border-l-2 border-sand pl-4 text-[0.95rem] leading-relaxed text-muted">
+            Guests scan a QR code at your event and share straight from their phone browser. No app and no sign-up. You
+            keep every memory in a private dashboard.
           </p>
         </div>
 
-        {/* Editorial pairing: a large arch-framed photograph with a smaller
-            guest photo mounted over its corner, like a print on a page. */}
         <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none">
-          <div className="relative ml-auto w-[86%] lg:w-[78%]">
-            <div aria-hidden className="absolute -inset-3 rounded-t-full border border-wine/25" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-sand">
+          <div className="relative ml-auto w-[88%] lg:w-[80%]">
+            <div aria-hidden className="absolute -inset-3 rounded-t-full border border-sage/70" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-paper">
               <Image
-                src={homeHero.src}
-                alt={homeHero.alt}
+                src={marketingImages.hero.src}
+                alt={marketingImages.hero.alt}
                 fill
                 loading="eager"
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 34rem, (min-width: 640px) 24rem, 80vw"
+                sizes="(min-width: 1024px) 34rem, (min-width: 640px) 26rem, 80vw"
                 className="object-cover"
               />
             </div>
           </div>
-          <figure className="absolute -bottom-10 left-0 w-[46%] -rotate-3 bg-card p-2.5 pb-3 shadow-lift lg:-bottom-14 lg:w-[40%]">
-            <div className="relative aspect-[4/5] overflow-hidden bg-sand">
-              <Image src={homeHeroDetail.src} alt={homeHeroDetail.alt} fill sizes="(min-width: 1024px) 15rem, 40vw" className="object-cover" />
+
+          {/* The printed table card guests scan. The QR code is real and opens the sample event. */}
+          <div className="absolute -bottom-8 left-0 w-[44%] max-w-[13rem] -rotate-2 bg-card p-2 shadow-lift lg:-bottom-10">
+            <div className="border border-sand px-3 pb-4 pt-3.5 text-center">
+              <EvermoryEmblem className="mx-auto size-6 text-forest" />
+              <p className="mt-1.5 font-serif text-[0.95rem] italic leading-tight text-forest">Share your memories</p>
+              <EventQr className="mx-auto mt-3 w-[72%]" />
+              <p className="mt-2.5 text-[0.7rem] uppercase tracking-[0.14em] text-muted">Scan with your camera</p>
             </div>
-            <figcaption className="px-1 pt-2.5 font-serif text-[0.95rem] italic leading-snug text-burgundy">
-              &ldquo;Tok Wan held Nenek&apos;s hand through the whole akad.&rdquo;
-              <span className="mt-1 block font-sans text-xs not-italic tracking-[0.12em] text-muted uppercase">Auntie Rosmah</span>
-            </figcaption>
-          </figure>
+          </div>
         </div>
       </div>
     </section>

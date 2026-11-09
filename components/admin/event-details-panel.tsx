@@ -31,7 +31,7 @@ const toDraft = (e: EventDetails): Draft => ({
 });
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25";
+  "mt-2 w-full rounded-xl border border-line bg-card px-4 text-base text-forest focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/25";
 
 export function EventDetailsPanel() {
   const { event } = useDemoState();
@@ -142,7 +142,7 @@ export function EventDetailsPanel() {
               </div>
 
               <fieldset>
-                <legend className="font-bold text-burgundy">Cover image</legend>
+                <legend className="font-bold text-forest">Cover image</legend>
                 <p className="mt-1 text-sm text-muted">Placeholder covers for now. Your own photos can replace them later.</p>
                 <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   {COVER_OPTIONS.map((option) => {
@@ -158,13 +158,13 @@ export function EventDetailsPanel() {
                           className="peer sr-only"
                         />
                         <span
-                          className={`relative block aspect-[16/9] overflow-hidden rounded-lg border-2 bg-sand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-wine ${
-                            active ? "border-wine" : "border-transparent hover:border-line"
+                          className={`relative block aspect-[16/9] overflow-hidden rounded-lg border-2 bg-sand peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-moss ${
+                            active ? "border-moss" : "border-transparent hover:border-line"
                           }`}
                         >
                           <Image src={cover.src} alt="" fill sizes="160px" className="object-cover" />
                         </span>
-                        <span className={`mt-1.5 block text-sm ${active ? "font-bold text-burgundy" : "text-muted"}`}>
+                        <span className={`mt-1.5 block text-sm ${active ? "font-bold text-forest" : "text-muted"}`}>
                           {option.label}
                         </span>
                       </label>
@@ -174,7 +174,7 @@ export function EventDetailsPanel() {
               </fieldset>
 
               <fieldset>
-                <legend className="font-bold text-burgundy">Event category</legend>
+                <legend className="font-bold text-forest">Event category</legend>
                 <p className="mt-1 text-sm text-muted">Sets the visual theme guests see.</p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {THEME_LIST.map((theme) => {
@@ -183,7 +183,7 @@ export function EventDetailsPanel() {
                       <label
                         key={theme.category}
                         className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition-colors ${
-                          active ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
+                          active ? "border-moss bg-card ring-1 ring-moss" : "border-line bg-card/60 hover:border-forest/30"
                         }`}
                       >
                         <input
@@ -192,10 +192,10 @@ export function EventDetailsPanel() {
                           value={theme.category}
                           checked={active}
                           onChange={() => set("category", theme.category as EventCategory)}
-                          className="mt-1 accent-burgundy"
+                          className="mt-1 accent-forest"
                         />
                         <span>
-                          <span className="block font-bold text-burgundy">{theme.label}</span>
+                          <span className="block font-bold text-forest">{theme.label}</span>
                           <span className="mt-0.5 block text-sm leading-relaxed text-muted">{theme.summary}</span>
                         </span>
                       </label>
@@ -231,7 +231,7 @@ export function EventDetailsPanel() {
               theme={previewTheme}
               content={{ ...draft, cover: draft.coverImage }}
             />
-            <Link href={`/themes/${previewTheme.slug}`} target="_blank" className="mt-4 inline-flex items-center gap-1 text-sm text-wine hover:underline">
+            <Link href={`/themes/${previewTheme.slug}`} target="_blank" className="mt-4 inline-flex items-center gap-1 text-sm text-moss hover:underline">
               Full {previewTheme.label.toLowerCase()} theme preview <ExternalLink className="size-3.5" aria-hidden />
             </Link>
           </Panel>
@@ -245,7 +245,7 @@ function Field({ id, label, error, counter, children }: { id: string; label: str
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="font-bold text-burgundy">
+        <label htmlFor={id} className="font-bold text-forest">
           {label}
         </label>
         {counter && <span className="text-sm text-muted">{counter}</span>}

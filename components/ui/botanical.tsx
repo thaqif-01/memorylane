@@ -3,7 +3,7 @@ import { botanicals, type BotanicalAsset, type BotanicalName } from "@/lib/botan
 
 interface BotanicalProps {
   name: BotanicalName;
-  /** Size, position and colour, e.g. "absolute -left-8 top-0 w-64 text-wine/50". */
+  /** Size, position and colour, e.g. "absolute -left-8 top-0 w-64 text-moss/50". */
   className?: string;
   /** Mirror the artwork so one drawing can sit in any corner. */
   flip?: "x" | "y" | "xy";

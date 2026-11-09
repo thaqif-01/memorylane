@@ -41,7 +41,7 @@ export function OverviewPanel() {
           </ButtonLink>
         }
       >
-        Here&apos;s how <span className="text-burgundy">{event.name}</span> is coming together.
+        Here&apos;s how <span className="text-forest">{event.name}</span> is coming together.
       </PageHeader>
 
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
@@ -51,7 +51,7 @@ export function OverviewPanel() {
               <p className="text-sm">{stat.label}</p>
               <stat.icon className="size-4" aria-hidden />
             </div>
-            <p className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">{stat.value}</p>
+            <p className="mt-3 font-serif text-4xl text-forest sm:text-5xl">{stat.value}</p>
             {stat.note && <p className="mt-1 text-sm text-muted">{stat.note}</p>}
           </li>
         ))}
@@ -61,7 +61,7 @@ export function OverviewPanel() {
         <Panel
           title="Recent uploads"
           actions={
-            <Link href="/admin/memories" className="inline-flex items-center gap-1 text-sm font-bold text-wine hover:underline">
+            <Link href="/admin/memories" className="inline-flex items-center gap-1 text-sm font-bold text-moss hover:underline">
               View all <ArrowRight className="size-4" aria-hidden />
             </Link>
           }
@@ -81,13 +81,13 @@ export function OverviewPanel() {
                     className="w-14 shrink-0 rounded-lg"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-burgundy">{memory.guestName ?? "Anonymous guest"}</p>
+                    <p className="truncate font-bold text-forest">{memory.guestName ?? "Anonymous guest"}</p>
                     <p className="truncate text-sm text-muted">{memory.caption}</p>
                   </div>
                   <div className="hidden shrink-0 text-right text-sm text-muted sm:block">
                     {formatTimestamp(memory.createdAt)}
                     {memory.hidden && (
-                      <span className="mt-1 flex items-center justify-end gap-1 text-wine">
+                      <span className="mt-1 flex items-center justify-end gap-1 text-moss">
                         <EyeOff className="size-3" aria-hidden /> Hidden
                       </span>
                     )}
@@ -103,22 +103,22 @@ export function OverviewPanel() {
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <StatusPill open={event.submissionsOpen} />
-                <Link href="/admin/event" className="text-sm text-wine hover:underline">
+                <Link href="/admin/event" className="text-sm text-moss hover:underline">
                   Edit details
                 </Link>
               </div>
               <dl className="space-y-1 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Date</dt>
-                  <dd className="text-right text-burgundy">{formatEventDate(event.date)}</dd>
+                  <dd className="text-right text-forest">{formatEventDate(event.date)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Venue</dt>
-                  <dd className="text-right text-burgundy">{event.venue}</dd>
+                  <dd className="text-right text-forest">{event.venue}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Hidden from album</dt>
-                  <dd className="text-burgundy">{hidden}</dd>
+                  <dd className="text-forest">{hidden}</dd>
                 </div>
               </dl>
               <div className="border-t border-line pt-5">

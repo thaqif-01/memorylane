@@ -1,99 +1,100 @@
 import Image from "next/image";
 import { EvermoryEmblem } from "@/components/layout/logo";
 import { Botanical } from "@/components/ui/botanical";
-import { ButtonLink } from "@/components/ui/button";
 import { SEED_MEMORIES } from "@/lib/mock-data";
 
-const BENEFITS = [
-  { title: "Private organiser dashboard", body: "One calm place for the two of you, or your planner, to see everything arrive." },
-  { title: "Shared photo collection", body: "Every guest's photos in a single album, instead of scattered across group chats." },
-  { title: "Guest photo submissions", body: "Guests add a photo and a few words from their phone, no account needed." },
-  { title: "QR code generation", body: "A ready-to-print code for table cards, welcome signs and the back of the menu." },
-  { title: "Individual photo downloads", body: "Save any single photo at full size with one tap." },
-  { title: "Download all memories", body: "Take everything home as one ZIP, captions and guest names included." },
+const FOR_GUESTS = [
+  { title: "No application required", body: "Guests open your event in their phone browser." },
+  { title: "No registration", body: "No accounts, passwords or sign-up forms." },
+  { title: "Photo and video uploads", body: "Straight from the camera roll, or taken on the spot." },
+  { title: "Personal captions and messages", body: "A few words with every photo, or a wish on its own." },
 ];
 
+const FOR_ORGANISERS = [
+  { title: "One shared event gallery", body: "Every guest's memories in one place, not scattered across group chats." },
+  { title: "Organiser dashboard", body: "Follow uploads as they arrive and remove anything you'd rather not keep." },
+  { title: "Download everything as a ZIP", body: "Every photo and message, ready to keep, print or share." },
+  { title: "Ready-made event themes", body: "Three templates, styled for weddings, corporate events and celebrations." },
+];
+
+function BenefitList({ label, items }: { label: string; items: { title: string; body: string }[] }) {
+  return (
+    <div>
+      <h3 className="font-serif text-xl italic text-moss">{label}</h3>
+      <dl className="mt-4 divide-y divide-line border-y border-line">
+        {items.map((item) => (
+          <div key={item.title} className="py-4">
+            <dt className="font-bold text-forest">{item.title}</dt>
+            <dd className="mt-1 leading-relaxed text-muted">{item.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+// Benefits, split by who they serve, beside a rendition of the organiser
+// dashboard built from the sample event's own data.
 export function ForHosts() {
-  // Figures come from the sample wedding, so the preview matches the real demo.
   const photos = SEED_MEMORIES.length;
   const guests = new Set(SEED_MEMORIES.map((m) => m.guestName ?? m.id)).size;
   const thumbs = SEED_MEMORIES.slice(-4);
 
   return (
-    <section id="for-hosts" aria-labelledby="for-hosts-title" className="overflow-hidden bg-ivory">
-      <div className="mx-auto grid max-w-7xl gap-16 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-32">
-        {/* The real dashboard, presented like a page laid on paper with a
-            branch tucked behind it. It uses the sample wedding's own data. */}
-        <div className="relative lg:col-span-6">
-          <Botanical name="leafBranch" className="absolute -left-2 -top-14 w-20 -rotate-[24deg] text-wine/55 sm:left-4" />
-          <Botanical name="roseBloom" className="absolute -bottom-8 right-0 w-24 text-wine/50" />
-          <div aria-hidden className="relative mx-auto max-w-xl -rotate-1 bg-card p-3 shadow-lift">
-            <div className="overflow-hidden border border-line sm:grid sm:grid-cols-[8.5rem_1fr]">
-              <div className="hidden flex-col gap-1 bg-burgundy p-4 text-sm text-cream sm:flex">
-                <EvermoryEmblem className="mb-4 size-8 text-cream" />
-                <span className="rounded-md bg-wine px-3 py-2 font-bold">Overview</span>
-                {["Memories", "Event Details", "QR Code", "Settings"].map((item) => (
-                  <span key={item} className="px-3 py-2 text-cream/80">
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <div className="bg-paper p-5">
-                <p className="font-serif text-lg italic text-wine">Welcome back, Aisyah</p>
-                <p className="mt-1 font-serif text-2xl text-burgundy">Aisyah &amp; Daniel&apos;s Wedding</p>
-                <div className="mt-5 grid grid-cols-3 gap-2.5">
-                  {[
-                    ["Photos", photos],
-                    ["Messages", photos],
-                    ["Guests", guests],
-                  ].map(([label, value]) => (
-                    <div key={label} className="rounded-md bg-card p-3">
-                      <p className="text-xs text-muted">{label}</p>
-                      <p className="mt-1 font-serif text-3xl text-burgundy">{value}</p>
-                    </div>
-                  ))}
+    <section id="benefits" aria-labelledby="benefits-title" className="scroll-mt-16 overflow-hidden bg-paper">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Why Evermory</p>
+          <h2 id="benefits-title" className="mt-4 font-serif text-[2.1rem] leading-[1.12] sm:text-[2.7rem]">
+            Effortless for guests. Complete for organisers.
+          </h2>
+        </div>
+
+        <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7 lg:gap-8">
+            <BenefitList label="For your guests" items={FOR_GUESTS} />
+            <BenefitList label="For organisers" items={FOR_ORGANISERS} />
+          </div>
+
+          {/* The organiser dashboard, laid on the page like a printed proof. */}
+          <div className="relative lg:col-span-5">
+            <Botanical name="leafBranch" className="absolute -right-2 -top-12 w-14 rotate-[22deg] text-sage" />
+            <div aria-hidden className="relative mx-auto max-w-md bg-card p-2.5 shadow-lift">
+              <div className="overflow-hidden border border-line">
+                <div className="flex items-center gap-2.5 bg-forest px-4 py-3 text-mist">
+                  <EvermoryEmblem className="size-6" />
+                  <span className="text-sm font-bold">Organiser dashboard</span>
                 </div>
-                <p className="mt-5 text-sm font-bold text-burgundy">Recent uploads</p>
-                <div className="mt-3 grid grid-cols-4 gap-2">
-                  {thumbs.map((memory) => (
-                    <div key={memory.id} className="relative aspect-square overflow-hidden rounded-sm bg-sand">
-                      <Image src={memory.image.src} alt="" fill sizes="100px" className="object-cover" />
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-5 flex items-center justify-between rounded-md bg-maroon px-4 py-3 text-sm text-cream">
-                  <span className="font-bold">Download all memories</span>
-                  <span className="text-cream/75">{photos} photos, ZIP</span>
+                <div className="bg-ivory p-4 sm:p-5">
+                  <p className="text-sm text-muted">Aisyah &amp; Daniel&apos;s Wedding</p>
+                  <div className="mt-3 grid grid-cols-3 gap-2">
+                    {[
+                      ["Photos", photos],
+                      ["Messages", photos],
+                      ["Guests", guests],
+                    ].map(([label, value]) => (
+                      <div key={label} className="bg-card p-3">
+                        <p className="text-xs text-muted">{label}</p>
+                        <p className="mt-1 font-serif text-2xl text-forest sm:text-3xl">{value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-4 text-sm font-bold text-forest">Recent uploads</p>
+                  <div className="mt-2.5 grid grid-cols-4 gap-1.5">
+                    {thumbs.map((memory) => (
+                      <div key={memory.id} className="relative aspect-square overflow-hidden bg-paper">
+                        <Image src={memory.image.src} alt="" fill sizes="96px" className="object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex items-center justify-between gap-3 bg-forest px-4 py-3 text-sm text-white">
+                    <span className="font-bold">Download all memories</span>
+                    <span className="text-mist/80">ZIP</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="lg:col-span-5 lg:col-start-8">
-          <p className="font-serif text-lg italic text-wine">For hosts</p>
-          <h2 id="for-hosts-title" className="mt-2 font-serif text-[2.2rem] leading-[1.15] sm:text-[2.9rem]">
-            Everything the two of you need, in one private place.
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-muted">
-            While your guests celebrate, Evermory quietly gathers the day, ready for you when the music stops.
-          </p>
-          <dl className="mt-10 space-y-5">
-            {BENEFITS.map((benefit, i) => (
-              <div key={benefit.title} className="grid grid-cols-[2.25rem_1fr] gap-3">
-                <dt className="contents">
-                  <span aria-hidden className="pt-0.5 font-serif text-lg italic text-wine/70">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-bold text-burgundy">{benefit.title}</span>
-                </dt>
-                <dd className="col-start-2 -mt-2 leading-relaxed text-muted">{benefit.body}</dd>
-              </div>
-            ))}
-          </dl>
-          <ButtonLink href="/admin/login" className="mt-10">
-            Open the organiser demo
-          </ButtonLink>
         </div>
       </div>
     </section>

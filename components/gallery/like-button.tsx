@@ -17,8 +17,8 @@ export function LikeButton({ memory, size = "sm" }: { memory: Memory; size?: "sm
         size === "md" ? "px-5 text-base" : "px-3.5 text-sm"
       } ${
         liked
-          ? "border-wine/30 bg-blush text-wine"
-          : "border-line bg-card text-ink hover:border-wine/40 hover:text-wine active:bg-blush"
+          ? "border-moss/30 bg-tint text-moss"
+          : "border-line bg-card text-ink hover:border-moss/40 hover:text-moss active:bg-tint"
       }`}
     >
       <Heart className={`size-4 ${liked ? "fill-current" : ""}`} aria-hidden />

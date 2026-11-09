@@ -58,7 +58,7 @@ export function SettingsPanel() {
                   <label
                     key={option.value}
                     className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
-                      active ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
+                      active ? "border-moss bg-card ring-1 ring-moss" : "border-line bg-card/60 hover:border-forest/30"
                     }`}
                   >
                     <input
@@ -66,11 +66,11 @@ export function SettingsPanel() {
                       name="visibility"
                       checked={active}
                       onChange={() => update({ visibility: option.value })}
-                      className="mt-1 accent-burgundy"
+                      className="mt-1 accent-forest"
                     />
                     <option.icon className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
                     <span>
-                      <span className="block font-bold text-burgundy">{option.title}</span>
+                      <span className="block font-bold text-forest">{option.title}</span>
                       <span className="mt-0.5 block text-sm text-muted">{option.body}</span>
                     </span>
                   </label>
@@ -83,14 +83,14 @@ export function SettingsPanel() {
         <Panel title="Access code" description="Shared with guests when the album uses an access code.">
           <div className="space-y-4">
             <label className="block">
-              <span className="font-bold text-burgundy">Code</span>
+              <span className="font-bold text-forest">Code</span>
               <input
                 value={settings.accessCode}
                 onChange={(e) =>
                   update({ accessCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) })
                 }
                 disabled={settings.visibility !== "access-code"}
-                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 font-mono text-lg tracking-[0.2em] text-burgundy focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25 disabled:bg-paper disabled:text-muted"
+                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 font-mono text-lg tracking-[0.2em] text-forest focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/25 disabled:bg-paper disabled:text-muted"
               />
             </label>
             <Button

@@ -20,15 +20,16 @@ const lato = Lato({
 
 export const metadata: Metadata = {
   title: {
-    default: "Evermory · Every Moment, Remembered Forever",
+    default: "Evermory · Digital Event Guestbook",
     template: "%s · Evermory",
   },
-  description: "A beautiful digital guestbook for weddings, celebrations and special events.",
+  description:
+    "Every guest has a moment worth remembering. Collect photos, videos and messages from every guest with one QR code. For weddings, corporate events, birthdays and family celebrations.",
   applicationName: "Evermory",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#3a000c",
+  themeColor: "#20352f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

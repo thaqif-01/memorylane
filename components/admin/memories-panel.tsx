@@ -113,7 +113,7 @@ export function MemoriesPanel() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search captions or guest names"
-            className="h-10 w-full rounded-lg border border-line bg-card pl-10 pr-4 text-sm focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/25"
+            className="h-10 w-full rounded-lg border border-line bg-card pl-10 pr-4 text-sm focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/25"
           />
         </label>
         <div className="flex gap-1 rounded-lg border border-line bg-card p-1" role="group" aria-label="Filter memories">
@@ -124,7 +124,7 @@ export function MemoriesPanel() {
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
               className={`h-9 flex-1 rounded-md px-3.5 text-sm capitalize transition-colors sm:flex-none ${
-                filter === f ? "bg-burgundy text-ivory" : "text-ink hover:bg-burgundy/5"
+                filter === f ? "bg-forest text-ivory" : "text-ink hover:bg-forest/5"
               }`}
             >
               {f}
@@ -138,9 +138,9 @@ export function MemoriesPanel() {
           type="button"
           onClick={toggleAllShown}
           disabled={shown.length === 0}
-          className="inline-flex items-center gap-2 text-sm text-ink hover:text-burgundy disabled:opacity-50"
+          className="inline-flex items-center gap-2 text-sm text-ink hover:text-forest disabled:opacity-50"
         >
-          <span className={`inline-flex size-5 items-center justify-center rounded border ${allShownSelected ? "border-burgundy bg-burgundy text-ivory" : "border-burgundy/30 bg-card"}`}>
+          <span className={`inline-flex size-5 items-center justify-center rounded border ${allShownSelected ? "border-forest bg-forest text-ivory" : "border-forest/30 bg-card"}`}>
             {allShownSelected && <Check className="size-3.5" />}
           </span>
           {allShownSelected ? "Clear selection" : `Select all ${shown.length}`}
@@ -159,7 +159,7 @@ export function MemoriesPanel() {
 
       {shown.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-line bg-ivory px-6 py-16 text-center">
-          <p className="font-serif text-2xl text-burgundy">{memories.length === 0 ? "No memories yet" : "Nothing matches"}</p>
+          <p className="font-serif text-2xl text-forest">{memories.length === 0 ? "No memories yet" : "Nothing matches"}</p>
           <p className="mt-2 text-sm text-muted">
             {memories.length === 0
               ? "When guests share photos they'll appear here. You can restore the sample set from Settings."
@@ -174,7 +174,7 @@ export function MemoriesPanel() {
               <li
                 key={memory.id}
                 className={`flex flex-col overflow-hidden rounded-2xl border bg-ivory transition-shadow ${
-                  isSelected ? "border-burgundy shadow-soft" : "border-line"
+                  isSelected ? "border-forest shadow-soft" : "border-line"
                 }`}
               >
                 <div className="relative">
@@ -188,17 +188,17 @@ export function MemoriesPanel() {
                   </button>
                   <label className="absolute left-3 top-3 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg bg-card/90 shadow-sm">
                     <span className="sr-only">Select memory from {memory.guestName ?? "a guest"}</span>
-                    <input type="checkbox" checked={isSelected} onChange={() => toggle(memory.id)} className="size-4 accent-burgundy" />
+                    <input type="checkbox" checked={isSelected} onChange={() => toggle(memory.id)} className="size-4 accent-forest" />
                   </label>
                   {memory.hidden && (
-                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-burgundy/85 px-2.5 py-1 text-sm text-ivory">
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-forest/85 px-2.5 py-1 text-sm text-ivory">
                       <EyeOff className="size-3" aria-hidden /> Hidden
                     </span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
                   <p className="line-clamp-2 text-sm leading-relaxed text-ink">{memory.caption}</p>
-                  <p className="mt-3 font-bold text-burgundy">{memory.guestName ?? "Anonymous guest"}</p>
+                  <p className="mt-3 font-bold text-forest">{memory.guestName ?? "Anonymous guest"}</p>
                   <p className="text-sm text-muted">
                     {MOMENT_LABELS[memory.moment]} · {formatTimestamp(memory.createdAt)}
                   </p>
@@ -256,7 +256,7 @@ export function MemoriesPanel() {
                 <Image src={toDelete.image.src} alt="" fill sizes="80px" unoptimized={toDelete.image.src.startsWith("data:")} className="object-cover" />
               </div>
               <div className="min-w-0 text-sm">
-                <p className="font-bold text-burgundy">{toDelete.guestName ?? "Anonymous guest"}</p>
+                <p className="font-bold text-forest">{toDelete.guestName ?? "Anonymous guest"}</p>
                 <p className="mt-1 line-clamp-3 text-muted">{toDelete.caption}</p>
               </div>
             </div>
@@ -298,7 +298,7 @@ function IconAction({ label, onClick, danger, children }: { label: string; onCli
       title={label}
       aria-label={label}
       className={`inline-flex size-9 items-center justify-center rounded-lg transition-colors ${
-        danger ? "text-danger hover:bg-danger/8" : "text-ink hover:bg-burgundy/5"
+        danger ? "text-danger hover:bg-danger/8" : "text-ink hover:bg-forest/5"
       } ${danger ? "ml-auto" : ""}`}
     >
       {children}

@@ -64,12 +64,12 @@ export function EventInvitation({
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-8">
             <Link
               href="/"
-              className="inline-flex items-center rounded-lg bg-burgundy/80 px-3.5 py-2 text-cream backdrop-blur-sm hover:bg-burgundy"
+              className="inline-flex items-center rounded-lg bg-forest/80 px-3.5 py-2 text-mist backdrop-blur-sm hover:bg-forest"
               aria-label="Evermory home"
             >
               <Wordmark className="text-lg" />
             </Link>
-            <span className="rounded-lg bg-burgundy/80 px-3 py-2 text-sm text-cream backdrop-blur-sm">Demo event</span>
+            <span className="rounded-lg bg-forest/80 px-3 py-2 text-sm text-mist backdrop-blur-sm">Demo event</span>
           </div>
         </div>
       </div>
@@ -84,9 +84,9 @@ export function EventInvitation({
             <>
               {/* Printed-invitation details: a fine inner border and rose sprays
                   reaching in from outside the card, never over its content. */}
-              <div aria-hidden className="pointer-events-none absolute inset-2.5 rounded-t-full border border-wine/20" />
-              <Botanical name="roseCornerSpray" className="absolute -left-44 bottom-28 hidden w-56 text-wine/60 md:block" />
-              <Botanical name="roseCornerSpray" flip="x" className="absolute -right-44 bottom-28 hidden w-56 text-wine/60 md:block" />
+              <div aria-hidden className="pointer-events-none absolute inset-2.5 rounded-t-full border border-[#dcc9a6]/70" />
+              <Botanical name="roseCornerSpray" className="absolute -left-44 bottom-28 hidden w-56 text-sage md:block" />
+              <Botanical name="roseCornerSpray" flip="x" className="absolute -right-44 bottom-28 hidden w-56 text-sage md:block" />
             </>
           )}
           <ThemeOrnamentMark type={theme.ornament} className="mx-auto" />
@@ -125,7 +125,7 @@ export function EventInvitation({
               The hosts have closed new submissions. You can still browse the album.
             </p>
           )}
-          {theme.botanicals && <Botanical name="roseBloom" className="mx-auto mt-9 w-9 text-wine/60" />}
+          {theme.botanicals && <Botanical name="roseBloom" className="mx-auto mt-9 w-9 text-[#cdb68f]" />}
         </section>
 
         {children}

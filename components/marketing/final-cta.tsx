@@ -1,33 +1,33 @@
 import { Botanical } from "@/components/ui/botanical";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonClasses } from "@/components/ui/button";
+import { contactHref } from "@/lib/site-config";
 
-// Burgundy closing spread. It flows straight into the burgundy footer, so the
-// page ends on one rich colour, framed by cream roses in opposite corners.
+// Deep Forest closing band that flows into the footer.
 export function FinalCta() {
+  const contact = contactHref();
   return (
-    <section
-      aria-labelledby="final-cta-title"
-      className="relative overflow-hidden rounded-t-[50%_3rem] bg-burgundy text-cream sm:rounded-t-[50%_5rem]"
-    >
-      <Botanical name="roseCornerSpray" className="absolute -left-16 top-6 w-64 text-cream/45 sm:w-80" />
-      <Botanical name="roseCornerSpray" flip="xy" className="absolute -bottom-10 -right-16 w-64 text-cream/40 sm:w-80" />
-      <div className="relative mx-auto max-w-3xl px-5 pb-24 pt-28 text-center sm:px-8 lg:pb-28 lg:pt-36">
-        <Botanical name="roseSprigDivider" className="mx-auto w-48 text-cream/70" />
-        <h2 id="final-cta-title" className="mt-8 font-serif text-[2.3rem] leading-[1.12] text-cream sm:text-[3.2rem]">
-          Your day. Their moments. <em className="text-cream/85">Your memories.</em>
+    <section aria-labelledby="final-cta-title" className="relative overflow-hidden bg-forest text-mist">
+      <Botanical name="leafBranch" className="absolute -left-3 bottom-0 w-16 -rotate-[14deg] text-sage/35 sm:left-10 sm:w-20" />
+      <div className="relative mx-auto max-w-3xl px-4 pb-16 pt-20 text-center sm:px-8 lg:pb-20 lg:pt-28">
+        <h2 id="final-cta-title" className="font-serif text-[2.1rem] leading-[1.12] text-white sm:text-[2.9rem]">
+          See it the way your guests will.
         </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream/85">
-          Evermory is a digital guestbook that brings people together through photos, messages and memories. Let
-          guests capture special moments, share heartfelt wishes and create a beautiful collection that you can keep
-          forever.
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-mist/90">
+          Open the sample event, try the upload page and explore the organiser dashboard. No sign-up needed.
         </p>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/admin/login" size="lg" variant="light">
-            Create Your Wedding Guestbook
+        <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href="/demo" size="lg" variant="light">
+            Explore Demo
           </ButtonLink>
-          <ButtonLink href="/event/demo" size="lg" variant="outlineLight">
-            Explore Sample Wedding
-          </ButtonLink>
+          {contact ? (
+            <a href={contact} className={buttonClasses({ size: "lg", variant: "outlineLight" })}>
+              Contact Evermory
+            </a>
+          ) : (
+            <ButtonLink href="/#pricing" size="lg" variant="outlineLight">
+              View Pricing
+            </ButtonLink>
+          )}
         </div>
       </div>
     </section>

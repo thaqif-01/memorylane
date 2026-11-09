@@ -4,8 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EventInvitation } from "@/components/event/event-invitation";
+import { TemplateUploadPreview } from "@/components/event/template-upload-preview";
 import { MemoryImage } from "@/components/gallery/memory-image";
-import { THEME_LIST, themeBySlug, type EventTheme } from "@/lib/themes";
+import { TEMPLATES, THEME_LIST, themeBySlug, type EventTheme } from "@/lib/themes";
 
 export function generateStaticParams() {
   return THEME_LIST.map((theme) => ({ slug: theme.slug }));
@@ -14,12 +15,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/themes/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const theme = themeBySlug(slug);
-  return { title: theme ? `${theme.label} theme preview` : "Theme preview" };
+  const name = theme?.template?.name ?? theme?.label;
+  return { title: name ? `${name} template preview` : "Template preview" };
 }
 
 export default function ThemePreviewPage({ params }: PageProps<"/themes/[slug]">) {
-  // Reading params inside Suspense keeps navigation instant; all four themes
-  // are still fully prerendered via generateStaticParams.
+  // Reading params inside Suspense keeps navigation instant; every theme is
+  // still fully prerendered via generateStaticParams.
   return (
     <Suspense fallback={<div className="min-h-dvh bg-ivory" aria-busy="true" />}>
       <ThemePreview params={params} />
@@ -31,65 +33,98 @@ async function ThemePreview({ params }: { params: PageProps<"/themes/[slug]">["p
   const { slug } = await params;
   const theme = themeBySlug(slug);
   if (!theme) notFound();
+  const c = theme.classes;
 
   return (
     <EventInvitation
       theme={theme}
       content={theme.preview}
-      uploadHref="/event/demo/upload"
-      albumHref="#sample-memories"
+      uploadHref="#upload"
+      albumHref="#gallery"
       topBar={<PreviewBar current={theme} />}
     >
-      <section id="sample-memories" aria-labelledby="sample-memories-title" className="mx-auto mt-16 max-w-4xl scroll-mt-24">
-        <h2 id="sample-memories-title" className={`text-center text-3xl ${theme.classes.heading}`}>
+      <section id="upload" aria-labelledby="upload-title" className="mx-auto mt-20 max-w-4xl scroll-mt-32">
+        <p className={`text-center text-sm ${c.eyebrow}`}>Upload page</p>
+        <h2 id="upload-title" className={`mt-1 text-center text-3xl ${c.heading}`}>
+          Where guests add their memories
+        </h2>
+        <div className="mt-8">
+          <TemplateUploadPreview theme={theme} />
+        </div>
+      </section>
+
+      <section id="gallery" aria-labelledby="gallery-title" className="mx-auto mt-20 max-w-4xl scroll-mt-32">
+        <p className={`text-center text-sm ${c.eyebrow}`}>Gallery</p>
+        <h2 id="gallery-title" className={`mt-1 text-center text-3xl ${c.heading}`}>
           Shared memories
         </h2>
         <ul className="mt-8 grid gap-5 sm:grid-cols-3">
           {theme.preview.samples.map((sample) => (
-            <li key={sample.image.src} className={`overflow-hidden ${theme.classes.radius} ${theme.classes.surface}`}>
+            <li key={sample.image.src} className={`overflow-hidden ${c.radius} ${c.surface}`}>
               <MemoryImage image={{ ...sample.image, width: 4, height: 5 }} sizes="(min-width: 640px) 30vw, 92vw" />
               <div className="p-4">
                 <p className={theme.ornament === "botanical" ? "font-serif text-lg italic leading-snug" : "leading-snug"}>
                   &ldquo;{sample.caption}&rdquo;
                 </p>
-                <p className={`mt-2 text-sm font-bold ${theme.classes.muted}`}>{sample.guestName}</p>
+                <p className={`mt-2 text-sm font-bold ${c.muted}`}>{sample.guestName}</p>
               </div>
             </li>
           ))}
         </ul>
-        <p className={`mt-8 text-center text-sm ${theme.classes.muted}`}>
-          Design preview with sample content. &ldquo;Upload Your Memory&rdquo; opens the live wedding demo.
+        <p className={`mt-8 text-center text-sm ${c.muted}`}>
+          Design preview with sample content.{" "}
+          <Link href="/demo" className="font-bold underline underline-offset-4">
+            Try the full demo
+          </Link>
         </p>
       </section>
     </EventInvitation>
   );
 }
 
+const SECTIONS = [
+  ["Guest page", "#event-title"],
+  ["Upload page", "#upload"],
+  ["Gallery", "#gallery"],
+] as const;
+
 function PreviewBar({ current }: { current: EventTheme }) {
+  const list = current.template ? TEMPLATES : THEME_LIST;
   return (
-    <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 text-burgundy backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div className="flex items-center gap-3 text-sm">
-          <Link href="/themes" className="inline-flex items-center gap-1.5 text-ink hover:text-burgundy">
-            <ArrowLeft className="size-4" aria-hidden /> All themes
+    <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 text-forest backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-2 sm:px-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <Link href="/#templates" className="inline-flex min-h-10 items-center gap-1.5 text-ink hover:text-forest">
+            <ArrowLeft className="size-4" aria-hidden /> All templates
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-blush px-2.5 py-0.5 text-sm text-wine">
-            <Eye className="size-3.5" aria-hidden /> Theme preview
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2.5 py-0.5 text-sm text-moss">
+            <Eye className="size-3.5" aria-hidden /> Preview
           </span>
         </div>
-        <nav aria-label="Themes" className="-mx-1 overflow-x-auto">
+        <nav aria-label="Templates" className="-mx-1 overflow-x-auto">
           <ul className="flex gap-1">
-            {THEME_LIST.map((theme) => (
+            {list.map((theme) => (
               <li key={theme.slug}>
                 <Link
                   href={`/themes/${theme.slug}`}
                   aria-current={theme.slug === current.slug ? "page" : undefined}
                   className={`block whitespace-nowrap rounded-lg px-3 py-2 text-sm ${
-                    theme.slug === current.slug ? "bg-burgundy text-ivory" : "text-ink hover:bg-burgundy/5"
+                    theme.slug === current.slug ? "bg-forest text-white" : "text-ink hover:bg-forest/5"
                   }`}
                 >
-                  {theme.label}
+                  {theme.template?.name ?? theme.label}
                 </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Sections" className="-mx-1 overflow-x-auto border-t border-line pt-1.5 md:hidden">
+          <ul className="flex gap-4 px-1">
+            {SECTIONS.map(([label, href]) => (
+              <li key={href}>
+                <a href={href} className="block whitespace-nowrap py-1.5 text-sm font-bold text-moss">
+                  {label}
+                </a>
               </li>
             ))}
           </ul>

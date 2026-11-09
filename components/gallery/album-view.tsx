@@ -35,24 +35,24 @@ export function AlbumView() {
     <div className="flex min-h-dvh flex-col bg-ivory">
       <header className="border-b border-line bg-ivory">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-          <Link href="/event/demo" className="inline-flex min-h-11 items-center gap-2 font-bold text-ink hover:text-wine">
+          <Link href="/event/demo" className="inline-flex min-h-11 items-center gap-2 font-bold text-ink hover:text-moss">
             <ArrowLeft className="size-4" aria-hidden />
             Invitation
           </Link>
           <Logo variant="compact" className="hidden sm:inline-flex" />
-          <DemoBadge className="text-wine" />
+          <DemoBadge className="text-moss" />
         </div>
       </header>
 
       <main className="relative mx-auto w-full max-w-7xl flex-1 overflow-x-clip px-4 pb-20 pt-12 sm:px-8 sm:pt-16">
         {/* Rose sprays frame the album title like the opening page of a keepsake book. */}
-        <Botanical name="roseCornerSpray" className="absolute -left-10 top-0 hidden w-64 text-wine/40 lg:block" />
-        <Botanical name="roseCornerSpray" flip="x" className="absolute -right-10 top-0 hidden w-64 text-wine/40 lg:block" />
+        <Botanical name="roseCornerSpray" className="absolute -left-10 top-0 hidden w-64 text-moss/40 lg:block" />
+        <Botanical name="roseCornerSpray" flip="x" className="absolute -right-10 top-0 hidden w-64 text-moss/40 lg:block" />
         <section className="relative mx-auto max-w-2xl text-center">
-          <Botanical name="roseSprigDivider" className="mx-auto w-44 text-wine/75" />
+          <Botanical name="roseSprigDivider" className="mx-auto w-44 text-moss/75" />
           <h1 className="mt-4 font-serif text-[2.4rem] leading-tight sm:text-[3.4rem]">{event.name}</h1>
           <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-muted">
-            <span className="font-bold text-wine">{formatEventDate(event.date)}</span>
+            <span className="font-bold text-moss">{formatEventDate(event.date)}</span>
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-4" aria-hidden /> {event.venue}
             </span>
@@ -61,7 +61,7 @@ export function AlbumView() {
             Every photo and wish here was shared by a guest. Tap any memory to see it up close.
           </p>
           <p className="mt-6 text-ink">
-            <span className="font-serif text-3xl text-burgundy">{shown.length}</span>{" "}
+            <span className="font-serif text-3xl text-forest">{shown.length}</span>{" "}
             {shown.length === 1 ? "memory" : "memories"} from {guestCount} {guestCount === 1 ? "guest" : "guests"}
           </p>
           <div className="mt-7">
@@ -162,7 +162,7 @@ function GuestDownloadButton({ memory }: { memory: Memory }) {
 function EmptyAlbum({ submissionsOpen }: { submissionsOpen: boolean }) {
   return (
     <div className="mx-auto max-w-xl rounded-t-full bg-card px-6 pb-14 pt-24 text-center">
-      <ImageOff className="mx-auto size-7 text-wine" aria-hidden />
+      <ImageOff className="mx-auto size-7 text-moss" aria-hidden />
       <h2 className="mt-5 font-serif text-3xl">No memories yet</h2>
       <p className="mx-auto mt-2 max-w-sm text-muted">
         The album is waiting for its first photo. Share one from the celebration and it will appear here.

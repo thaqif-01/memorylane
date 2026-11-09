@@ -42,7 +42,7 @@ export function Logo({ href = "/", tone = "dark", variant = "full", className = 
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2.5 ${tone === "light" ? "text-cream" : "text-burgundy"} ${className}`}
+      className={`inline-flex items-center gap-2.5 ${tone === "light" ? "text-mist" : "text-forest"} ${className}`}
       aria-label="Evermory home"
     >
       {variant === "full" && <EvermoryEmblem className="size-9" />}

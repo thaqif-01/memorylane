@@ -5,7 +5,7 @@ export function PageHeader({ eyebrow, title, children, actions }: { eyebrow?: st
   return (
     <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div>
-        {eyebrow && <p className="font-serif text-lg italic text-wine">{eyebrow}</p>}
+        {eyebrow && <p className="font-serif text-lg italic text-moss">{eyebrow}</p>}
         <h1 className="mt-1 font-serif text-[2.2rem] leading-tight sm:text-[2.6rem]">{title}</h1>
         {children && <div className="mt-2 max-w-2xl text-[1.02rem] text-muted">{children}</div>}
       </div>
@@ -54,7 +54,7 @@ export function StatusPill({ open }: { open: boolean }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm font-bold ${
-        open ? "bg-success-soft text-success" : "bg-burgundy/[0.07] text-muted"
+        open ? "bg-success-soft text-success" : "bg-forest/[0.07] text-muted"
       }`}
     >
       <span className={`size-1.5 rounded-full ${open ? "bg-success" : "bg-muted"}`} aria-hidden />

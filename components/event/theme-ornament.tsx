@@ -4,11 +4,11 @@ import type { ThemeOrnament } from "@/lib/themes";
 // A small flourish above the event title that gives each theme its character.
 export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnament; className?: string }) {
   if (type === "botanical") {
-    return <Botanical name="roseSprigDivider" className={`w-44 text-wine/80 ${className}`} />;
+    return <Botanical name="roseSprigDivider" className={`w-44 text-sage ${className}`} />;
   }
   if (type === "rule") {
     return (
-      <div className={`flex items-center justify-center gap-3 text-[#D8C2A0] ${className}`} aria-hidden>
+      <div className={`flex items-center justify-center gap-3 text-[#c0c7d2] ${className}`} aria-hidden>
         <span className="h-px w-16 bg-current opacity-60" />
         <span className="size-2 rotate-45 border border-current" />
         <span className="h-px w-16 bg-current opacity-60" />
@@ -16,14 +16,14 @@ export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnamen
     );
   }
   if (type === "confetti") {
-    // Soft celebratory tones only: blush, peach, butter and the brand wine.
+    // Soft celebratory pastels: peach, butter, mint and lilac.
     const pieces = [
       ["bg-[#efb7ae]", "rounded-full size-2.5"],
-      ["bg-wine", "rotate-12 size-2 rounded-[2px]"],
+      ["bg-[#bfe0cb]", "rotate-12 size-2 rounded-[2px]"],
       ["bg-[#f3cf9e]", "rounded-full size-2"],
       ["bg-[#e8a3a0]", "-rotate-12 h-1.5 w-4 rounded-full"],
       ["bg-[#f3cf9e]", "rotate-45 size-2 rounded-[2px]"],
-      ["bg-wine", "rounded-full size-1.5"],
+      ["bg-[#d6c6ee]", "rounded-full size-1.5"],
       ["bg-[#efb7ae]", "rotate-[30deg] h-1.5 w-3.5 rounded-full"],
     ];
     return (
@@ -35,7 +35,7 @@ export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnamen
     );
   }
   return (
-    <div className={`flex items-center justify-center gap-2 text-wine ${className}`} aria-hidden>
+    <div className={`flex items-center justify-center gap-2 text-moss ${className}`} aria-hidden>
       <span className="h-px w-10 bg-current opacity-30" />
       <span className="size-1.5 rounded-full bg-current" />
       <span className="h-px w-10 bg-current opacity-30" />

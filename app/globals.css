@@ -1,28 +1,31 @@
 @import "tailwindcss";
 
 /*
- * Evermory brand tokens.
- * Burgundy and cream carry the brand; wine is the single accent. Success and
- * danger are status colours only and never used decoratively.
+ * Evermory brand tokens: Deep Forest, Warm Ivory, Sage, Warm Sand and White.
+ * Forest carries headings and buttons; moss is the readable accent for small
+ * text; sage and sand are decoration only (too light for text on ivory).
+ * Success and danger are status colours only and never used decoratively.
  */
 @theme {
   /* Brand */
-  --color-burgundy: #3a000c; /* headings, footer, admin sidebar */
-  --color-maroon: #550b18; /* primary buttons */
-  --color-wine: #75162e; /* accent: links, active states, focus */
-  --color-cream: #f2e5c5; /* brand cream: bands, text on burgundy */
+  --color-forest: #20352f; /* Deep Forest: headings, buttons, footer, 11.7:1 on ivory */
+  --color-forest-deep: #172720; /* button hover */
+  --color-moss: #4a6657; /* accent text: eyebrows, links, active states, 5.7:1 on ivory */
+  --color-sage: #a8b8a8; /* Sage: botanical details, rules, tags */
+  --color-mist: #e4e9e2; /* pale sage: soft bands, text on forest */
+  --color-sand: #d5bfa3; /* Warm Sand: highlights, small accents */
+  --color-sand-soft: #f3ebe1; /* highlight sections */
 
-  /* Warm neutrals derived from the cream */
-  --color-ivory: #fbf6ec; /* page background */
-  --color-paper: #f6eddb; /* alternate section / admin workspace */
-  --color-card: #fffdf8; /* cards and inputs */
-  --color-sand: #eadcc0; /* image placeholders while loading */
-  --color-line: #e3d4b6; /* borders */
-  --color-blush: #f6e6df; /* soft wine tint for icon wells and notices */
+  /* Neutrals */
+  --color-ivory: #f4f3ee; /* Warm Ivory: page background */
+  --color-paper: #ecebe3; /* alternate section / admin workspace */
+  --color-card: #ffffff; /* White: cards, inputs, photo mats */
+  --color-line: #dcdcd2; /* borders */
+  --color-tint: #e6ece5; /* sage tint for icon wells and notices */
 
   /* Text */
-  --color-ink: #3b2526; /* body copy */
-  --color-muted: #6b5552; /* secondary copy, 5.5:1 on cream */
+  --color-ink: #26302c; /* body copy */
+  --color-muted: #5b6660; /* secondary copy, 5.4:1 on ivory */
 
   /* Status */
   --color-success: #3f6a48;
@@ -41,8 +44,8 @@
   --color-bb-ink: #25364a; /* headings, body, primary buttons */
   --color-bb-deep: #34506e; /* primary button hover */
 
-  --shadow-soft: 0 1px 2px rgb(58 0 12 / 0.04), 0 10px 28px -16px rgb(58 0 12 / 0.18);
-  --shadow-lift: 0 2px 6px rgb(58 0 12 / 0.06), 0 24px 48px -24px rgb(58 0 12 / 0.32);
+  --shadow-soft: 0 1px 2px rgb(32 53 47 / 0.04), 0 10px 28px -16px rgb(32 53 47 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(32 53 47 / 0.06), 0 24px 48px -24px rgb(32 53 47 / 0.32);
 
   --animate-fade-up: fade-up 0.4s ease-out both;
 
@@ -88,7 +91,7 @@ body {
   h1,
   h2,
   h3 {
-    color: var(--color-burgundy);
+    color: var(--color-forest);
     text-wrap: balance;
   }
 
@@ -102,16 +105,16 @@ body {
 }
 
 ::selection {
-  background: var(--color-cream);
+  background: var(--color-mist);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-wine);
+  outline: 2px solid var(--color-moss);
   outline-offset: 2px;
 }
 
 dialog::backdrop {
-  background: rgb(36 0 8 / 0.72);
+  background: rgb(23 39 32 / 0.6);
   backdrop-filter: blur(4px);
 }
 

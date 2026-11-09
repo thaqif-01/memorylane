@@ -26,7 +26,7 @@ function Print({ memory, tilt }: { memory: Memory; tilt: string }) {
           className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
         />
       </div>
-      <p className="px-2 pt-4 font-serif text-lg italic leading-snug text-burgundy">&ldquo;{memory.caption}&rdquo;</p>
+      <p className="px-2 pt-4 font-serif text-lg italic leading-snug text-forest">&ldquo;{memory.caption}&rdquo;</p>
       <p className="px-2 pt-2 text-xs uppercase tracking-[0.16em] text-muted">{memory.guestName ?? "A guest"}</p>
     </Link>
   );
@@ -39,18 +39,18 @@ export function SampleAlbumPreview() {
     <section
       id="sample-album"
       aria-labelledby="sample-album-title"
-      className="relative rounded-t-[50%_3rem] bg-cream sm:rounded-t-[50%_5rem]"
+      className="relative rounded-t-[50%_3rem] bg-mist sm:rounded-t-[50%_5rem]"
     >
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-20 sm:px-8 lg:pb-32 lg:pt-28">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="font-serif text-lg italic text-wine">Sample album</p>
+          <p className="font-serif text-lg italic text-moss">Sample album</p>
           <h2 id="sample-album-title" className="mt-2 font-serif text-[2.2rem] leading-[1.15] sm:text-[2.9rem]">
-            Aisyah &amp; Daniel, <em className="text-wine">through their guests&apos; eyes.</em>
+            Aisyah &amp; Daniel, <em className="text-moss">through their guests&apos; eyes.</em>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink">
             One evening at Laman Seri Garden Hall. A few of the memories their guests left behind.
           </p>
-          <Botanical name="roseSprigDivider" className="mx-auto mt-8 w-44 text-wine/60" />
+          <Botanical name="roseSprigDivider" className="mx-auto mt-8 w-44 text-moss/60" />
         </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-3 md:gap-7 lg:gap-10">

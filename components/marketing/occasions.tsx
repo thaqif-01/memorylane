@@ -1,80 +1,64 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Botanical } from "@/components/ui/botanical";
-import { ButtonLink } from "@/components/ui/button";
-import { OCCASIONS } from "@/lib/mock-data";
+import { marketingImages } from "@/lib/image-assets";
+import type { ImageAsset } from "@/lib/types";
 
-const WEDDING_INCLUDES = [
-  "An invitation-style page for your guests",
-  "A shared album of every photo and wish",
-  "A private dashboard for the two of you",
-  "Your QR code, ready to print",
+const EVENTS: { title: string; body: string; image: ImageAsset }[] = [
+  {
+    title: "Weddings & Engagements",
+    body: "From the akad nikah to the last dance, guests catch the moments your photographer can't be there for.",
+    image: marketingImages.wedding,
+  },
+  {
+    title: "Corporate & Annual Dinners",
+    body: "Award moments, team tables and stage performances, gathered for the whole company to revisit.",
+    image: marketingImages.corporate,
+  },
+  {
+    title: "Birthdays & Celebrations",
+    body: "First birthdays to milestone sixtieths, with a photo and a wish from everyone who came.",
+    image: marketingImages.birthday,
+  },
+  {
+    title: "Family Gatherings & Special Events",
+    body: "Reunions, anniversaries and open houses, kept together for every generation.",
+    image: marketingImages.family,
+  },
 ];
 
-// Weddings are the product: a full editorial spread with florals. The other
-// occasions are available but sit in a quiet line beneath it.
+// Portrait photographs in a staggered row on desktop; a compact list with
+// thumbnails on phones, so four categories never become a long scroll.
 export function Occasions() {
-  const [wedding, ...others] = OCCASIONS;
-
   return (
-    <section id="occasions" aria-labelledby="occasions-title" className="overflow-hidden bg-ivory">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
-        <div className="grid items-center gap-16 lg:grid-cols-12 lg:gap-10">
-          {/* Arch-framed wedding photograph with a rose spray behind it. */}
-          <div className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-            <Botanical name="roseCornerSpray" className="absolute -left-20 -top-16 w-72 text-wine/50 sm:-left-24 sm:w-80" />
-            <Botanical name="leafBranch" className="absolute -right-6 bottom-6 w-14 rotate-[8deg] text-wine/50" />
-            <div className="relative mx-auto w-[88%]">
-              <div aria-hidden className="absolute -inset-3 rounded-t-full border border-wine/25" />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-sand">
-                <Image src={wedding.image.src} alt={wedding.image.alt} fill sizes="(min-width: 1024px) 26rem, 80vw" className="object-cover" />
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 lg:col-start-7">
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-wine">The heart of Evermory</p>
-            <h2 id="occasions-title" className="mt-5 font-serif text-[2.8rem] leading-[1.05] sm:text-[3.6rem]">
-              Made for <em className="text-wine">weddings.</em>
+    <section id="events" aria-labelledby="events-title" className="scroll-mt-16 bg-ivory">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-6">
+            <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Events we support</p>
+            <h2 id="events-title" className="mt-4 font-serif text-[2.1rem] leading-[1.12] sm:text-[2.7rem]">
+              Made for every occasion worth remembering.
             </h2>
-            <p className="mt-3 font-serif text-xl italic text-muted">{wedding.kicker}</p>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink">{wedding.description}</p>
-            <ul className="mt-8 space-y-3.5">
-              {WEDDING_INCLUDES.map((item) => (
-                <li key={item} className="flex items-center gap-3 text-ink">
-                  <Botanical name="roseBloom" className="w-5 shrink-0 text-wine" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/event/demo">Explore Sample Wedding</ButtonLink>
-              <ButtonLink href="/themes/wedding" variant="secondary">
-                Preview the wedding theme
-              </ButtonLink>
-            </div>
           </div>
+          <p className="max-w-md text-lg leading-relaxed text-muted lg:col-span-5 lg:col-start-8">
+            Whether it&apos;s two hundred wedding guests or a team of fifty, everyone shares in the same place.
+          </p>
         </div>
 
-        <div className="mt-24 border-t border-line pt-10">
-          <p className="font-serif text-xl italic text-burgundy">Also beautifully suited to</p>
-          <ul className="mt-6 grid gap-8 md:grid-cols-3">
-            {others.map((occasion) => (
-              <li key={occasion.category}>
-                <Link href={`/themes/${occasion.category}`} className="group flex items-start gap-4">
-                  <span className="relative h-20 w-16 shrink-0 overflow-hidden rounded-t-full bg-sand">
-                    <Image src={occasion.image.src} alt="" fill sizes="64px" className="object-cover" />
-                  </span>
-                  <span>
-                    <span className="block font-serif text-xl text-burgundy underline-offset-4 group-hover:underline">{occasion.title}</span>
-                    <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{occasion.description}</span>
-                    <span className="mt-2 block text-sm font-bold text-wine">Preview theme</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-12 grid gap-7 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-6">
+          {EVENTS.map((event, index) => (
+            <li
+              key={event.title}
+              className={`grid grid-cols-[6.5rem_1fr] items-center gap-5 sm:block ${index % 2 === 1 ? "lg:mt-16" : ""}`}
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-paper sm:rounded-t-[10rem]">
+                <Image src={event.image.src} alt={event.image.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 104px" className="object-cover" />
+              </div>
+              <div className="sm:mt-5">
+                <h3 className="font-serif text-[1.3rem] leading-snug sm:text-[1.45rem]">{event.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{event.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

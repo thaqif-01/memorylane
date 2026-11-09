@@ -12,8 +12,8 @@ import { formatEventDate } from "@/lib/format";
 import { Feedback, PageHeader, Panel } from "./admin-ui";
 
 const COLOURS = [
-  { name: "Burgundy", value: "#3A000C" },
-  { name: "Wine", value: "#75162E" },
+  { name: "Deep Forest", value: "#20352F" },
+  { name: "Moss", value: "#4A6657" },
   { name: "Black", value: "#111111" },
 ];
 
@@ -66,9 +66,9 @@ export function QrPanel() {
         <Panel title="Preview">
           {/* Table-card style preview */}
           <div className="mx-auto max-w-sm rounded-2xl border border-line bg-card px-6 py-8 text-center shadow-soft">
-            <EvermoryEmblem className="mx-auto size-9 text-wine" />
-            <p className="mt-4 font-serif text-lg italic text-wine">Share your memories</p>
-            <p className="mt-2 font-serif text-2xl leading-tight text-burgundy">{event.name}</p>
+            <EvermoryEmblem className="mx-auto size-9 text-moss" />
+            <p className="mt-4 font-serif text-lg italic text-moss">Share your memories</p>
+            <p className="mt-2 font-serif text-2xl leading-tight text-forest">{event.name}</p>
             <p className="mt-1 text-sm text-muted">{formatEventDate(event.date)}</p>
             <div className="mx-auto mt-6 w-full max-w-60 rounded-xl border border-line p-3">
               <QRCodeSVG value={url} size={512} level="M" fgColor={colour} bgColor="#FFFFFF" marginSize={1} title={`QR code linking to ${url}`} className="h-auto w-full" />
@@ -82,7 +82,7 @@ export function QrPanel() {
           <Panel title="Download">
             <div className="space-y-6">
               <fieldset>
-                <legend className="font-bold text-burgundy">Colour</legend>
+                <legend className="font-bold text-forest">Colour</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {COLOURS.map((c) => (
                     <button
@@ -91,7 +91,7 @@ export function QrPanel() {
                       aria-pressed={colour === c.value}
                       onClick={() => setColour(c.value)}
                       className={`inline-flex h-11 items-center gap-2 rounded-lg border px-4 text-sm ${
-                        colour === c.value ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
+                        colour === c.value ? "border-moss bg-card ring-1 ring-moss" : "border-line bg-card/60 hover:border-forest/30"
                       }`}
                     >
                       <span className="size-4 rounded-full" style={{ background: c.value }} aria-hidden />
@@ -101,7 +101,7 @@ export function QrPanel() {
                 </div>
               </fieldset>
               <fieldset>
-                <legend className="font-bold text-burgundy">Image size</legend>
+                <legend className="font-bold text-forest">Image size</legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {SIZES.map((s) => (
                     <button
@@ -110,7 +110,7 @@ export function QrPanel() {
                       aria-pressed={size === s}
                       onClick={() => setSize(s)}
                       className={`h-11 rounded-lg border px-4 text-sm ${
-                        size === s ? "border-wine bg-card ring-1 ring-wine" : "border-line bg-card/60 hover:border-burgundy/30"
+                        size === s ? "border-moss bg-card ring-1 ring-moss" : "border-line bg-card/60 hover:border-forest/30"
                       }`}
                     >
                       {s} px
