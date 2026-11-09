@@ -61,7 +61,7 @@ export function PrimaryLogo({ tone = "dark", className = "", tagline = true }: {
       {tagline && (
         <p
           className={`mt-3 flex items-center gap-3 text-[0.62rem] font-medium uppercase tracking-[0.42em] ${
-            tone === "light" ? "text-ivory/75" : "text-rosewood"
+            tone === "light" ? "text-ivory/85" : "text-rosewood"
           }`}
         >
           <span aria-hidden className="h-px w-6 bg-current opacity-60" />

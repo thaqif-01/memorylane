@@ -16,7 +16,7 @@ export function Flourish({ className = "w-40 text-champagne" }: { className?: st
 export function Eyebrow({ children, tone = "dark", className = "" }: { children: React.ReactNode; tone?: "dark" | "light"; className?: string }) {
   return (
     <p
-      className={`flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.32em] ${
+      className={`flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.32em] ${
         tone === "light" ? "text-champagne" : "text-rosewood"
       } ${className}`}
     >

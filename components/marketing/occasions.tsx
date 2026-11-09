@@ -29,7 +29,7 @@ export function Occasions() {
                 <span className="pt-1 font-serif text-sm text-champagne">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-serif text-[1.3rem] leading-snug text-ivory">{o.title}</h3>
-                  <p className="mt-1 text-[0.95rem] leading-relaxed text-ivory/75">{o.body}</p>
+                  <p className="mt-1 text-[0.95rem] leading-relaxed text-ivory/85">{o.body}</p>
                 </div>
               </li>
             ))}

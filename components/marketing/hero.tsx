@@ -34,7 +34,7 @@ export function Hero() {
             </ButtonLink>
           </div>
           <div className="mt-11 border-t border-champagne/25 pt-5">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-champagne">For every occasion</p>
+            <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] text-champagne">For every occasion</p>
             <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-1 font-serif text-[1.05rem] italic text-ivory/90">
               {OCCASIONS.map((occasion, i) => (
                 <li key={occasion} className="flex items-center gap-2">

@@ -22,13 +22,13 @@ export function SiteFooter() {
         <div className="md:col-span-6">
           <Logo tone="light" />
           <p className="mt-6 max-w-sm font-serif text-[1.35rem] italic leading-snug text-ivory/90">{SITE.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/70">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ivory/80">
             Evermory gathers every guest&apos;s photos and messages into one beautiful digital guestbook. Made in
             Malaysia.
           </p>
         </div>
         <nav aria-label="Footer" className="md:col-span-3 md:col-start-8">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-champagne">Explore</p>
+          <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] text-champagne">Explore</p>
           <ul className="mt-4 space-y-2.5">
             {LINKS.map((link) => (
               <li key={link.href}>
@@ -40,7 +40,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <div className="md:col-span-2">
-          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-champagne">Begin</p>
+          <p className="text-[0.78rem] font-semibold uppercase tracking-[0.3em] text-champagne">Begin</p>
           <ul className="mt-4 space-y-2.5">
             <li>
               <Link href="/event/demo" className="text-[0.95rem] text-ivory/85 underline-offset-4 hover:text-white hover:underline">
@@ -63,7 +63,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="relative border-t border-champagne/20">
-        <p className="mx-auto max-w-7xl px-4 py-5 text-sm text-ivory/65 sm:px-8">
+        <p className="mx-auto max-w-7xl px-4 py-5 text-sm text-ivory/75 sm:px-8">
           &copy; {SITE.year} {SITE.name}. Event photos shown on this site are samples.
         </p>
       </div>

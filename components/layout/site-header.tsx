@@ -29,7 +29,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[0.8rem] font-medium uppercase tracking-[0.14em] text-ivory/85 transition-colors hover:text-champagne"
+              className="text-[0.84rem] font-medium uppercase tracking-[0.12em] text-ivory/85 transition-colors hover:text-champagne"
             >
               {link.label}
             </Link>

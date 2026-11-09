@@ -54,7 +54,7 @@ export function Pricing() {
                         i > 0 ? (featured ? "border-t border-champagne/35" : "border-t border-line") : ""
                       }`}
                     >
-                      <dt className={`text-[0.65rem] font-semibold uppercase leading-6 tracking-[0.18em] ${featured ? "text-champagne" : "text-rosewood"}`}>
+                      <dt className={`text-[0.72rem] font-semibold uppercase leading-6 tracking-[0.18em] ${featured ? "text-champagne" : "text-rosewood"}`}>
                         {label}
                       </dt>
                       <dd className={`font-semibold ${featured ? "text-ivory" : "text-ink"}`}>{value}</dd>

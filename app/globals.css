@@ -98,6 +98,16 @@ body {
   h3 {
     color: var(--color-burgundy);
     text-wrap: balance;
+    font-weight: 500;
+  }
+
+  /*
+   * Readability: Bodoni Moda's display optical size has hairlines too fine
+   * for screens. A fixed text-size cut keeps every stroke visible while
+   * staying a high-contrast Didone.
+   */
+  .font-serif {
+    font-variation-settings: "opsz" 20;
   }
 
   button:not(:disabled),

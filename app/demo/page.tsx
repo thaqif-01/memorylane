@@ -67,7 +67,7 @@ export default function DemoPage() {
                 <span className="absolute left-4 top-4 bg-cream/95 px-2.5 py-1 text-sm font-semibold text-burgundy">No login required</span>
               </div>
               <div className="flex flex-1 flex-col px-5 pb-6 pt-7 sm:px-8">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-rosewood">A · Guest experience</p>
+                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.26em] text-rosewood">A · Guest experience</p>
                 <h2 id="guest-demo" className="mt-2 font-serif text-[1.9rem] leading-tight">Experience Evermory as an event guest.</h2>
                 <ol className="mt-5 flex-1">
                   <Step
@@ -101,7 +101,7 @@ export default function DemoPage() {
             {/* Organiser experience */}
             <article aria-labelledby="organiser-demo" className="flex flex-col bg-burgundy text-ivory">
               <div className="flex flex-1 flex-col px-5 pb-6 pt-7 sm:px-8 sm:pt-9">
-                <p className="text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-champagne">B · Organiser experience</p>
+                <p className="text-[0.78rem] font-semibold uppercase tracking-[0.26em] text-champagne">B · Organiser experience</p>
                 <h2 id="organiser-demo" className="mt-2 font-serif text-[1.9rem] leading-tight text-ivory">
                   Explore how event organisers manage their memories.
                 </h2>
@@ -114,16 +114,16 @@ export default function DemoPage() {
                     <KeyRound className="size-4" aria-hidden /> Demo credentials
                   </h3>
                   <dl className="mt-4 grid gap-3 sm:grid-cols-[6rem_1fr] sm:gap-y-2">
-                    <dt className="flex items-center gap-1.5 text-sm text-ivory/75">
+                    <dt className="flex items-center gap-1.5 text-sm text-ivory/85">
                       <Mail className="size-3.5" aria-hidden /> Email
                     </dt>
                     <dd className="-mt-2 break-all font-mono text-[0.95rem] text-white sm:mt-0">{DEMO_CREDENTIALS.email}</dd>
-                    <dt className="flex items-center gap-1.5 text-sm text-ivory/75">
+                    <dt className="flex items-center gap-1.5 text-sm text-ivory/85">
                       <KeyRound className="size-3.5" aria-hidden /> Password
                     </dt>
                     <dd className="-mt-2 font-mono text-[0.95rem] text-white sm:mt-0">{DEMO_CREDENTIALS.password}</dd>
                   </dl>
-                  <p className="mt-4 text-sm leading-relaxed text-ivory/70">
+                  <p className="mt-4 text-sm leading-relaxed text-ivory/80">
                     For this demo only. The sign-in is simulated in your browser and is not a real account.
                   </p>
                 </div>

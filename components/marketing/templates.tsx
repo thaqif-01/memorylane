@@ -17,7 +17,7 @@ export function Templates() {
               Three designs, <em className="italic text-blush">each made for its occasion.</em>
             </h2>
           </div>
-          <p className="max-w-md text-lg leading-relaxed text-ivory/75 lg:col-span-5 lg:col-start-8">
+          <p className="max-w-md text-lg leading-relaxed text-ivory/85 lg:col-span-5 lg:col-start-8">
             Add your names, date, venue and cover photo. Preview the guest page, upload page and gallery before you choose.
           </p>
         </div>
@@ -39,8 +39,8 @@ export function Templates() {
                   <span className="font-serif text-lg italic text-champagne">{t.number}</span>
                   <h3 className="font-serif text-[1.75rem] leading-tight text-ivory">{t.name}</h3>
                 </div>
-                <p className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-champagne">{t.bestFor}</p>
-                <p className="mt-3 leading-relaxed text-ivory/75">{t.mood}</p>
+                <p className="mt-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-champagne">{t.bestFor}</p>
+                <p className="mt-3 leading-relaxed text-ivory/85">{t.mood}</p>
                 <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Colours">
                   {t.palette.map((colour) => (
                     <li key={colour.name} className="inline-flex items-center gap-2 text-sm text-ivory/85">

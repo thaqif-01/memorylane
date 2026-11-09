@@ -32,7 +32,7 @@ export function DemoInvite() {
               See both sides of the guestbook.
             </h2>
           </div>
-          <p className="max-w-md text-lg leading-relaxed text-ivory/75 lg:col-span-5 lg:col-start-8">
+          <p className="max-w-md text-lg leading-relaxed text-ivory/85 lg:col-span-5 lg:col-start-8">
             One sample event, two experiences. The demo runs in your browser with sample memories.
           </p>
         </div>
@@ -41,7 +41,7 @@ export function DemoInvite() {
             <div key={path.href} className={`py-9 md:px-10 ${i === 0 ? "md:pl-0" : "border-t border-champagne/30 md:border-l md:border-t-0 md:pr-0"}`}>
               <p className="font-serif text-lg italic text-champagne">{path.label}</p>
               <h3 className="mt-2 font-serif text-[1.7rem] leading-snug text-ivory">{path.title}</h3>
-              <p className="mt-3 max-w-md leading-relaxed text-ivory/75">{path.body}</p>
+              <p className="mt-3 max-w-md leading-relaxed text-ivory/85">{path.body}</p>
               <ButtonLink href={path.href} variant={i === 0 ? "light" : "outlineLight"} className="mt-7">
                 {path.cta}
               </ButtonLink>
