@@ -19,6 +19,7 @@ import { SIGNATURE } from "@/lib/pricing";
 const EMPTY: CustomDesignRequest = {
   name: "",
   email: "",
+  phone: "",
   eventType: "",
   eventDate: "",
   palette: "",
@@ -27,7 +28,7 @@ const EMPTY: CustomDesignRequest = {
   reference: null,
 };
 
-const FIELD_ORDER: (keyof CustomDesignRequest)[] = ["name", "email", "eventType", "eventDate", "concept", "reference"];
+const FIELD_ORDER: (keyof CustomDesignRequest)[] = ["name", "email", "phone", "eventType", "eventDate", "concept", "reference"];
 
 /** The "Request Custom Design" button plus its request form in a modal. */
 export function CustomDesignButton({ className = "", variant = "primary" }: { className?: string; variant?: "primary" | "light" }) {
@@ -129,6 +130,7 @@ export function CustomDesignForm({ onDone }: { onDone: () => void }) {
           {[
             ["Name", values.name],
             ["Email", values.email],
+            ["Phone", values.phone],
             ["Event", `${values.eventType}, ${values.eventDate}`],
             ["Colours", values.palette || "Not specified"],
             ["Reference image", values.reference?.name ?? "None"],
@@ -172,6 +174,9 @@ export function CustomDesignForm({ onDone }: { onDone: () => void }) {
           </Field>
           <Field id={id("email")} label="Email address" required error={errors.email}>
             <input id={id("email")} type="email" autoComplete="email" inputMode="email" value={values.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} aria-describedby={errors.email ? `${id("email")}-err` : undefined} className={input(!!errors.email)} />
+          </Field>
+          <Field id={id("phone")} label="Phone number" required error={errors.phone}>
+            <input id={id("phone")} type="tel" autoComplete="tel" inputMode="tel" placeholder="e.g. 012-345 6789" value={values.phone} onChange={(e) => set("phone", e.target.value)} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? `${id("phone")}-err` : undefined} className={input(!!errors.phone)} />
           </Field>
           <Field id={id("eventType")} label="Event type" required error={errors.eventType}>
             <select id={id("eventType")} value={values.eventType} onChange={(e) => set("eventType", e.target.value)} aria-invalid={!!errors.eventType} aria-describedby={errors.eventType ? `${id("eventType")}-err` : undefined} className={input(!!errors.eventType)}>

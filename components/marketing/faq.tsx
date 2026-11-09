@@ -56,11 +56,11 @@ export function Faq() {
         <div className="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
           {QUESTIONS.map((item) => (
             <details key={item.q} className="group">
-              <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-4 font-serif text-[1.25rem] leading-snug text-burgundy [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 list-none items-center justify-between gap-4 py-4 font-sans text-[1.1rem] font-semibold leading-snug text-burgundy hover:text-rosewood [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <Plus className="size-5 shrink-0 text-rosewood transition-transform duration-200 group-open:rotate-45" aria-hidden />
+                <Plus className="size-5 shrink-0 text-burgundy transition-transform duration-200 group-open:rotate-45" strokeWidth={2.25} aria-hidden />
               </summary>
-              <p className="max-w-2xl pb-6 leading-relaxed text-muted">{item.a}</p>
+              <p className="max-w-2xl pb-6 text-[1.02rem] leading-relaxed text-ink">{item.a}</p>
             </details>
           ))}
         </div>
