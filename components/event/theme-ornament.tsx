@@ -4,7 +4,7 @@ import type { ThemeOrnament } from "@/lib/themes";
 // A small flourish above the event title that gives each theme its character.
 export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnament; className?: string }) {
   if (type === "botanical") {
-    return <Botanical name="roseSprigDivider" className={`w-44 text-sage ${className}`} />;
+    return <Botanical name="roseSprigDivider" className={`w-44 text-[#a8b8a8] ${className}`} />;
   }
   if (type === "rule") {
     return (
@@ -35,7 +35,7 @@ export function ThemeOrnamentMark({ type, className = "" }: { type: ThemeOrnamen
     );
   }
   return (
-    <div className={`flex items-center justify-center gap-2 text-moss ${className}`} aria-hidden>
+    <div className={`flex items-center justify-center gap-2 text-rosewood ${className}`} aria-hidden>
       <span className="h-px w-10 bg-current opacity-30" />
       <span className="size-1.5 rounded-full bg-current" />
       <span className="h-px w-10 bg-current opacity-30" />

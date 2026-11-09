@@ -1,39 +1,46 @@
+import { Download, QrCode } from "lucide-react";
 import Image from "next/image";
-import { EvermoryEmblem } from "@/components/layout/logo";
-import { Botanical } from "@/components/ui/botanical";
+import { Eyebrow } from "@/components/brand/flourish";
+import { Monogram } from "@/components/brand/monogram";
 import { SEED_MEMORIES } from "@/lib/mock-data";
 
 const FOR_GUESTS = [
-  { title: "No application required", body: "Guests open your event in their phone browser." },
-  { title: "No registration", body: "No accounts, passwords or sign-up forms." },
-  { title: "Photo and video uploads", body: "Straight from the camera roll, or taken on the spot." },
-  { title: "Personal captions and messages", body: "A few words with every photo, or a wish on its own." },
+  "No app installation",
+  "No guest account required",
+  "Simple QR code access",
+  "Upload photos",
+  "Leave captions and messages",
+  "Explore the shared gallery",
 ];
 
 const FOR_ORGANISERS = [
-  { title: "One shared event gallery", body: "Every guest's memories in one place, not scattered across group chats." },
-  { title: "Organiser dashboard", body: "Follow uploads as they arrive and remove anything you'd rather not keep." },
-  { title: "Download everything as a ZIP", body: "Every photo and message, ready to keep, print or share." },
-  { title: "Ready-made event themes", body: "Three templates, styled for weddings, corporate events and celebrations." },
+  "Every memory collected in one place",
+  "A private organiser dashboard",
+  "Manage uploaded memories",
+  "Download individual photos",
+  "Download all memories as a ZIP",
+  "Your own event QR code",
+  "Ready-made event themes",
 ];
 
-function BenefitList({ label, items }: { label: string; items: { title: string; body: string }[] }) {
+function BenefitList({ label, intro, items }: { label: string; intro: string; items: string[] }) {
   return (
     <div>
-      <h3 className="font-serif text-xl italic text-moss">{label}</h3>
-      <dl className="mt-4 divide-y divide-line border-y border-line">
+      <h3 className="font-serif text-[1.7rem] leading-tight">{label}</h3>
+      <p className="mt-2 text-muted">{intro}</p>
+      <ul className="mt-5 border-t border-line">
         {items.map((item) => (
-          <div key={item.title} className="py-4">
-            <dt className="font-bold text-forest">{item.title}</dt>
-            <dd className="mt-1 leading-relaxed text-muted">{item.body}</dd>
-          </div>
+          <li key={item} className="flex items-baseline gap-3 border-b border-line py-3 text-ink">
+            <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rotate-45 bg-champagne" />
+            {item}
+          </li>
         ))}
-      </dl>
+      </ul>
     </div>
   );
 }
 
-// Benefits, split by who they serve, beside a rendition of the organiser
+// Benefits split by who they serve, beside a rendition of the organiser
 // dashboard built from the sample event's own data.
 export function ForHosts() {
   const photos = SEED_MEMORIES.length;
@@ -41,45 +48,44 @@ export function ForHosts() {
   const thumbs = SEED_MEMORIES.slice(-4);
 
   return (
-    <section id="benefits" aria-labelledby="benefits-title" className="scroll-mt-16 overflow-hidden bg-paper">
+    <section id="benefits" aria-labelledby="benefits-title" className="scroll-mt-16 overflow-hidden bg-ivory">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
         <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Why Evermory</p>
-          <h2 id="benefits-title" className="mt-4 font-serif text-[2.1rem] leading-[1.12] sm:text-[2.7rem]">
-            Effortless for guests. Complete for organisers.
+          <Eyebrow>Why Evermory</Eyebrow>
+          <h2 id="benefits-title" className="mt-5 font-serif text-[2.2rem] leading-[1.1] sm:text-[3rem]">
+            Effortless for guests. <em className="italic">Complete for organisers.</em>
           </h2>
         </div>
 
         <div className="mt-12 grid gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7 lg:gap-8">
-            <BenefitList label="For your guests" items={FOR_GUESTS} />
-            <BenefitList label="For organisers" items={FOR_ORGANISERS} />
+          <div className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-7">
+            <BenefitList label="For guests" intro="Nothing to install, nothing to remember." items={FOR_GUESTS} />
+            <BenefitList label="For organisers" intro="Everything in one place, yours to keep." items={FOR_ORGANISERS} />
           </div>
 
           {/* The organiser dashboard, laid on the page like a printed proof. */}
           <div className="relative lg:col-span-5">
-            <Botanical name="leafBranch" className="absolute -right-2 -top-12 w-14 rotate-[22deg] text-sage" />
-            <div aria-hidden className="relative mx-auto max-w-md bg-card p-2.5 shadow-lift">
+            <div aria-hidden className="relative mx-auto max-w-md bg-cream p-2.5 shadow-lift">
               <div className="overflow-hidden border border-line">
-                <div className="flex items-center gap-2.5 bg-forest px-4 py-3 text-mist">
-                  <EvermoryEmblem className="size-6" />
-                  <span className="text-sm font-bold">Organiser dashboard</span>
+                <div className="flex items-center gap-2.5 bg-burgundy px-4 py-3 text-ivory">
+                  <Monogram variant="mark" className="size-6" />
+                  <span className="text-sm font-semibold">Organiser dashboard</span>
                 </div>
                 <div className="bg-ivory p-4 sm:p-5">
-                  <p className="text-sm text-muted">Aisyah &amp; Daniel&apos;s Wedding</p>
-                  <div className="mt-3 grid grid-cols-3 gap-2">
+                  <p className="font-serif text-lg text-burgundy">Aisyah &amp; Daniel&apos;s Wedding</p>
+                  <div className="mt-3 grid grid-cols-3 border-y border-line">
                     {[
-                      ["Photos", photos],
-                      ["Messages", photos],
+                      ["Memories", photos],
                       ["Guests", guests],
-                    ].map(([label, value]) => (
-                      <div key={label} className="bg-card p-3">
-                        <p className="text-xs text-muted">{label}</p>
-                        <p className="mt-1 font-serif text-2xl text-forest sm:text-3xl">{value}</p>
+                      ["Messages", photos],
+                    ].map(([label, value], i) => (
+                      <div key={label} className={`py-3 ${i > 0 ? "border-l border-line pl-3" : ""}`}>
+                        <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
+                        <p className="mt-1 font-serif text-2xl text-burgundy sm:text-3xl">{value}</p>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-4 text-sm font-bold text-forest">Recent uploads</p>
+                  <p className="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted">Recent uploads</p>
                   <div className="mt-2.5 grid grid-cols-4 gap-1.5">
                     {thumbs.map((memory) => (
                       <div key={memory.id} className="relative aspect-square overflow-hidden bg-paper">
@@ -87,9 +93,13 @@ export function ForHosts() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-4 flex items-center justify-between gap-3 bg-forest px-4 py-3 text-sm text-white">
-                    <span className="font-bold">Download all memories</span>
-                    <span className="text-mist/80">ZIP</span>
+                  <div className="mt-4 grid grid-cols-[1fr_auto] gap-2">
+                    <span className="flex items-center justify-center gap-2 bg-burgundy px-3 py-2.5 text-sm font-semibold text-white">
+                      <Download className="size-4" /> Download all memories
+                    </span>
+                    <span className="flex items-center justify-center gap-1.5 border border-burgundy/40 px-3 text-sm font-semibold text-burgundy">
+                      <QrCode className="size-4" /> QR
+                    </span>
                   </div>
                 </div>
               </div>

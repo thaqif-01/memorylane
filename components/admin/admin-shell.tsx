@@ -32,7 +32,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   if (!hydrated || !adminSignedIn) {
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-paper text-muted" role="status">
-        <EvermoryEmblem className="size-10 text-moss" />
+        <EvermoryEmblem className="size-10 text-rosewood" />
         <p className="flex items-center gap-2">
           <Loader2 className="size-4 animate-spin" aria-hidden /> Opening your Evermory dashboard…
         </p>
@@ -50,15 +50,15 @@ export function AdminShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[17rem_1fr]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col bg-forest px-5 py-7 text-mist lg:flex">
+      <aside className="sticky top-0 hidden h-dvh flex-col bg-burgundy px-5 py-7 text-blush lg:flex">
         <Logo tone="light" />
-        <div className="mt-9 rounded-xl border border-mist/15 p-4">
-          <p className="text-sm text-mist/75">Your event</p>
-          <p className="mt-1 font-serif text-lg leading-snug text-mist">{event.name}</p>
+        <div className="mt-9 rounded-md border border-blush/15 p-4">
+          <p className="text-sm text-blush/75">Your event</p>
+          <p className="mt-1 font-serif text-lg leading-snug text-blush">{event.name}</p>
           <Link
             href="/event/demo"
             target="_blank"
-            className="mt-2 inline-flex items-center gap-1 text-sm text-mist/85 underline-offset-4 hover:text-mist hover:underline"
+            className="mt-2 inline-flex items-center gap-1 text-sm text-blush/85 underline-offset-4 hover:text-blush hover:underline"
           >
             View guest page <ExternalLink className="size-3.5" aria-hidden />
           </Link>
@@ -71,7 +71,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-bold transition-colors ${
-                    isActive(item.href) ? "bg-moss text-mist" : "text-mist/85 hover:bg-mist/10 hover:text-mist"
+                    isActive(item.href) ? "bg-rosewood text-blush" : "text-blush/85 hover:bg-blush/10 hover:text-blush"
                   }`}
                 >
                   <item.icon className="size-[1.1rem]" aria-hidden />
@@ -84,24 +84,24 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <button
           type="button"
           onClick={signOut}
-          className="flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-bold text-mist/85 transition-colors hover:bg-mist/10 hover:text-mist"
+          className="flex min-h-11 items-center gap-3 rounded-lg px-3.5 font-bold text-blush/85 transition-colors hover:bg-blush/10 hover:text-blush"
         >
           <LogOut className="size-[1.1rem]" aria-hidden /> Sign Out
         </button>
-        <Botanical name="roseSprigDivider" className="mx-auto mt-4 w-36 text-mist/45" />
-        <p className="mt-4 border-t border-mist/15 pt-4 text-sm leading-relaxed text-mist/75">
+        <Botanical name="roseSprigDivider" className="mx-auto mt-4 w-36 text-blush/45" />
+        <p className="mt-4 border-t border-blush/15 pt-4 text-sm leading-relaxed text-blush/75">
           Demo dashboard. Data lives in this browser and access is not secured.
         </p>
       </aside>
 
       {/* Phone and tablet: forest top bar with scrollable section tabs */}
-      <div className="sticky top-0 z-30 bg-forest text-mist lg:hidden">
+      <div className="sticky top-0 z-30 bg-burgundy text-blush lg:hidden">
         <div className="flex h-16 items-center justify-between px-4">
           <Logo tone="light" />
           <button
             type="button"
             onClick={signOut}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-bold text-mist/90 hover:bg-mist/10"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-bold text-blush/90 hover:bg-blush/10"
           >
             <LogOut className="size-4" aria-hidden /> Sign Out
           </button>
@@ -114,7 +114,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[0.95rem] font-bold ${
-                    isActive(item.href) ? "bg-moss text-mist" : "text-mist/85 hover:bg-mist/10"
+                    isActive(item.href) ? "bg-rosewood text-blush" : "text-blush/85 hover:bg-blush/10"
                   }`}
                 >
                   <item.icon className="size-4" aria-hidden />

@@ -16,7 +16,7 @@ export function TemplateUploadPreview({ theme }: { theme: EventTheme }) {
         className={`mt-6 flex flex-col items-center justify-center gap-2 border-2 border-dashed px-4 py-9 text-center ${c.rule} ${c.radius}`}
       >
         <ImagePlus className={`size-7 ${c.accent}`} />
-        <p className="font-bold">Add photos or videos</p>
+        <p className="font-bold">Add a photo</p>
         <p className={`text-sm ${c.muted}`}>Choose from your gallery or take one now</p>
       </div>
       <div aria-hidden className="mt-5 space-y-4 text-left">

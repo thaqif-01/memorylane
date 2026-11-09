@@ -1,31 +1,34 @@
 @import "tailwindcss";
 
 /*
- * Evermory brand tokens: Deep Forest, Warm Ivory, Sage, Warm Sand and White.
- * Forest carries headings and buttons; moss is the readable accent for small
- * text; sage and sand are decoration only (too light for text on ivory).
- * Success and danger are status colours only and never used decoratively.
+ * Evermory brand tokens: Deep Burgundy and Warm Ivory, supported by Dark Wine,
+ * Muted Rose, Antique Champagne, Soft Cream, Charcoal and White.
+ * Burgundy carries headings, buttons and dark sections; rosewood is the
+ * readable accent for small text; rose and champagne are decoration only
+ * (too light for small text on ivory, fine on burgundy/wine).
+ * These are the marketing + dashboard palette only. Event templates use their
+ * own colours (lib/themes.ts) and the /[slug] wedding uses the bb-* tokens.
  */
 @theme {
   /* Brand */
-  --color-forest: #20352f; /* Deep Forest: headings, buttons, footer, 11.7:1 on ivory */
-  --color-forest-deep: #172720; /* button hover */
-  --color-moss: #4a6657; /* accent text: eyebrows, links, active states, 5.7:1 on ivory */
-  --color-sage: #a8b8a8; /* Sage: botanical details, rules, tags */
-  --color-mist: #e4e9e2; /* pale sage: soft bands, text on forest */
-  --color-sand: #d5bfa3; /* Warm Sand: highlights, small accents */
-  --color-sand-soft: #f3ebe1; /* highlight sections */
+  --color-burgundy: #570d13; /* Red Burgundy (the logo colour): main brand colour, headings, buttons, dark bands, 12.3:1 on ivory */
+  --color-wine: #2b030c; /* Dark Wine: footer, feature bands, button hover */
+  --color-rosewood: #8a4a52; /* accent text: eyebrows, links, active states, 5.7:1 on ivory */
+  --color-rose: #a77d7d; /* Muted Rose: botanical details, subtle accents */
+  --color-blush: #eedcd1; /* pale rose: soft bands, light text on burgundy (11:1) */
+  --color-champagne: #c5aa85; /* Antique Champagne: hairlines, small highlights, 7.4:1 on burgundy */
+  --color-cream: #fff9f0; /* Soft Cream: secondary content surfaces */
 
   /* Neutrals */
-  --color-ivory: #f4f3ee; /* Warm Ivory: page background */
-  --color-paper: #ecebe3; /* alternate section / admin workspace */
-  --color-card: #ffffff; /* White: cards, inputs, photo mats */
-  --color-line: #dcdcd2; /* borders */
-  --color-tint: #e6ece5; /* sage tint for icon wells and notices */
+  --color-ivory: #f7eddd; /* Warm Ivory: page background */
+  --color-paper: #efe2cd; /* alternate section / admin workspace */
+  --color-card: #ffffff; /* White: inputs, photo mats */
+  --color-line: #e2d0b8; /* champagne hairlines and borders */
+  --color-petal: #f3e3da; /* rose tint for icon wells and notices */
 
   /* Text */
-  --color-ink: #26302c; /* body copy */
-  --color-muted: #5b6660; /* secondary copy, 5.4:1 on ivory */
+  --color-ink: #272020; /* Charcoal: body copy */
+  --color-muted: #6b5856; /* secondary copy, 5.7:1 on ivory */
 
   /* Status */
   --color-success: #3f6a48;
@@ -44,8 +47,8 @@
   --color-bb-ink: #25364a; /* headings, body, primary buttons */
   --color-bb-deep: #34506e; /* primary button hover */
 
-  --shadow-soft: 0 1px 2px rgb(32 53 47 / 0.04), 0 10px 28px -16px rgb(32 53 47 / 0.18);
-  --shadow-lift: 0 2px 6px rgb(32 53 47 / 0.06), 0 24px 48px -24px rgb(32 53 47 / 0.32);
+  --shadow-soft: 0 1px 2px rgb(68 5 18 / 0.04), 0 10px 28px -16px rgb(68 5 18 / 0.16);
+  --shadow-lift: 0 2px 6px rgb(68 5 18 / 0.06), 0 24px 48px -24px rgb(68 5 18 / 0.3);
 
   --animate-fade-up: fade-up 0.4s ease-out both;
 
@@ -62,8 +65,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bodoni), ui-serif, Georgia, serif;
+  /* Calligraphy: decorative accents only, never body copy, labels or prices. */
+  --font-calligraphy: var(--font-pinyon), cursive;
   /* Wedding theme fonts, loaded only by app/[slug]/layout.tsx. */
   --font-wedding: var(--font-wedding-serif), ui-serif, Georgia, serif;
   --font-script: var(--font-wedding-script), cursive;
@@ -91,7 +96,7 @@ body {
   h1,
   h2,
   h3 {
-    color: var(--color-forest);
+    color: var(--color-burgundy);
     text-wrap: balance;
   }
 
@@ -105,16 +110,16 @@ body {
 }
 
 ::selection {
-  background: var(--color-mist);
+  background: var(--color-blush);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-moss);
+  outline: 2px solid var(--color-rosewood);
   outline-offset: 2px;
 }
 
 dialog::backdrop {
-  background: rgb(23 39 32 / 0.6);
+  background: rgb(43 3 12 / 0.62);
   backdrop-filter: blur(4px);
 }
 
@@ -151,4 +156,56 @@ dialog.bb-dialog::backdrop {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/*
+ * Sample event guest pages (/event/demo/*) follow the event's template, not
+ * the Evermory brand: these classes re-point the brand colour variables for
+ * everything inside them (Tailwind utilities read these variables at use).
+ * Set by components/event/event-theme-scope.tsx.
+ */
+.event-theme-wedding {
+  --color-burgundy: #3d5244;
+  --color-wine: #2f4136;
+  --color-rosewood: #56695b;
+  --color-rose: #a8b8a8;
+  --color-blush: #e4e9e2;
+  --color-champagne: #cfb98f;
+  --color-cream: #fbf9f3;
+  --color-ivory: #f7f4ec;
+  --color-paper: #efece2;
+  --color-line: #dcd5c3;
+  --color-petal: #e8ede5;
+  --color-ink: #2d3430;
+  --color-muted: #5c675f;
+}
+.event-theme-annual-dinner {
+  --color-burgundy: #16233b;
+  --color-wine: #0f1a2e;
+  --color-rosewood: #4a5f80;
+  --color-rose: #c0c7d2;
+  --color-blush: #e3e8ef;
+  --color-champagne: #c0c7d2;
+  --color-cream: #ffffff;
+  --color-ivory: #f4f6f9;
+  --color-paper: #e9edf2;
+  --color-line: #d5dbe4;
+  --color-petal: #e6ebf2;
+  --color-ink: #1f2633;
+  --color-muted: #566175;
+}
+.event-theme-birthday {
+  --color-burgundy: #8f4535;
+  --color-wine: #733628;
+  --color-rosewood: #9a4c3b;
+  --color-rose: #e9b7a6;
+  --color-blush: #fde9df;
+  --color-champagne: #e9b7a6;
+  --color-cream: #fffaf6;
+  --color-ivory: #fdf4ed;
+  --color-paper: #f8e8dc;
+  --color-line: #f0d9cb;
+  --color-petal: #fde9df;
+  --color-ink: #3f302b;
+  --color-muted: #6c5a52;
 }

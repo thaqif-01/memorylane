@@ -63,7 +63,7 @@ export function MemoryModal({
                 type="button"
                 onClick={onPrev}
                 aria-label="Previous memory"
-                className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-forest shadow hover:bg-white"
+                className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-burgundy shadow hover:bg-white"
               >
                 <ChevronLeft className="size-5" />
               </button>
@@ -73,7 +73,7 @@ export function MemoryModal({
                 type="button"
                 onClick={onNext}
                 aria-label="Next memory"
-                className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-forest shadow hover:bg-white"
+                className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-burgundy shadow hover:bg-white"
               >
                 <ChevronRight className="size-5" />
               </button>
@@ -85,7 +85,7 @@ export function MemoryModal({
                 {position.index + 1} of {position.total}
               </p>
             )}
-            <blockquote className="mt-3 font-serif text-2xl italic leading-snug text-forest">
+            <blockquote className="mt-3 font-serif text-2xl italic leading-snug text-burgundy">
               &ldquo;{memory.caption}&rdquo;
             </blockquote>
             <p className="mt-5 font-bold text-ink">{memory.guestName ?? "Shared anonymously"}</p>
@@ -104,7 +104,7 @@ export function MemoryModal({
             </dl>
             )}
             {memory.isGuestUpload && (
-              <p className="mt-4 rounded-lg bg-tint px-3 py-2 text-sm text-ink">
+              <p className="mt-4 rounded-lg bg-petal px-3 py-2 text-sm text-ink">
                 Added during this demo session. Stored only in this browser.
               </p>
             )}

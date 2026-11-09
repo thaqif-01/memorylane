@@ -1,23 +1,24 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Eyebrow } from "@/components/brand/flourish";
 import { InvitationPreviewCard } from "@/components/event/invitation-preview-card";
+import { ButtonLink } from "@/components/ui/button";
 import { TEMPLATES } from "@/lib/themes";
 
 // The three ready-made templates, staggered like proofs laid out on a table.
-// Each links to a full preview of its guest page, upload page and gallery.
+// Each template keeps its own palette, independent of the Evermory brand.
 export function Templates() {
   return (
-    <section id="templates" aria-labelledby="templates-title" className="scroll-mt-16 bg-ivory">
+    <section id="templates" aria-labelledby="templates-title" className="scroll-mt-16 bg-burgundy text-ivory">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Template gallery</p>
-            <h2 id="templates-title" className="mt-4 font-serif text-[2.1rem] leading-[1.12] sm:text-[2.7rem]">
-              Three designs, ready for your event.
+            <Eyebrow tone="light">Template gallery</Eyebrow>
+            <h2 id="templates-title" className="mt-5 font-serif text-[2.2rem] leading-[1.1] text-ivory sm:text-[3rem]">
+              Three designs, <em className="italic text-blush">each made for its occasion.</em>
             </h2>
           </div>
-          <p className="max-w-md text-lg leading-relaxed text-muted lg:col-span-5 lg:col-start-8">
-            Add your names, date, venue and cover photo. Your guests see a page that feels made for the occasion.
+          <p className="max-w-md text-lg leading-relaxed text-ivory/75 lg:col-span-5 lg:col-start-8">
+            Add your names, date, venue and cover photo. Preview the guest page, upload page and gallery before you choose.
           </p>
         </div>
 
@@ -26,47 +27,41 @@ export function Templates() {
             const t = theme.template;
             const base = `/themes/${theme.slug}`;
             return (
-              <li key={theme.slug} className={index === 1 ? "md:mt-14" : ""}>
+              <li key={theme.slug} className={index === 1 ? "md:mt-16" : ""}>
                 <Link href={base} className="group block" aria-label={`Preview the ${t.name} template`}>
                   <InvitationPreviewCard
                     theme={theme}
                     content={theme.preview}
-                    className="shadow-soft transition-transform duration-500 group-hover:-translate-y-1"
+                    className="shadow-lift transition-transform duration-500 group-hover:-translate-y-1"
                   />
                 </Link>
-                <div className="mt-6 flex items-baseline gap-3">
-                  <span className="font-serif text-lg text-sand">{t.number}</span>
-                  <h3 className="font-serif text-[1.6rem] leading-tight">{t.name}</h3>
+                <div className="mt-7 flex items-baseline gap-3">
+                  <span className="font-serif text-lg italic text-champagne">{t.number}</span>
+                  <h3 className="font-serif text-[1.75rem] leading-tight text-ivory">{t.name}</h3>
                 </div>
-                <p className="mt-1 text-sm font-bold uppercase tracking-[0.12em] text-moss">{t.bestFor}</p>
-                <p className="mt-3 leading-relaxed text-muted">{t.mood}</p>
+                <p className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-champagne">{t.bestFor}</p>
+                <p className="mt-3 leading-relaxed text-ivory/75">{t.mood}</p>
                 <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Colours">
                   {t.palette.map((colour) => (
-                    <li key={colour.name} className="inline-flex items-center gap-2 text-sm text-ink">
-                      <span className="size-4 rounded-full border border-black/10" style={{ background: colour.hex }} aria-hidden />
+                    <li key={colour.name} className="inline-flex items-center gap-2 text-sm text-ivory/85">
+                      <span className="size-4 rounded-full border border-ivory/30" style={{ background: colour.hex }} aria-hidden />
                       {colour.name}
                     </li>
                   ))}
                 </ul>
-                <nav aria-label={`${t.name} previews`} className="mt-5 border-t border-line pt-4">
-                  <p className="text-sm text-muted">Preview the</p>
-                  <ul className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
-                    {[
-                      ["Guest page", base],
-                      ["Upload page", `${base}#upload`],
-                      ["Gallery", `${base}#gallery`],
-                    ].map(([label, href]) => (
-                      <li key={label}>
-                        <Link
-                          href={href}
-                          className="inline-flex min-h-11 items-center gap-1 font-bold text-forest underline-offset-4 hover:underline"
-                        >
-                          {label} <ArrowRight className="size-3.5" aria-hidden />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-champagne/25 pt-5">
+                  <ButtonLink href={base} variant="light">
+                    Preview Template
+                  </ButtonLink>
+                  <span className="flex gap-4 text-sm">
+                    <Link href={`${base}#upload`} className="inline-flex min-h-11 items-center font-semibold text-champagne underline-offset-4 hover:underline">
+                      Upload page
+                    </Link>
+                    <Link href={`${base}#gallery`} className="inline-flex min-h-11 items-center font-semibold text-champagne underline-offset-4 hover:underline">
+                      Gallery
+                    </Link>
+                  </span>
+                </div>
               </li>
             );
           })}

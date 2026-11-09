@@ -27,13 +27,13 @@ const IMAGES = [
   ["wedding/wedding-cover.jpg", "16:9", "#f3e6d4", "#b98a86", ["#fff7ee", "#ecc9bd", "#d9aaa3", "#f6e3cf"], "#fffaf3"],
   ["wedding/occasion-wedding.jpg", "4:5", "#f2e5d2", "#a86a70", ["#fff8f0", "#eccbbf", "#c98f92"], "#fffaf3"],
 
-  // Marketing site (Deep Forest, Sage, Warm Sand tones). Replace with real event photos.
-  ["marketing/hero-celebration.jpg", "4:5", "#20352f", "#d5bfa3", ["#e4e9e2", "#a8b8a8", "#f3ebe1", "#4a6657"], "#fff8ee"],
-  ["marketing/hero-guest-phone.jpg", "4:5", "#f3ebe1", "#a8b8a8", ["#ffffff", "#e4e9e2", "#d5bfa3"], null],
-  ["marketing/events-wedding.jpg", "4:5", "#f4f3ee", "#a8b8a8", ["#ffffff", "#e4e9e2", "#d5bfa3"], "#ffffff"],
-  ["marketing/events-corporate.jpg", "4:5", "#16233b", "#4a6657", ["#c0c7d2", "#2c3e5c", "#d5bfa3"], "#e8ecf2"],
+  // Marketing site (Deep Burgundy, Warm Ivory, Champagne tones). Replace with real event photos.
+  ["marketing/hero-celebration.jpg", "4:5", "#440512", "#c5aa85", ["#eedcd1", "#a77d7d", "#fff9f0", "#8a4a52"], "#fff8ee"],
+  ["marketing/hero-guest-phone.jpg", "4:5", "#f7eddd", "#a77d7d", ["#ffffff", "#eedcd1", "#c5aa85"], null],
+  ["marketing/events-wedding.jpg", "4:5", "#f7f4ec", "#a8b8a8", ["#ffffff", "#e4e9e2", "#d5bfa3"], "#ffffff"],
+  ["marketing/events-corporate.jpg", "4:5", "#16233b", "#4a5f80", ["#c0c7d2", "#2c3e5c", "#d5bfa3"], "#e8ecf2"],
   ["marketing/events-birthday.jpg", "4:5", "#fdf3ec", "#e9b7a6", ["#ffd9c7", "#f6dcb0", "#cfe5d6"], "#ffffff"],
-  ["marketing/events-family.jpg", "4:5", "#ecebe3", "#8f9e8f", ["#f4f3ee", "#d5bfa3", "#a8b8a8"], null],
+  ["marketing/events-family.jpg", "4:5", "#efe2cd", "#a77d7d", ["#f7eddd", "#c5aa85", "#eedcd1"], null],
 
   // Other occasions
   ["annual-dinner/annual-dinner-cover.jpg", "16:9", "#1f0006", "#5a1622", ["#8c3341", "#3f0a14", "#c9a88c"], "#e8d3b8"],

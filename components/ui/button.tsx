@@ -4,17 +4,17 @@ import type { ComponentProps } from "react";
 type Variant = "primary" | "secondary" | "ghost" | "light" | "outlineLight" | "danger";
 type Size = "sm" | "md" | "lg";
 
-// Buttons use a modest 8px radius: square enough to feel tailored next to the
-// arch-framed photos, soft enough not to look corporate.
+// Buttons are near-square (2px) like a stationery card edge, with slightly
+// tracked semibold labels: tailored rather than "app-like".
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-sans font-bold tracking-[0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-[3px] font-sans font-semibold tracking-[0.03em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-forest text-white hover:bg-forest-deep active:bg-forest-deep",
-  secondary: "border border-forest/40 bg-card text-forest hover:border-forest/70 hover:bg-white active:bg-mist",
-  ghost: "text-ink hover:bg-forest/[0.06] active:bg-forest/10",
-  light: "bg-ivory text-forest hover:bg-white active:bg-white",
-  outlineLight: "border border-mist/50 text-mist hover:bg-mist/10 active:bg-mist/15",
+  primary: "bg-burgundy text-white hover:bg-wine active:bg-wine",
+  secondary: "border border-burgundy/45 bg-transparent text-burgundy hover:border-burgundy hover:bg-burgundy/[0.04] active:bg-blush",
+  ghost: "text-ink hover:bg-burgundy/[0.06] active:bg-burgundy/10",
+  light: "bg-ivory text-burgundy hover:bg-cream active:bg-cream",
+  outlineLight: "border border-champagne/70 text-ivory hover:border-champagne hover:bg-ivory/[0.06] active:bg-ivory/10",
   danger: "bg-danger text-white hover:bg-[#93201a] active:bg-[#93201a]",
 };
 

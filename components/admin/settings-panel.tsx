@@ -57,8 +57,8 @@ export function SettingsPanel() {
                 return (
                   <label
                     key={option.value}
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
-                      active ? "border-moss bg-card ring-1 ring-moss" : "border-line bg-card/60 hover:border-forest/30"
+                    className={`flex cursor-pointer items-start gap-3 rounded-md border p-4 transition-colors ${
+                      active ? "border-rosewood bg-card ring-1 ring-rosewood" : "border-line bg-card/60 hover:border-burgundy/30"
                     }`}
                   >
                     <input
@@ -66,11 +66,11 @@ export function SettingsPanel() {
                       name="visibility"
                       checked={active}
                       onChange={() => update({ visibility: option.value })}
-                      className="mt-1 accent-forest"
+                      className="mt-1 accent-burgundy"
                     />
                     <option.icon className="mt-0.5 size-4 shrink-0 text-muted" aria-hidden />
                     <span>
-                      <span className="block font-bold text-forest">{option.title}</span>
+                      <span className="block font-bold text-burgundy">{option.title}</span>
                       <span className="mt-0.5 block text-sm text-muted">{option.body}</span>
                     </span>
                   </label>
@@ -83,14 +83,14 @@ export function SettingsPanel() {
         <Panel title="Access code" description="Shared with guests when the album uses an access code.">
           <div className="space-y-4">
             <label className="block">
-              <span className="font-bold text-forest">Code</span>
+              <span className="font-bold text-burgundy">Code</span>
               <input
                 value={settings.accessCode}
                 onChange={(e) =>
                   update({ accessCode: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) })
                 }
                 disabled={settings.visibility !== "access-code"}
-                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 font-mono text-lg tracking-[0.2em] text-forest focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/25 disabled:bg-paper disabled:text-muted"
+                className="mt-2 h-12 w-full rounded-md border border-line bg-card px-4 font-mono text-lg tracking-[0.2em] text-burgundy focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/25 disabled:bg-paper disabled:text-muted"
               />
             </label>
             <Button
@@ -118,13 +118,13 @@ export function SettingsPanel() {
               checked={settings.requireApproval}
               onChange={(v) => update({ requireApproval: v })}
             />
-            <Switch
-              id="guest-downloads"
-              label="Let guests download photos"
-              description="Shows a download button when guests open a photo in the shared album."
-              checked={settings.allowGuestDownloads}
-              onChange={(v) => update({ allowGuestDownloads: v })}
-            />
+            <div>
+              <p className="font-semibold text-ink">Photo downloads</p>
+              <p className="mt-1 text-sm text-muted">
+                Only organisers can download original photos, from Memories or the Overview. Guests can view the shared
+                album but never download from it.
+              </p>
+            </div>
           </div>
         </Panel>
 

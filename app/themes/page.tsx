@@ -18,7 +18,7 @@ export default function ThemesPage() {
       <main className="flex-1 bg-ivory">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Templates</p>
+            <p className="text-xs font-bold uppercase tracking-[0.26em] text-rosewood">Templates</p>
             <h1 className="mt-4 font-serif text-[2.3rem] leading-[1.1] sm:text-[3rem]">Three designs, ready for your event.</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted">
               Every template shares the same simple guest experience. Open one to preview its guest page, upload page and
@@ -38,13 +38,13 @@ export default function ThemesPage() {
                   />
                   <div className="mt-5 flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="font-serif text-2xl text-forest">
-                        <span className="mr-2 text-sand">{theme.template.number}</span>
+                      <h2 className="font-serif text-2xl text-burgundy">
+                        <span className="mr-2 text-champagne">{theme.template.number}</span>
                         {theme.template.name}
                       </h2>
                       <p className="mt-1 text-muted">{theme.template.bestFor}</p>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-moss group-hover:underline">
+                    <span className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-rosewood group-hover:underline">
                       Preview <ArrowUpRight className="size-4" aria-hidden />
                     </span>
                   </div>

@@ -1,56 +1,78 @@
 import { Check } from "lucide-react";
+import { Eyebrow } from "@/components/brand/flourish";
 import { buttonClasses } from "@/components/ui/button";
 import { PACKAGES } from "@/lib/pricing";
 import { contactHref } from "@/lib/site-config";
 
-// One ruled panel split into three columns (stacked on phones), rather than
-// three floating cards. The middle package sits on a warm sand highlight.
+// One ruled panel split into three columns (stacked on phones). The
+// recommended package is set in burgundy; every column opens with the same two
+// "at a glance" lines so packages compare in a second.
 export function Pricing() {
   return (
-    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16 bg-card">
+    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-16 bg-ivory">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.26em] text-moss">Pricing</p>
-          <h2 id="pricing-title" className="mt-4 font-serif text-[2.1rem] leading-[1.12] sm:text-[2.7rem]">
-            One price per event. No subscription.
+          <Eyebrow className="justify-center">Packages</Eyebrow>
+          <h2 id="pricing-title" className="mt-5 font-serif text-[2.2rem] leading-[1.1] sm:text-[3rem]">
+            One price per event. <em className="italic">No subscription.</em>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Pay once for each event. No monthly fees, and nothing for your guests to pay.
+            A one-time payment for each event. No monthly fees, and nothing for your guests to pay.
           </p>
         </div>
 
-        <ul className="mt-12 grid border-y border-line md:grid-cols-3 md:border lg:mt-16">
+        <ul className="mt-12 grid border border-line md:grid-cols-3 lg:mt-16">
           {PACKAGES.map((pkg, index) => {
             const contact = contactHref(`the ${pkg.name} package`);
-            const featured = Boolean(pkg.highlight);
+            const featured = Boolean(pkg.recommended);
             return (
               <li
                 key={pkg.id}
-                className={`flex flex-col px-5 py-9 sm:px-8 ${index > 0 ? "border-t border-line md:border-l md:border-t-0" : ""} ${
-                  featured ? "bg-sand-soft" : ""
+                className={`relative flex flex-col px-5 pb-9 pt-10 sm:px-8 ${index > 0 ? "border-t border-line md:border-l md:border-t-0" : ""} ${
+                  featured ? "bg-burgundy pt-14 text-ivory md:-my-4 md:pb-13 md:shadow-lift" : "bg-cream"
                 }`}
               >
-                {/* Keeps the three names level on desktop; empty for packages without a highlight. */}
-                <p className="min-h-4 text-xs font-bold uppercase leading-4 tracking-[0.2em] text-moss max-md:empty:hidden">{pkg.highlight}</p>
-                <h3 className="mt-2 font-serif text-[1.75rem] leading-tight">{pkg.name}</h3>
-                <p className="mt-1 text-muted">{pkg.summary}</p>
+                {featured && (
+                  <p className="absolute inset-x-0 top-0 bg-wine py-1.5 text-center text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-champagne">
+                    Recommended
+                  </p>
+                )}
+                <h3 className={`font-serif text-[1.9rem] leading-tight ${featured ? "text-ivory" : ""}`}>{pkg.name}</h3>
+                <p className={`mt-1 ${featured ? "text-ivory/80" : "text-muted"}`}>{pkg.summary}</p>
                 <p className="mt-6 flex items-baseline gap-2">
-                  <span className="font-serif text-5xl lining-nums text-forest">RM{pkg.price}</span>
-                  <span className="text-sm text-muted">per event, one-time</span>
+                  <span className={`font-serif text-5xl lining-nums ${featured ? "text-ivory" : "text-burgundy"}`}>RM{pkg.price}</span>
+                  <span className={`text-sm ${featured ? "text-ivory/80" : "text-muted"}`}>per event, one-time</span>
                 </p>
-                <ul className="mt-7 flex-1 space-y-2.5">
+                <dl className={`mt-7 border-y ${featured ? "border-champagne/35" : "border-line"}`}>
+                  {[
+                    ["Media", pkg.glance.media],
+                    ["Video", pkg.glance.video],
+                  ].map(([label, value], i) => (
+                    <div
+                      key={label}
+                      className={`grid grid-cols-[4.5rem_1fr] gap-2 py-2.5 text-[0.95rem] ${
+                        i > 0 ? (featured ? "border-t border-champagne/35" : "border-t border-line") : ""
+                      }`}
+                    >
+                      <dt className={`text-[0.65rem] font-semibold uppercase leading-6 tracking-[0.18em] ${featured ? "text-champagne" : "text-rosewood"}`}>
+                        {label}
+                      </dt>
+                      <dd className={`font-semibold ${featured ? "text-ivory" : "text-ink"}`}>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <ul className="mt-6 flex-1 space-y-2.5">
                   {pkg.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-[0.95rem] text-ink">
-                      <Check className="mt-1 size-4 shrink-0 text-moss" aria-hidden />
+                    <li key={feature} className={`flex items-start gap-2.5 text-[0.95rem] ${featured ? "text-ivory/90" : "text-ink"}`}>
+                      <Check className={`mt-1 size-4 shrink-0 ${featured ? "text-champagne" : "text-rosewood"}`} aria-hidden />
                       {feature}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-sm text-muted">Suggested storage: {pkg.storage}</p>
                 {contact && (
                   <a
                     href={contact}
-                    className={buttonClasses({ variant: featured ? "primary" : "secondary", className: "mt-6 w-full" })}
+                    className={buttonClasses({ variant: featured ? "light" : "secondary", className: "mt-8 w-full" })}
                   >
                     Enquire about {pkg.name}
                   </a>
@@ -59,8 +81,9 @@ export function Pricing() {
             );
           })}
         </ul>
-        <p className="mt-6 text-center text-sm text-muted">
-          Prices in Malaysian Ringgit (RM). Each package covers one event.
+        <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted">
+          Prices in Malaysian Ringgit (RM), one-time per event. Media limits and video uploads describe each package; the
+          online demo shows photo uploads only.
         </p>
       </div>
     </section>

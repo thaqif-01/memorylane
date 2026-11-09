@@ -16,7 +16,7 @@ export function MemoryImage({ image, sizes, className = "", imageClassName = "",
   const isLocalUpload = image.src.startsWith("data:") || image.src.startsWith("blob:");
   return (
     <div
-      className={`relative overflow-hidden bg-sand ${className}`}
+      className={`relative overflow-hidden bg-champagne ${className}`}
       style={{ aspectRatio: `${image.width} / ${image.height}` }}
     >
       <Image

@@ -36,22 +36,38 @@ export function OverviewPanel() {
         eyebrow={CATEGORY_LABELS[event.category]}
         title={`Welcome back, ${DEMO_CREDENTIALS.hostName}`}
         actions={
-          <ButtonLink href="/event/demo/album" variant="secondary" target="_blank">
-            Open album <ExternalLink className="size-4" aria-hidden />
-          </ButtonLink>
+          <>
+            <Button onClick={() => downloads.downloadZip(memories)} disabled={downloads.busy}>
+              {downloads.progress ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" aria-hidden /> Preparing {downloads.progress.done}/{downloads.progress.total}
+                </>
+              ) : (
+                <>
+                  <Download className="size-4" aria-hidden /> Download All (ZIP)
+                </>
+              )}
+            </Button>
+            <ButtonLink href="/event/demo/album" variant="secondary" target="_blank">
+              Open album <ExternalLink className="size-4" aria-hidden />
+            </ButtonLink>
+          </>
         }
       >
-        Here&apos;s how <span className="text-forest">{event.name}</span> is coming together.
+        Here&apos;s how <span className="text-burgundy">{event.name}</span> is coming together.
+        <span className="mt-2 block text-sm">
+          Simulated demo dashboard: sample memories, stored only in this browser.
+        </span>
       </PageHeader>
 
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {stats.map((stat) => (
-          <li key={stat.label} className="rounded-2xl border border-line bg-ivory p-4 sm:p-5">
+          <li key={stat.label} className="rounded-lg border border-line bg-ivory p-4 sm:p-5">
             <div className="flex items-center justify-between text-muted">
               <p className="text-sm">{stat.label}</p>
               <stat.icon className="size-4" aria-hidden />
             </div>
-            <p className="mt-3 font-serif text-4xl text-forest sm:text-5xl">{stat.value}</p>
+            <p className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">{stat.value}</p>
             {stat.note && <p className="mt-1 text-sm text-muted">{stat.note}</p>}
           </li>
         ))}
@@ -61,13 +77,13 @@ export function OverviewPanel() {
         <Panel
           title="Recent uploads"
           actions={
-            <Link href="/admin/memories" className="inline-flex items-center gap-1 text-sm font-bold text-moss hover:underline">
+            <Link href="/admin/memories" className="inline-flex items-center gap-1 text-sm font-bold text-rosewood hover:underline">
               View all <ArrowRight className="size-4" aria-hidden />
             </Link>
           }
         >
           {recent.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-line px-4 py-10 text-center text-sm text-muted">
+            <p className="rounded-md border border-dashed border-line px-4 py-10 text-center text-sm text-muted">
               No memories yet. Share the QR code with guests to get started.
             </p>
           ) : (
@@ -81,13 +97,13 @@ export function OverviewPanel() {
                     className="w-14 shrink-0 rounded-lg"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-bold text-forest">{memory.guestName ?? "Anonymous guest"}</p>
+                    <p className="truncate font-bold text-burgundy">{memory.guestName ?? "Anonymous guest"}</p>
                     <p className="truncate text-sm text-muted">{memory.caption}</p>
                   </div>
                   <div className="hidden shrink-0 text-right text-sm text-muted sm:block">
                     {formatTimestamp(memory.createdAt)}
                     {memory.hidden && (
-                      <span className="mt-1 flex items-center justify-end gap-1 text-moss">
+                      <span className="mt-1 flex items-center justify-end gap-1 text-rosewood">
                         <EyeOff className="size-3" aria-hidden /> Hidden
                       </span>
                     )}
@@ -103,22 +119,22 @@ export function OverviewPanel() {
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <StatusPill open={event.submissionsOpen} />
-                <Link href="/admin/event" className="text-sm text-moss hover:underline">
+                <Link href="/admin/event" className="text-sm text-rosewood hover:underline">
                   Edit details
                 </Link>
               </div>
               <dl className="space-y-1 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Date</dt>
-                  <dd className="text-right text-forest">{formatEventDate(event.date)}</dd>
+                  <dd className="text-right text-burgundy">{formatEventDate(event.date)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Venue</dt>
-                  <dd className="text-right text-forest">{event.venue}</dd>
+                  <dd className="text-right text-burgundy">{event.venue}</dd>
                 </div>
                 <div className="flex justify-between gap-4">
                   <dt className="text-muted">Hidden from album</dt>
-                  <dd className="text-forest">{hidden}</dd>
+                  <dd className="text-burgundy">{hidden}</dd>
                 </div>
               </dl>
               <div className="border-t border-line pt-5">

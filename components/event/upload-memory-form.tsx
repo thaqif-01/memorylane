@@ -123,29 +123,29 @@ export function UploadMemoryForm() {
     <div className="flex min-h-dvh flex-col bg-ivory">
       <header className="border-b border-line bg-ivory/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-4 px-5">
-          <Link href="/event/demo" className="inline-flex items-center gap-2 text-sm text-ink hover:text-forest">
+          <Link href="/event/demo" className="inline-flex items-center gap-2 text-sm text-ink hover:text-burgundy">
             <ArrowLeft className="size-4" aria-hidden />
             Back to invitation
           </Link>
-          <DemoBadge className="text-moss" />
+          <DemoBadge className="text-rosewood" />
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-20 pt-10">
         <div className="text-center">
-          <EvermoryEmblem className="mx-auto size-10 text-moss" />
-          <p className="mt-4 font-serif text-lg italic text-moss">{event.hosts}</p>
+          <EvermoryEmblem className="mx-auto size-10 text-rosewood" />
+          <p className="mt-4 font-serif text-lg italic text-rosewood">{event.hosts}</p>
           <h1 className="mt-1 font-serif text-[2.4rem] leading-tight sm:text-5xl">
             {status === "success" ? "Thank you for sharing" : "Share your memory"}
           </h1>
           <p className="mt-3 text-muted">{formatEventDate(event.date)}</p>
-          <Botanical name="roseSprigDivider" className="mx-auto mt-6 w-40 text-moss/70" />
+          <Botanical name="roseSprigDivider" className="mx-auto mt-6 w-40 text-rosewood/70" />
         </div>
 
         {!event.submissionsOpen && status !== "success" ? (
           <div className="mt-10 rounded-2xl border border-line bg-card p-8 text-center">
             <Lock className="mx-auto size-6 text-muted" aria-hidden />
-            <h2 className="mt-4 font-serif text-2xl text-forest">Submissions are closed</h2>
+            <h2 className="mt-4 font-serif text-2xl text-burgundy">Submissions are closed</h2>
             <p className="mt-2 text-muted">The hosts are no longer accepting new memories, but the album is still open.</p>
             <ButtonLink href="/event/demo/album" className="mt-6">
               <Images className="size-4" aria-hidden /> View the album
@@ -154,15 +154,15 @@ export function UploadMemoryForm() {
         ) : status === "success" && saved ? (
           <section className="mt-10 animate-fade-up rounded-2xl border border-line bg-card p-6 text-center sm:p-8" aria-live="polite">
             <CheckCircle2 className="mx-auto size-8 text-success" aria-hidden />
-            <p className="mt-3 text-lg text-forest">
+            <p className="mt-3 text-lg text-burgundy">
               {saved.guestName ? `Thank you, ${saved.guestName}. ` : "Thank you. "}
               {event.hosts} will treasure this. It&apos;s now in the album.
             </p>
             <figure className="mx-auto mt-6 max-w-xs overflow-hidden rounded-xl border border-line bg-paper text-left">
-              <div className="relative bg-sand" style={{ aspectRatio: `${saved.image.width} / ${saved.image.height}` }}>
+              <div className="relative bg-champagne" style={{ aspectRatio: `${saved.image.width} / ${saved.image.height}` }}>
                 <Image src={saved.image.src} alt={saved.image.alt} fill unoptimized sizes="320px" className="object-cover" />
               </div>
-              <figcaption className="p-4 font-serif text-lg italic leading-snug text-forest">
+              <figcaption className="p-4 font-serif text-lg italic leading-snug text-burgundy">
                 &ldquo;{saved.caption}&rdquo;
               </figcaption>
             </figure>
@@ -183,7 +183,7 @@ export function UploadMemoryForm() {
         ) : (
           <form onSubmit={onSubmit} noValidate className="mt-10 space-y-8">
             <fieldset>
-              <legend id={ids.photo} className="font-bold text-forest">
+              <legend id={ids.photo} className="font-bold text-burgundy">
                 Your photo
               </legend>
               <input
@@ -214,7 +214,7 @@ export function UploadMemoryForm() {
                 onDragLeave={() => setDragging(false)}
                 onDrop={onDrop}
                 className={`mt-3 overflow-hidden rounded-2xl border-2 border-dashed transition-colors ${
-                  dragging ? "border-moss bg-tint/40" : fileError ? "border-danger/50 bg-card" : "border-line bg-card"
+                  dragging ? "border-rosewood bg-petal/40" : fileError ? "border-danger/50 bg-card" : "border-line bg-card"
                 }`}
               >
                 {previewUrl && file ? (
@@ -235,10 +235,10 @@ export function UploadMemoryForm() {
                   </div>
                 ) : (
                   <div className="px-6 py-10 text-center">
-                    <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-tint text-moss">
+                    <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-petal text-rosewood">
                       <ImagePlus className="size-6" aria-hidden />
                     </span>
-                    <p className="mt-4 font-serif text-xl text-forest">Add a photo from today</p>
+                    <p className="mt-4 font-serif text-xl text-burgundy">Add a photo from today</p>
                     <p className="mt-1 text-sm text-muted">
                       JPG, PNG or WebP up to {MAX_UPLOAD_LABEL}
                       <span className="hidden sm:inline"> · or drag a photo here</span>
@@ -264,7 +264,7 @@ export function UploadMemoryForm() {
 
             <div>
               <div className="flex items-baseline justify-between">
-                <label htmlFor={ids.caption} className="font-bold text-forest">
+                <label htmlFor={ids.caption} className="font-bold text-burgundy">
                   Caption
                 </label>
                 <span className={`text-xs ${caption.length > CAPTION_LIMIT ? "text-danger" : "text-muted"}`}>
@@ -283,7 +283,7 @@ export function UploadMemoryForm() {
                 aria-invalid={Boolean(captionError)}
                 aria-describedby={captionError ? `${ids.caption}-error` : undefined}
                 placeholder="A wish, a memory, the story behind the photo…"
-                className={`mt-2 w-full resize-none rounded-xl border bg-card px-4 py-3 text-base leading-relaxed text-forest placeholder:text-muted/70 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20 ${
+                className={`mt-2 w-full resize-none rounded-xl border bg-card px-4 py-3 text-base leading-relaxed text-burgundy placeholder:text-muted/70 focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/20 ${
                   captionError ? "border-danger/60" : "border-line"
                 }`}
               />
@@ -296,7 +296,7 @@ export function UploadMemoryForm() {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <label htmlFor={ids.name} className="font-bold text-forest">
+                <label htmlFor={ids.name} className="font-bold text-burgundy">
                   Your name <span className="font-normal text-muted">(optional)</span>
                 </label>
                 <input
@@ -305,18 +305,18 @@ export function UploadMemoryForm() {
                   onChange={(e) => setGuestName(e.target.value.slice(0, NAME_LIMIT))}
                   autoComplete="name"
                   placeholder="e.g. Auntie Rosmah"
-                  className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-forest placeholder:text-muted/70 focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20"
+                  className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy placeholder:text-muted/70 focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/20"
                 />
               </div>
               <div>
-                <label htmlFor={ids.moment} className="font-bold text-forest">
+                <label htmlFor={ids.moment} className="font-bold text-burgundy">
                   Which moment?
                 </label>
                 <select
                   id={ids.moment}
                   value={moment}
                   onChange={(e) => setMoment(e.target.value as MemoryMoment)}
-                  className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-forest focus:border-moss focus:outline-none focus:ring-2 focus:ring-moss/20"
+                  className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/20"
                 >
                   {Object.entries(MOMENT_LABELS).map(([value, label]) => (
                     <option key={value} value={value}>

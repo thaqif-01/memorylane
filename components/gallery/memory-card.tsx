@@ -24,7 +24,7 @@ export function MemoryCard({ memory, onOpen, highlighted, priority, index = 0 }:
   return (
     <article
       className={`group bg-card p-2.5 shadow-soft transition-transform duration-500 hover:rotate-0 ${TILTS[index % TILTS.length]} ${
-        highlighted ? "ring-2 ring-moss ring-offset-4 ring-offset-ivory" : ""
+        highlighted ? "ring-2 ring-rosewood ring-offset-4 ring-offset-ivory" : ""
       }`}
     >
       <button
@@ -39,7 +39,7 @@ export function MemoryCard({ memory, onOpen, highlighted, priority, index = 0 }:
           sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
           imageClassName="transition-transform duration-700 group-hover:scale-[1.02]"
         />
-        <p className="line-clamp-4 px-2 pt-4 font-serif text-[1.1rem] italic leading-snug text-forest">
+        <p className="line-clamp-4 px-2 pt-4 font-serif text-[1.1rem] italic leading-snug text-burgundy">
           &ldquo;{memory.caption}&rdquo;
         </p>
       </button>

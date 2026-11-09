@@ -71,12 +71,26 @@ async function ThemePreview({ params }: { params: PageProps<"/themes/[slug]">["p
             </li>
           ))}
         </ul>
-        <p className={`mt-8 text-center text-sm ${c.muted}`}>
-          Design preview with sample content.{" "}
-          <Link href="/demo" className="font-bold underline underline-offset-4">
+        <p className={`mt-8 text-center text-sm ${c.muted}`}>Design preview with sample content.</p>
+      </section>
+
+      {/* Call to action after every template preview */}
+      <section aria-labelledby="template-cta" className={`mx-auto mt-20 max-w-2xl border-t px-2 pt-12 text-center ${c.rule}`}>
+        <p className={`text-sm ${c.eyebrow}`}>{theme.template ? `Template ${theme.template.number}` : "Template"}</p>
+        <h2 id="template-cta" className={`mt-1 text-3xl ${c.heading}`}>
+          Create your event with {theme.template?.name ?? theme.label}
+        </h2>
+        <p className={`mx-auto mt-3 max-w-md ${c.muted}`}>
+          Choose a package, then add your names, date, venue and cover photo. Or try the working demo first.
+        </p>
+        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/#pricing" className={`inline-flex h-12 items-center justify-center px-6 font-bold ${c.primaryButton}`}>
+            View Packages
+          </Link>
+          <Link href="/demo" className={`inline-flex h-12 items-center justify-center px-6 font-bold ${c.secondaryButton}`}>
             Try the full demo
           </Link>
-        </p>
+        </div>
       </section>
     </EventInvitation>
   );
@@ -91,13 +105,13 @@ const SECTIONS = [
 function PreviewBar({ current }: { current: EventTheme }) {
   const list = current.template ? TEMPLATES : THEME_LIST;
   return (
-    <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 text-forest backdrop-blur">
+    <div className="sticky top-0 z-30 border-b border-line bg-ivory/95 text-burgundy backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-2 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center justify-between gap-3 text-sm">
-          <Link href="/#templates" className="inline-flex min-h-10 items-center gap-1.5 text-ink hover:text-forest">
+          <Link href="/#templates" className="inline-flex min-h-10 items-center gap-1.5 text-ink hover:text-burgundy">
             <ArrowLeft className="size-4" aria-hidden /> All templates
           </Link>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-tint px-2.5 py-0.5 text-sm text-moss">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-petal px-2.5 py-0.5 text-sm text-rosewood">
             <Eye className="size-3.5" aria-hidden /> Preview
           </span>
         </div>
@@ -109,7 +123,7 @@ function PreviewBar({ current }: { current: EventTheme }) {
                   href={`/themes/${theme.slug}`}
                   aria-current={theme.slug === current.slug ? "page" : undefined}
                   className={`block whitespace-nowrap rounded-lg px-3 py-2 text-sm ${
-                    theme.slug === current.slug ? "bg-forest text-white" : "text-ink hover:bg-forest/5"
+                    theme.slug === current.slug ? "bg-burgundy text-white" : "text-ink hover:bg-burgundy/5"
                   }`}
                 >
                   {theme.template?.name ?? theme.label}
@@ -122,7 +136,7 @@ function PreviewBar({ current }: { current: EventTheme }) {
           <ul className="flex gap-4 px-1">
             {SECTIONS.map(([label, href]) => (
               <li key={href}>
-                <a href={href} className="block whitespace-nowrap py-1.5 text-sm font-bold text-moss">
+                <a href={href} className="block whitespace-nowrap py-1.5 text-sm font-bold text-rosewood">
                   {label}
                 </a>
               </li>

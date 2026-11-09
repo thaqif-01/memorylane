@@ -12,9 +12,9 @@ export function DemoBadge({ label = "Demo", className = "" }: { label?: string; 
 export function DemoNotice({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <p
-      className={`flex items-start gap-2.5 rounded-xl border border-line bg-tint/60 px-4 py-3 text-[0.95rem] leading-relaxed text-ink ${className}`}
+      className={`flex items-start gap-2.5 rounded-xl border border-line bg-petal/60 px-4 py-3 text-[0.95rem] leading-relaxed text-ink ${className}`}
     >
-      <Info className="mt-0.5 size-4 shrink-0 text-moss" aria-hidden />
+      <Info className="mt-0.5 size-4 shrink-0 text-rosewood" aria-hidden />
       <span>{children}</span>
     </p>
   );

@@ -1,34 +1,35 @@
 import Link from "next/link";
+import { Monogram } from "@/components/brand/monogram";
+import { WORDMARK } from "@/lib/brand-artwork";
 
-// Evermory brand marks.
+// Evermory logo system. All marks use currentColor:
+//   dark version  -> text-burgundy on ivory/cream
+//   light version -> text-ivory on burgundy/wine
 //
-// - EvermoryEmblem: the standalone E inside an arch. The arch is the brand
-//   motif (a venue doorway, a stationery cut-out); the E is drawn as a Didone
-//   letter, thick stem and fine arms, to echo Playfair Display.
-// - Logo: the main horizontal lockup (emblem + wordmark).
-// - Logo variant="compact": the wordmark alone, for tight spaces.
-//
-// The same geometry is used for the favicon in app/icon.svg.
+// - Wordmark: "EVERMORY" in spaced Didone capitals (outlined SVG). Sized by
+//   font-size like text, so `text-2xl` makes it bigger.
+// - EvermoryEmblem: the EM floral monogram (see components/brand/monogram.tsx).
+// - Logo: the secondary horizontal lockup (mark + wordmark) for navigation,
+//   footer and dashboard. variant="compact" drops the mark.
+// - PrimaryLogo: the stacked primary lockup (monogram over wordmark).
 
-export function EvermoryEmblem({ className = "size-8" }: { className?: string }) {
+export function Wordmark({ className = "", title }: { className?: string; title?: string }) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden>
-      <path d="M8.5 36.5V17.5a11.5 11.5 0 0 1 23 0v19Z" stroke="currentColor" strokeWidth="1.3" />
-      <g fill="currentColor">
-        <rect x="14.6" y="15" width="2.8" height="15" />
-        <rect x="14.6" y="15" width="10.6" height="1.35" />
-        <rect x="23.9" y="15" width="1.3" height="3.4" />
-        <rect x="14.6" y="21.8" width="7.6" height="1.25" />
-        <rect x="21.4" y="20.6" width="0.9" height="3.6" />
-        <rect x="14.6" y="28.65" width="11" height="1.35" />
-        <rect x="24.3" y="26.4" width="1.3" height="3.6" />
-      </g>
+    <svg
+      viewBox={`-2 -2 ${WORDMARK.width + 4} ${WORDMARK.height + 4}`}
+      className={`inline-block h-[0.72em] w-auto shrink-0 ${className}`}
+      fill="currentColor"
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+    >
+      <path d={WORDMARK.d} />
     </svg>
   );
 }
 
-export function Wordmark({ className = "" }: { className?: string }) {
-  return <span className={`font-serif font-medium leading-none tracking-[0.01em] ${className}`}>Evermory</span>;
+export function EvermoryEmblem({ className = "size-8", variant = "mark" }: { className?: string; variant?: "full" | "mark" }) {
+  return <Monogram variant={variant} className={className} />;
 }
 
 interface LogoProps {
@@ -42,11 +43,32 @@ export function Logo({ href = "/", tone = "dark", variant = "full", className = 
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2.5 ${tone === "light" ? "text-mist" : "text-forest"} ${className}`}
+      className={`inline-flex items-center gap-3 ${tone === "light" ? "text-ivory" : "text-burgundy"} ${className}`}
       aria-label="Evermory home"
     >
-      {variant === "full" && <EvermoryEmblem className="size-9" />}
-      <Wordmark className="text-[1.6rem]" />
+      {variant === "full" && <Monogram className="h-11 w-[3.3rem] sm:h-12 sm:w-[3.6rem]" />}
+      <span aria-hidden className={`h-6 w-px ${tone === "light" ? "bg-ivory/30" : "bg-champagne"} ${variant === "full" ? "" : "hidden"}`} />
+      <Wordmark className="text-[1.45rem]" />
     </Link>
+  );
+}
+
+export function PrimaryLogo({ tone = "dark", className = "", tagline = true }: { tone?: "dark" | "light"; className?: string; tagline?: boolean }) {
+  return (
+    <div className={`inline-flex flex-col items-center ${tone === "light" ? "text-ivory" : "text-burgundy"} ${className}`}>
+      <Monogram className="h-28 w-[8.4rem] sm:h-32 sm:w-[9.6rem]" />
+      <Wordmark className="mt-3 text-[2rem] sm:text-[2.4rem]" title="Evermory" />
+      {tagline && (
+        <p
+          className={`mt-3 flex items-center gap-3 text-[0.62rem] font-medium uppercase tracking-[0.42em] ${
+            tone === "light" ? "text-ivory/75" : "text-rosewood"
+          }`}
+        >
+          <span aria-hidden className="h-px w-6 bg-current opacity-60" />
+          Digital guestbook
+          <span aria-hidden className="h-px w-6 bg-current opacity-60" />
+        </p>
+      )}
+    </div>
   );
 }

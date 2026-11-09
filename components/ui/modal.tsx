@@ -45,7 +45,7 @@ export function Modal({ open, onClose, title, hideTitle, size = "md", children }
         // A click on the dialog element itself is a click on the backdrop.
         if (event.target === event.currentTarget) onClose();
       }}
-      className={`m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] ${widths[size]} overflow-hidden rounded-2xl bg-ivory p-0 text-forest shadow-lift`}
+      className={`m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] ${widths[size]} overflow-hidden rounded-2xl bg-ivory p-0 text-burgundy shadow-lift`}
     >
       {open && (
         <div className="flex max-h-[92dvh] flex-col">
@@ -57,7 +57,7 @@ export function Modal({ open, onClose, title, hideTitle, size = "md", children }
             <button
               type="button"
               onClick={onClose}
-              className="-mr-2 inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-forest/5 hover:text-forest"
+              className="-mr-2 inline-flex size-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-burgundy/5 hover:text-burgundy"
               aria-label="Close"
             >
               <X className="size-5" />

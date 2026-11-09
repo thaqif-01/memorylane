@@ -1,21 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Lato, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, DM_Sans, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 
-// Playfair Display: high-contrast editorial serif for headings and the wordmark.
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+// Bodoni Moda: high-contrast Didone for headlines, section titles and template
+// names. The optical-size axis keeps hairlines sturdy at smaller sizes.
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+});
+
+// DM Sans: clean, highly legible sans for body copy, navigation, forms,
+// pricing details and the organiser dashboard.
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
 
-// Lato: warm, highly legible sans for body copy, buttons and navigation.
-// Lato ships 400 and 700 only, so "semibold" UI text renders at 700.
-const lato = Lato({
-  variable: "--font-lato",
+// Pinyon Script: calligraphic accents only (a word in a heading, a signature).
+const pinyon = Pinyon_Script({
+  variable: "--font-pinyon",
   subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -24,12 +32,12 @@ export const metadata: Metadata = {
     template: "%s · Evermory",
   },
   description:
-    "Every guest has a moment worth remembering. Collect photos, videos and messages from every guest with one QR code. For weddings, corporate events, birthdays and family celebrations.",
+    "Every guest has a moment worth remembering. Collect photos, videos and messages from every guest with one QR code. For weddings, engagements, birthdays, corporate events and family celebrations.",
   applicationName: "Evermory",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#20352f",
+  themeColor: "#570d13",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -37,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={`${playfair.variable} ${lato.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${dmSans.variable} ${pinyon.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

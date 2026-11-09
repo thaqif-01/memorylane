@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { DemoInvite } from "@/components/marketing/demo-invite";
 import { Faq } from "@/components/marketing/faq";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { ForHosts } from "@/components/marketing/for-hosts";
@@ -19,6 +20,7 @@ export default function HomePage() {
         <Occasions />
         <ForHosts />
         <Templates />
+        <DemoInvite />
         <Pricing />
         <Faq />
         <FinalCta />

@@ -64,12 +64,12 @@ export function EventInvitation({
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-4 sm:px-8">
             <Link
               href="/"
-              className="inline-flex items-center rounded-lg bg-forest/80 px-3.5 py-2 text-mist backdrop-blur-sm hover:bg-forest"
+              className="inline-flex items-center rounded-lg bg-burgundy/80 px-3.5 py-2 text-blush backdrop-blur-sm hover:bg-burgundy"
               aria-label="Evermory home"
             >
               <Wordmark className="text-lg" />
             </Link>
-            <span className="rounded-lg bg-forest/80 px-3 py-2 text-sm text-mist backdrop-blur-sm">Demo event</span>
+            <span className="rounded-lg bg-burgundy/80 px-3 py-2 text-sm text-blush backdrop-blur-sm">Demo event</span>
           </div>
         </div>
       </div>
@@ -85,8 +85,8 @@ export function EventInvitation({
               {/* Printed-invitation details: a fine inner border and rose sprays
                   reaching in from outside the card, never over its content. */}
               <div aria-hidden className="pointer-events-none absolute inset-2.5 rounded-t-full border border-[#dcc9a6]/70" />
-              <Botanical name="roseCornerSpray" className="absolute -left-44 bottom-28 hidden w-56 text-sage md:block" />
-              <Botanical name="roseCornerSpray" flip="x" className="absolute -right-44 bottom-28 hidden w-56 text-sage md:block" />
+              <Botanical name="roseCornerSpray" className="absolute -left-44 bottom-28 hidden w-56 text-[#a8b8a8] md:block" />
+              <Botanical name="roseCornerSpray" flip="x" className="absolute -right-44 bottom-28 hidden w-56 text-[#a8b8a8] md:block" />
             </>
           )}
           <ThemeOrnamentMark type={theme.ornament} className="mx-auto" />
