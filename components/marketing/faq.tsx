@@ -1,6 +1,8 @@
 import { Plus } from "lucide-react";
 import { Eyebrow } from "@/components/brand/flourish";
-import { POST_EVENT_DAYS } from "@/lib/pricing";
+import { ACCESS_BY_PACKAGE } from "@/lib/pricing";
+
+const ACCESS = ACCESS_BY_PACKAGE.map((p) => `${p.name}: ${p.days} days`).join(". ");
 
 const QUESTIONS = [
   {
@@ -8,24 +10,32 @@ const QUESTIONS = [
     a: "No. Guests scan your QR code with their phone camera and your event page opens in the browser. There's nothing to download and no account to create.",
   },
   {
+    q: "Can I request my own custom design?",
+    a: "Yes. Customers purchasing Signature can request a personalised guestbook design by sharing their preferred colours, event concept and reference images.",
+  },
+  {
+    q: "Is the custom design included in every package?",
+    a: "No. The free custom template is exclusive to the Signature package. Essential and Memories include the three ready-made templates.",
+  },
+  {
+    q: "What is the difference between ready-made and custom templates?",
+    a: "Ready-made templates are existing Evermory designs that you can select. A custom template is designed around your own event concept and inspiration, covering your invitation page, upload page and gallery.",
+  },
+  {
+    q: "How long can I access my memories after the event?",
+    a: `${ACCESS}. Download your ZIP within that time to keep everything.`,
+  },
+  {
+    q: "Can I download all my event memories?",
+    a: "Yes. Organisers can download memories through the organiser dashboard, one at a time or everything at once as a ZIP with captions and guest names.",
+  },
+  {
     q: "Can guests upload videos?",
     a: "Video uploads are part of the Memories package (clips up to 15 seconds) and the Signature package (up to 30 seconds). Essential is photos only. The online demo shows photo uploads.",
   },
   {
-    q: "Can guests see each other's photos?",
-    a: "Yes. Everyone at the event can browse the shared gallery. Organisers can hide or delete any upload from the dashboard.",
-  },
-  {
     q: "Can guests download photos?",
-    a: "No. Only the organiser can download original photos, one at a time or everything at once as a ZIP with captions and guest names.",
-  },
-  {
-    q: "How long are memories kept?",
-    a: `Your gallery and dashboard stay available for ${POST_EVENT_DAYS} days after the event. Download your ZIP within that time to keep everything.`,
-  },
-  {
-    q: "Can I choose my event design?",
-    a: "Yes. Choose Botanical Elegance, Modern Signature or Joyful Moments, then add your names, date, venue, cover photo and welcome message.",
+    a: "No. Guests can browse the shared gallery, but only the organiser can download original photos.",
   },
   {
     q: "Which events can use Evermory?",
