@@ -67,7 +67,7 @@ export function OverviewPanel() {
               <p className="text-sm">{stat.label}</p>
               <stat.icon className="size-4" aria-hidden />
             </div>
-            <p className="mt-3 font-serif text-4xl text-burgundy sm:text-5xl">{stat.value}</p>
+            <p className="mt-3 font-sans text-4xl font-semibold tabular-nums tracking-tight text-burgundy sm:text-5xl">{stat.value}</p>
             {stat.note && <p className="mt-1 text-sm text-muted">{stat.note}</p>}
           </li>
         ))}

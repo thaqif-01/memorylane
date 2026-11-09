@@ -40,7 +40,7 @@ export function Pricing() {
                 <h3 className={`font-serif text-[1.9rem] leading-tight ${featured ? "text-ivory" : ""}`}>{pkg.name}</h3>
                 <p className={`mt-1 ${featured ? "text-ivory/80" : "text-muted"}`}>{pkg.summary}</p>
                 <p className="mt-6 flex items-baseline gap-2">
-                  <span className={`font-serif text-5xl lining-nums ${featured ? "text-ivory" : "text-burgundy"}`}>RM{pkg.price}</span>
+                  <span className={`font-sans text-[2.6rem] font-semibold leading-none tracking-tight tabular-nums ${featured ? "text-ivory" : "text-burgundy"}`}>RM{pkg.price}</span>
                   <span className={`text-sm ${featured ? "text-ivory/80" : "text-muted"}`}>per event, one-time</span>
                 </p>
                 <dl className={`mt-7 border-y ${featured ? "border-champagne/35" : "border-line"}`}>

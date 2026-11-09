@@ -63,7 +63,7 @@ export function AlbumView() {
             Every photo and wish here was shared by a guest. Tap any memory to see it up close.
           </p>
           <p className="mt-6 text-ink">
-            <span className="font-serif text-3xl text-burgundy">{shown.length}</span>{" "}
+            <span className="font-sans text-3xl font-semibold tabular-nums text-burgundy">{shown.length}</span>{" "}
             {shown.length === 1 ? "memory" : "memories"} from {guestCount} {guestCount === 1 ? "guest" : "guests"}
           </p>
           <div className="mt-7">

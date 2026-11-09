@@ -98,16 +98,20 @@ body {
   h3 {
     color: var(--color-burgundy);
     text-wrap: balance;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   /*
    * Readability: Bodoni Moda's display optical size has hairlines too fine
-   * for screens. A fixed text-size cut keeps every stroke visible while
-   * staying a high-contrast Didone.
+   * for screens. The smallest optical size with a heavier weight keeps every
+   * stroke visible at any size. Numbers use DM Sans (font-sans tabular-nums).
    */
   .font-serif {
-    font-variation-settings: "opsz" 20;
+    font-variation-settings: "opsz" 11;
+    font-weight: 500;
+  }
+  :is(h1, h2, h3).font-serif {
+    font-weight: 600;
   }
 
   button:not(:disabled),

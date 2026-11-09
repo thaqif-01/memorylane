@@ -26,7 +26,7 @@ export function Occasions() {
           <ol className="mt-10 border-t border-champagne/30">
             {OCCASIONS.map((o, i) => (
               <li key={o.title} className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-b border-champagne/30 py-4 sm:grid-cols-[3rem_1fr]">
-                <span className="pt-1 font-serif text-sm text-champagne">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pt-1.5 font-sans text-sm font-semibold tabular-nums text-champagne">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-serif text-[1.3rem] leading-snug text-ivory">{o.title}</h3>
                   <p className="mt-1 text-[0.95rem] leading-relaxed text-ivory/85">{o.body}</p>

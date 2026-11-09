@@ -81,7 +81,7 @@ export function ForHosts() {
                     ].map(([label, value], i) => (
                       <div key={label} className={`py-3 ${i > 0 ? "border-l border-line pl-3" : ""}`}>
                         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
-                        <p className="mt-1 font-serif text-2xl text-burgundy sm:text-3xl">{value}</p>
+                        <p className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-burgundy sm:text-3xl">{value}</p>
                       </div>
                     ))}
                   </div>

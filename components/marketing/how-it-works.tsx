@@ -96,7 +96,7 @@ export function HowItWorks() {
               <div className="flex h-60 items-center justify-center">
                 <div className="relative">{step.visual}</div>
               </div>
-              <p className="mt-6 font-serif text-[2.4rem] leading-none text-champagne">{step.n}</p>
+              <p className="mt-6 font-sans text-[2rem] font-semibold leading-none tracking-tight text-rosewood">{step.n}</p>
               <h3 className="mt-3 font-serif text-[1.6rem] leading-tight">{step.title}</h3>
               <p className="mx-auto mt-3 max-w-xs leading-relaxed text-muted">{step.body}</p>
             </li>

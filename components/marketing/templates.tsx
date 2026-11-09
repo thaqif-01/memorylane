@@ -36,7 +36,7 @@ export function Templates() {
                   />
                 </Link>
                 <div className="mt-7 flex items-baseline gap-3">
-                  <span className="font-serif text-lg italic text-champagne">{t.number}</span>
+                  <span className="font-sans text-base font-semibold tabular-nums text-champagne">{t.number}</span>
                   <h3 className="font-serif text-[1.75rem] leading-tight text-ivory">{t.name}</h3>
                 </div>
                 <p className="mt-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-champagne">{t.bestFor}</p>
