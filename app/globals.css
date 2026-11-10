@@ -160,6 +160,99 @@ dialog.bb-dialog::backdrop {
   outline-color: var(--color-bb-slate);
 }
 
+/*
+ * Motion. One easing curve for the whole site (a soft ease-out, no overshoot).
+ *
+ * Hero: .hero-in fades content up on load; stagger with style="--d: 120ms".
+ *       .hero-zoom settles the hero photograph from a slight zoom.
+ * Scroll: elements marked data-reveal fade up once when they enter the
+ *       viewport (components/motion/reveal-on-scroll.tsx sets data-shown).
+ *       data-reveal="stagger" applies the same to each direct child in turn.
+ * Hidden states only apply when scripts run and motion is welcome, so content
+ * is never stuck invisible.
+ */
+:root {
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 600ms var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .hero-zoom {
+    animation: hero-zoom 1400ms var(--ease-soft) both;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-reveal="stagger"]),
+  [data-reveal="stagger"] > * {
+    transition:
+      opacity 600ms var(--ease-soft),
+      transform 600ms var(--ease-soft);
+  }
+  [data-reveal]:not([data-reveal="stagger"]):not([data-shown]),
+  [data-reveal="stagger"]:not([data-shown]) > * {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  [data-reveal="stagger"] > :nth-child(2) { transition-delay: 90ms; }
+  [data-reveal="stagger"] > :nth-child(3) { transition-delay: 180ms; }
+  [data-reveal="stagger"] > :nth-child(4) { transition-delay: 270ms; }
+  [data-reveal="stagger"] > :nth-child(5) { transition-delay: 360ms; }
+}
+
+/* Gentle image zoom inside a hovered card (the card's .group sets the trigger). */
+.zoom-on-hover {
+  transition: transform 600ms var(--ease-soft);
+}
+@media (hover: hover) {
+  .group:hover .zoom-on-hover {
+    transform: scale(1.04);
+  }
+}
+
+/* Navigation links: a hairline that draws in from the left. */
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.55rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-soft);
+}
+.nav-underline:hover::after,
+.nav-underline[aria-current]::after {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

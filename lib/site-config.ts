@@ -16,6 +16,15 @@ export const SITE: { name: string; tagline: string; year: number; contact: { wha
   },
 };
 
+/** Main navigation, shared by the header and footer. */
+export const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#templates", label: "Templates" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/demo", label: "Demo" },
+];
+
 /** The best contact link, or null when no contact details are set. */
 export function contactHref(topic?: string): string | null {
   const text = topic ? `Hi Evermory, I'd like to ask about ${topic}.` : "Hi Evermory, I'd like to ask about a guestbook for my event.";

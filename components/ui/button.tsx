@@ -7,7 +7,7 @@ type Size = "sm" | "md" | "lg";
 // Buttons are near-square (2px) like a stationery card edge, with slightly
 // tracked semibold labels: tailored rather than "app-like".
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[3px] font-sans font-semibold tracking-[0.03em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-[3px] font-sans font-semibold tracking-[0.03em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
   primary: "bg-burgundy text-white hover:bg-wine active:bg-wine",

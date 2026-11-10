@@ -66,7 +66,7 @@ export const THEMES: Record<EventCategory, EventTheme> = {
       number: "01",
       name: "Botanical Elegance",
       bestFor: "Weddings and engagements",
-      mood: "Ivory, sage and champagne, with fine floral details and an invitation-style card.",
+      mood: "Ivory, sage and champagne with fine florals.",
       palette: [
         { name: "Ivory", hex: "#F7F4EC" },
         { name: "Sage", hex: "#A8B8A8" },
@@ -116,7 +116,7 @@ export const THEMES: Record<EventCategory, EventTheme> = {
       number: "02",
       name: "Modern Signature",
       bestFor: "Corporate events and annual dinners",
-      mood: "Navy, white and silver, with clean type and a composed, professional layout.",
+      mood: "Navy, white and silver. Clean and composed.",
       palette: [
         { name: "Navy", hex: "#16233B" },
         { name: "White", hex: "#FFFFFF" },
@@ -163,7 +163,7 @@ export const THEMES: Record<EventCategory, EventTheme> = {
       number: "03",
       name: "Joyful Moments",
       bestFor: "Birthdays and family events",
-      mood: "Soft peach, butter and mint, with rounded shapes and a little confetti.",
+      mood: "Peach, butter and mint, with a little confetti.",
       palette: [
         { name: "Peach", hex: "#F6C9B5" },
         { name: "Butter", hex: "#F6DFA8" },

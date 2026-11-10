@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, type DragEvent, type FormEvent } fr
 import { EvermoryEmblem } from "@/components/layout/logo";
 import { Botanical } from "@/components/ui/botanical";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { DemoBadge, DemoNotice } from "@/components/ui/demo-badge";
+import { DemoBadge } from "@/components/ui/demo-badge";
 import { demoActions, useDemoState } from "@/lib/demo-store";
 import { formatEventDate } from "@/lib/format";
 import {
@@ -263,6 +263,20 @@ export function UploadMemoryForm() {
             </fieldset>
 
             <div>
+              <label htmlFor={ids.name} className="font-bold text-burgundy">
+                Your name <span className="font-normal text-muted">(optional)</span>
+              </label>
+              <input
+                id={ids.name}
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value.slice(0, NAME_LIMIT))}
+                autoComplete="name"
+                placeholder="e.g. Auntie Rosmah"
+                className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy placeholder:text-muted/70 focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/20"
+              />
+            </div>
+
+            <div>
               <div className="flex items-baseline justify-between">
                 <label htmlFor={ids.caption} className="font-bold text-burgundy">
                   Caption
@@ -294,20 +308,7 @@ export function UploadMemoryForm() {
               )}
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor={ids.name} className="font-bold text-burgundy">
-                  Your name <span className="font-normal text-muted">(optional)</span>
-                </label>
-                <input
-                  id={ids.name}
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value.slice(0, NAME_LIMIT))}
-                  autoComplete="name"
-                  placeholder="e.g. Auntie Rosmah"
-                  className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy placeholder:text-muted/70 focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/20"
-                />
-              </div>
+            <div>
               <div>
                 <label htmlFor={ids.moment} className="font-bold text-burgundy">
                   Which moment?
@@ -343,10 +344,7 @@ export function UploadMemoryForm() {
               )}
             </Button>
 
-            <DemoNotice>
-              This is a demo. Your photo is resized and kept only in this browser. Nothing is uploaded, and demo
-              submissions may disappear when you refresh or clear your browsing data.
-            </DemoNotice>
+            <p className="text-center text-sm text-muted">Demo only: your photo stays in this browser and is never uploaded.</p>
           </form>
         )}
       </main>

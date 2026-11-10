@@ -60,7 +60,7 @@ export function AlbumView() {
             </span>
           </p>
           <p className="mx-auto mt-6 max-w-lg font-serif text-xl italic leading-relaxed text-ink">
-            Every photo and wish here was shared by a guest. Tap any memory to see it up close.
+            Shared by your fellow guests. Tap a photo to see it up close.
           </p>
           <p className="mt-6 text-ink">
             <span className="font-sans text-3xl font-semibold tabular-nums text-burgundy">{shown.length}</span>{" "}
@@ -77,9 +77,6 @@ export function AlbumView() {
               </p>
             )}
           </div>
-          <p className="mt-5 text-sm text-muted">
-            Sample memories for demonstration. Hearts and new uploads stay in this browser.
-          </p>
         </section>
 
         {lastAdded && (

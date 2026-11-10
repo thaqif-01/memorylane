@@ -55,9 +55,6 @@ export function OverviewPanel() {
         }
       >
         Here&apos;s how <span className="text-burgundy">{event.name}</span> is coming together.
-        <span className="mt-2 block text-sm">
-          Simulated demo dashboard: sample memories, stored only in this browser.
-        </span>
       </PageHeader>
 
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">

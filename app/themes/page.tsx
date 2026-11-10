@@ -1,12 +1,8 @@
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Eyebrow } from "@/components/brand/flourish";
-import { CustomCreationDetails, CustomCreationMoodboard } from "@/components/custom/custom-creation-card";
-import { InvitationPreviewCard } from "@/components/event/invitation-preview-card";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { TEMPLATES } from "@/lib/themes";
+import { CustomCreationBand, TemplateGrid } from "@/components/marketing/template-grid";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 
 export const metadata: Metadata = {
   title: "Templates",
@@ -21,49 +17,23 @@ export default function ThemesPage() {
       <main className="flex-1 bg-ivory">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
-            <Eyebrow>Templates</Eyebrow>
-            <h1 className="mt-5 font-serif text-[2.3rem] leading-[1.1] sm:text-[3rem]">
-              Three ready-made designs, <em className="italic">or one made just for you.</em>
+            <h1 className="hero-in font-serif text-[2.3rem] leading-[1.08] sm:text-[3.2rem]">
+              Three designs. <em className="italic text-rosewood">Or your own.</em>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              Every design shares the same simple guest experience. Open a template to preview its guest page, upload page
-              and gallery, or request a custom design with the Signature package.
+            <p className="hero-in mt-4 text-lg text-muted" style={{ "--d": "100ms" } as React.CSSProperties}>
+              Open a template to see its invitation, upload page and gallery.
             </p>
           </div>
-
-          <ul className="mt-12 grid gap-14 md:grid-cols-2 md:gap-x-8 xl:grid-cols-4 xl:gap-x-7">
-            {TEMPLATES.map((theme, index) => (
-              <li key={theme.slug}>
-                <Link href={`/themes/${theme.slug}`} className="group block">
-                  <InvitationPreviewCard
-                    theme={theme}
-                    priority={index === 0}
-                    content={theme.preview}
-                    className="shadow-soft transition-transform duration-500 group-hover:-translate-y-1"
-                  />
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <div>
-                      <h2 className="font-serif text-2xl text-burgundy">
-                        <span className="mr-2 font-sans text-base font-semibold tabular-nums text-rosewood">{theme.template.number}</span>
-                        {theme.template.name}
-                      </h2>
-                      <p className="mt-1 text-muted">{theme.template.bestFor}</p>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-rosewood group-hover:underline">
-                      Preview <ArrowUpRight className="size-4" aria-hidden />
-                    </span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-            <li id="custom-creation" className="scroll-mt-24">
-              <CustomCreationMoodboard className="border border-line" />
-              <CustomCreationDetails tone="dark" />
-            </li>
-          </ul>
+          <div className="mt-12 lg:mt-14">
+            <TemplateGrid />
+          </div>
+          <div className="mt-10">
+            <CustomCreationBand />
+          </div>
         </div>
       </main>
       <SiteFooter />
+      <RevealOnScroll />
     </>
   );
 }

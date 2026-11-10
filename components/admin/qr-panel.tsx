@@ -148,8 +148,7 @@ export function QrPanel() {
               </ButtonLink>
             </div>
             <DemoNotice className="mt-5">
-              In this prototype the QR code points to the sample event on whichever address you&apos;re viewing the
-              demo from. A real event would get its own short link.
+              In the demo this code opens the sample event. A real event gets its own short link.
             </DemoNotice>
           </Panel>
         </div>

@@ -34,11 +34,11 @@ export const homeHeroDetail: ImageAsset = {
 };
 
 /**
- * 0. Marketing homepage (Deep Forest / Sage palette placeholders).
+ * 0. Marketing homepage.
  *    Replace each file in public/images/marketing with a real event photo,
  *    same 4:5 portrait ratio:
  *      hero-celebration.jpg ... guests celebrating, phones out, warm light
- *      hero-guest-phone.jpg ... unused spare, a guest scanning the QR card
+ *      hero-guest-phone.jpg ... spare, a guest scanning the QR card
  *      events-wedding.jpg ..... a wedding or engagement moment
  *      events-corporate.jpg ... a corporate event or annual dinner
  *      events-birthday.jpg .... a birthday celebration
@@ -53,6 +53,30 @@ export const marketingImages = {
   corporate: marketing("events-corporate.jpg", "Colleagues at a company annual dinner"),
   birthday: marketing("events-birthday.jpg", "Friends gathered around a birthday cake"),
   family: marketing("events-family.jpg", "Three generations of a family at a reunion"),
+} satisfies Record<string, ImageAsset>;
+
+/**
+ * Real screenshots of the working demo, shown in device frames on the
+ * homepage and template gallery. Never edit these by hand: after changing the
+ * demo or its photos, run the dev server and `npm run capture:previews`
+ * (scripts/capture-previews.mjs) to retake them all.
+ */
+const PHONE_SHOT = { width: 780, height: 1560 } as const; // 390 x 780 screen at 2x
+const DESKTOP_SHOT = { width: 1920, height: 1200 } as const; // 1280 x 800 screen at 1.5x
+const preview = (file: string, size: { width: number; height: number }, alt: string): ImageAsset => ({
+  src: `/images/previews/${file}`,
+  ...size,
+  alt,
+});
+
+export const previewImages = {
+  invitation: preview("guest-invitation.webp", PHONE_SHOT, "The guest invitation page for Aisyah and Daniel's wedding, with Upload and View buttons"),
+  upload: preview("guest-upload.webp", PHONE_SHOT, "The upload page where a guest picks photos and adds their name and a message"),
+  gallery: preview("guest-gallery.webp", PHONE_SHOT, "The shared gallery of guests' photos and captions"),
+  dashboard: preview("organiser-dashboard.webp", DESKTOP_SHOT, "The organiser dashboard with upload totals, recent memories and the Download all button"),
+  templateWedding: preview("template-wedding.webp", PHONE_SHOT, "The Botanical Elegance template on a phone"),
+  templateCorporate: preview("template-annual-dinner.webp", PHONE_SHOT, "The Modern Signature template on a phone"),
+  templateBirthday: preview("template-birthday.webp", PHONE_SHOT, "The Joyful Moments template on a phone"),
 } satisfies Record<string, ImageAsset>;
 
 /** 2 and 4 to 6. Event covers, used on the guest invitation page. */
