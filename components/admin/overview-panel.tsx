@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { DEMO_CREDENTIALS } from "@/lib/mock-data";
 import { demoActions, useDemoState } from "@/lib/demo-store";
 import { formatEventDate, formatTimestamp } from "@/lib/format";
-import { CATEGORY_LABELS } from "@/lib/themes";
+import { CATEGORY_LABELS } from "@/lib/event-design";
 import { Feedback, PageHeader, Panel, StatusPill } from "./admin-ui";
 import { useDownloads } from "./use-downloads";
 

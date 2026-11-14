@@ -74,9 +74,6 @@ export const previewImages = {
   upload: preview("guest-upload.webp", PHONE_SHOT, "The upload page where a guest picks photos and adds their name and a message"),
   gallery: preview("guest-gallery.webp", PHONE_SHOT, "The shared gallery of guests' photos and captions"),
   dashboard: preview("organiser-dashboard.webp", DESKTOP_SHOT, "The organiser dashboard with upload totals, recent memories and the Download all button"),
-  templateWedding: preview("template-wedding.webp", PHONE_SHOT, "The Botanical Elegance template on a phone"),
-  templateCorporate: preview("template-annual-dinner.webp", PHONE_SHOT, "The Modern Signature template on a phone"),
-  templateBirthday: preview("template-birthday.webp", PHONE_SHOT, "The Joyful Moments template on a phone"),
 } satisfies Record<string, ImageAsset>;
 
 /** 2 and 4 to 6. Event covers, used on the guest invitation page. */

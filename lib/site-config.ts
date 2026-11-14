@@ -1,9 +1,9 @@
 // Evermory business details used across the marketing site.
 //
-// Contact: fill in at least one. Until then, "Contact Evermory" buttons are
-// hidden rather than pointing nowhere.
+// Contact details shown on the site (footer, order page). WhatsApp is not set:
+// add it only when there is a real business number.
 //   whatsapp: international format without "+" or spaces, e.g. "60123456789"
-//   email:    e.g. "hello@example.com"
+//   email:    the public enquiries address
 
 export const SITE: { name: string; tagline: string; year: number; contact: { whatsapp: string; email: string } } = {
   name: "Evermory",
@@ -12,7 +12,7 @@ export const SITE: { name: string; tagline: string; year: number; contact: { wha
   year: 2026,
   contact: {
     whatsapp: "",
-    email: "",
+    email: "evermory.my@gmail.com",
   },
 };
 
@@ -22,13 +22,7 @@ export const NAV_LINKS = [
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#templates", label: "Templates" },
   { href: "/#pricing", label: "Pricing" },
+  { href: "/add-ons", label: "Add-ons" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/demo", label: "Demo" },
 ];
-
-/** The best contact link, or null when no contact details are set. */
-export function contactHref(topic?: string): string | null {
-  const text = topic ? `Hi Evermory, I'd like to ask about ${topic}.` : "Hi Evermory, I'd like to ask about a guestbook for my event.";
-  if (SITE.contact.whatsapp) return `https://wa.me/${SITE.contact.whatsapp}?text=${encodeURIComponent(text)}`;
-  if (SITE.contact.email) return `mailto:${SITE.contact.email}?subject=${encodeURIComponent(topic ?? "Evermory enquiry")}`;
-  return null;
-}

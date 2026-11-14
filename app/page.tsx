@@ -1,5 +1,6 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { Faq } from "@/components/marketing/faq";
 import { FinalCta } from "@/components/marketing/final-cta";
 import { Hero } from "@/components/marketing/hero";
 import { HowItWorks } from "@/components/marketing/how-it-works";
@@ -18,6 +19,7 @@ export default function HomePage() {
         <Occasions />
         <Showcase />
         <TemplatesAndPricing />
+        <Faq />
         <FinalCta />
       </main>
       <SiteFooter />

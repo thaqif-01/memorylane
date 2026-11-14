@@ -1,73 +1,116 @@
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
+"use client";
+
 import Link from "next/link";
-import { Monogram } from "@/components/brand/monogram";
-import { CustomDesignButton } from "@/components/custom/custom-design-request";
-import { previewImages } from "@/lib/image-assets";
-import { SIGNATURE } from "@/lib/pricing";
-import { TEMPLATES } from "@/lib/themes";
-import type { ImageAsset } from "@/lib/types";
+import { useState } from "react";
+import { LivePhone } from "@/components/event/live-phone";
+import { PalettePicker, PaletteSwatches } from "@/components/event/palette-picker";
+import { GalleryPagePreview, InvitationPagePreview, UploadPagePreview } from "@/components/event/template-pages";
+import { ThemeScope } from "@/components/event/theme-scope";
+import { EVENT_TEMPLATES, getSampleEvent, type EventTemplate } from "@/lib/event-design";
 
-// Real screenshots of each template's invitation page (see lib/image-assets.ts).
-const PREVIEWS: Record<string, ImageAsset> = {
-  wedding: previewImages.templateWedding,
-  "annual-dinner": previewImages.templateCorporate,
-  birthday: previewImages.templateBirthday,
-};
-
-/** The three ready-made templates, photo first. Shared by the homepage and /themes. */
-export function TemplateGrid() {
+/**
+ * The template's world: its own background with three live phones (upload
+ * page, invitation, gallery) rendered in the chosen palette.
+ */
+function TemplateStage({ template, paletteId }: { template: EventTemplate; paletteId: string }) {
+  const sample = getSampleEvent(template.defaultSample)!;
   return (
-    <ul data-reveal="stagger" className="grid gap-10 sm:grid-cols-3 sm:gap-5 lg:gap-8">
-      {TEMPLATES.map((theme) => {
-        const t = theme.template;
-        const href = `/themes/${theme.slug}`;
-        const preview = PREVIEWS[theme.slug];
-        return (
-          <li key={theme.slug}>
-            <Link href={href} className="group block" aria-label={`Preview ${t.name}`}>
-              <div className="relative aspect-[4/5] overflow-hidden bg-paper transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                {preview && (
-                  <Image
-                    src={preview.src}
-                    alt={preview.alt}
-                    fill
-                    sizes="(min-width: 1024px) 24rem, (min-width: 640px) 31vw, 92vw"
-                    className="zoom-on-hover object-cover object-top"
-                  />
-                )}
-              </div>
-            </Link>
-            <p className="mt-5 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-rosewood">{t.bestFor}</p>
-            <h3 className="mt-1.5 font-serif text-[1.6rem] leading-tight">{t.name}</h3>
-            <p className="mt-1.5 text-muted">{t.mood}</p>
-            <Link href={href} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-burgundy underline-offset-4 hover:underline">
-              Preview <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <ThemeScope templateId={template.id} paletteId={paletteId} className={`relative overflow-hidden bg-paper ${template.id === "modern" ? "ev-columns" : template.id === "joyful" ? "ev-dots" : ""}`}>
+      <div className="relative flex min-h-[33rem] items-end justify-center px-4 pt-10 sm:min-h-[36rem]">
+        <div className="relative flex items-end justify-center">
+          <LivePhone width={196} label={`${template.name} upload page`} className="relative z-0 -mr-14 mb-6 hidden -rotate-[5deg] sm:block">
+            <UploadPagePreview templateId={template.id} sample={sample} frame />
+          </LivePhone>
+          <LivePhone width={244} label={`${template.name} invitation page`} className="relative z-10 -mb-16 sm:-mb-10">
+            <InvitationPagePreview templateId={template.id} sample={sample} frame />
+          </LivePhone>
+          <LivePhone width={196} label={`${template.name} gallery page`} scroll={300} className="relative z-0 -ml-14 mb-6 hidden rotate-[5deg] sm:block">
+            <GalleryPagePreview templateId={template.id} sample={sample} frame />
+          </LivePhone>
+        </div>
+      </div>
+    </ThemeScope>
   );
 }
 
-/** Custom Creation: a design service, so it reads as a note, not another template. */
-export function CustomCreationBand() {
+function TemplateDetails({ template, paletteId, onPalette }: { template: EventTemplate; paletteId: string; onPalette: (id: string) => void }) {
   return (
-    <div id="custom-creation" data-reveal className="scroll-mt-24 border border-dashed border-champagne bg-cream px-6 py-8 sm:px-10 sm:py-10">
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
-        <div className="flex items-start gap-5">
-          <Monogram className="hidden h-14 w-[4.2rem] shrink-0 text-burgundy sm:block" />
-          <div>
-            <p className="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-rosewood">Included with Signature</p>
-            <h3 className="mt-1.5 font-serif text-[1.6rem] leading-tight">Custom Creation</h3>
-            <p className="mt-1.5 max-w-lg text-muted">
-              Share your inspiration and we design your invitation, upload page and gallery. Free with Signature (RM{SIGNATURE.price}).
-            </p>
-          </div>
-        </div>
-        <CustomDesignButton className="shrink-0 self-start md:self-center" />
+    <div>
+      <h3 className="font-serif text-[2.4rem] leading-none sm:text-[2.9rem]">{template.name}</h3>
+      <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed text-ink">{template.description}</p>
+      <p className="mt-3 max-w-md text-muted">Works for weddings, birthdays, corporate dinners, anniversaries and family gatherings.</p>
+      <div className="mt-7">
+        <PalettePicker template={template} value={paletteId} onChange={onPalette} legend="Choose a palette" name={`palette-${template.id}`} />
+      </div>
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <Link href={`/order?template=${template.id}&palette=${paletteId}`} className="inline-flex h-12 items-center bg-burgundy px-6 font-semibold text-ivory hover:bg-wine">
+          Choose This Template
+        </Link>
+        <Link href={`/themes/${template.id}?palette=${paletteId}`} className="inline-flex h-12 items-center border border-burgundy/40 px-6 font-semibold text-burgundy hover:bg-petal">
+          Preview all pages
+        </Link>
       </div>
     </div>
+  );
+}
+
+/**
+ * The three templates with large live previews. "tabs" shows one template at
+ * a time (homepage); "stack" shows all three (the /themes page).
+ */
+export function TemplateGrid({ mode = "stack" }: { mode?: "tabs" | "stack" }) {
+  const [palettes, setPalettes] = useState<Record<string, string>>(() => Object.fromEntries(EVENT_TEMPLATES.map((t) => [t.id, t.palettes[0].id])));
+  const [active, setActive] = useState(EVENT_TEMPLATES[0].id);
+  const setPalette = (templateId: string) => (paletteId: string) => setPalettes((p) => ({ ...p, [templateId]: paletteId }));
+
+  if (mode === "tabs") {
+    const template = EVENT_TEMPLATES.find((t) => t.id === active)!;
+    return (
+      <div>
+        <div role="tablist" aria-label="Templates" className="flex gap-5 overflow-x-auto border-b border-line sm:gap-10">
+          {EVENT_TEMPLATES.map((t) => {
+            const selected = t.id === active;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                id={`tab-${t.id}`}
+                aria-selected={selected}
+                aria-controls="template-panel"
+                onClick={() => setActive(t.id)}
+                className={`-mb-px flex min-h-12 shrink-0 items-center gap-2.5 border-b-2 pb-1 font-serif text-[1.2rem] transition-colors sm:text-[1.6rem] ${
+                  selected ? "border-burgundy text-burgundy" : "border-transparent text-muted hover:text-ink"
+                }`}
+              >
+                {t.name}
+                <span className="hidden sm:inline">
+                  <PaletteSwatches palette={t.palettes.find((p) => p.id === palettes[t.id])!} size="sm" />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <div id="template-panel" role="tabpanel" aria-labelledby={`tab-${template.id}`} className="mt-10 grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <TemplateStage template={template} paletteId={palettes[template.id]} />
+          <TemplateDetails template={template} paletteId={palettes[template.id]} onPalette={setPalette(template.id)} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <ul className="space-y-24 lg:space-y-32">
+      {EVENT_TEMPLATES.map((template, i) => (
+        <li key={template.id} className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+          <div className={i % 2 ? "lg:order-2" : ""}>
+            <TemplateStage template={template} paletteId={palettes[template.id]} />
+          </div>
+          <div className={i % 2 ? "lg:order-1" : ""}>
+            <TemplateDetails template={template} paletteId={palettes[template.id]} onPalette={setPalette(template.id)} />
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }

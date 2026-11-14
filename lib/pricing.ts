@@ -1,11 +1,16 @@
-// Evermory event packages. Edit prices and features here; the homepage
-// pricing section, FAQ and Custom Creation card read from this file. Prices
-// are one-time, per event, in Malaysian Ringgit. There is no checkout:
-// packages are enquiries only.
+// Evermory packages and price calculation.
 //
-// These are the proposed package limits. Video uploads and the media limits
-// are not built into the demo yet, so the site describes them as package
-// inclusions, never as something to try in the demo.
+// This is the single source of truth for package prices and features; add-on
+// services live in lib/add-ons.ts. The homepage pricing cards, the /order form
+// and the POST /api/orders route all read from these files, and the server
+// recalculates every total from here: a price sent by the browser is never
+// used. Prices are one-time, per event, in Malaysian Ringgit.
+//
+// Not yet built into the product (the site sells them as package inclusions,
+// never as something to try in the demo): video uploads, and enforcing the
+// media limits per package.
+
+import { ADD_ONS, availabilityFor, DELIVERY_NOTE, getAddOn, type AddOnId } from "./add-ons";
 
 export type PackageId = "essential" | "memories" | "signature";
 
@@ -16,17 +21,28 @@ export interface Package {
   price: number;
   /** One line under the price. */
   summary: string;
-  /** The recommended package is set in burgundy. */
+  /** Memories is the recommended package, set in burgundy. */
   recommended?: boolean;
-  /** Includes one free custom template (Signature only). */
-  customDesign?: boolean;
+  /** Signature: the premium card with free Custom Design and RSVP. */
+  premium?: boolean;
+  media: {
+    /** "Up to 500 photos" */
+    allowance: string;
+    /** "Suggested allocation: 400 photos and 100 videos" */
+    suggested?: string;
+    /** "Photo-only uploads" or "Videos up to 15 seconds" */
+    video: string;
+  };
   /** Days the gallery and dashboard stay open after the event. */
   accessDays: number;
-  /** Quick comparison lines shown above the full feature list. */
-  glance: { media: string; video: string };
-  /** Full feature list. The custom template line is rendered separately, highlighted. */
+  /** Every feature, in the order shown on the pricing card. */
   features: string[];
+  /** Features drawn as highlighted rows on the pricing card. */
+  highlights: string[];
 }
+
+const TEMPLATE_FEATURES = ["Three ready-made templates", "Five color palettes per template", "Choose one template and color palette"];
+const QR_INCLUDED = "100 physical A7 QR cards included";
 
 export const PACKAGES: Package[] = [
   {
@@ -34,67 +50,174 @@ export const PACKAGES: Package[] = [
     name: "Essential",
     price: 79,
     summary: "A photo guestbook for intimate events.",
+    media: { allowance: "Up to 500 photos", video: "Photo-only uploads" },
     accessDays: 7,
-    glance: { media: "Up to 500 photos", video: "Photo only" },
     features: [
       "Up to 500 photos",
-      "Photo only",
-      "Three ready-made templates",
-      "Event QR code",
+      "Photo-only uploads",
+      ...TEMPLATE_FEATURES,
+      "Digital event QR code",
       "Guest names and captions",
       "Shared gallery",
       "Organiser dashboard",
+      "Individual photo downloads",
       "ZIP download",
       "7-day post-event access",
     ],
+    highlights: [],
   },
   {
     id: "memories",
     name: "Memories",
     price: 149,
-    summary: "Photos and short videos from every guest.",
+    summary: "Photos and short videos, with printed QR cards.",
     recommended: true,
+    media: {
+      allowance: "Up to 500 combined media",
+      suggested: "Suggested allocation: 400 photos and 100 videos",
+      video: "Videos up to 15 seconds",
+    },
     accessDays: 14,
-    glance: { media: "Up to 500 photos and videos", video: "Videos up to 15 seconds" },
     features: [
       "Up to 500 combined media",
-      "Suggested 400 photos and 100 videos",
+      "Suggested allocation: 400 photos and 100 videos",
       "Videos up to 15 seconds",
-      "Three ready-made templates",
-      "Event QR code",
+      ...TEMPLATE_FEATURES,
+      "Digital event QR code",
+      QR_INCLUDED,
       "Guest names and messages",
       "Photo and video gallery",
       "Organiser dashboard",
+      "Individual photo downloads",
       "ZIP download",
       "14-day post-event access",
     ],
+    highlights: [QR_INCLUDED],
   },
   {
     id: "signature",
     name: "Signature",
     price: 229,
     summary: "Your event. Your vision. Your own custom-designed guestbook.",
-    customDesign: true,
+    premium: true,
+    media: {
+      allowance: "Up to 1,000 combined media",
+      suggested: "Suggested allocation: 800 photos and 200 videos",
+      video: "Videos up to 30 seconds",
+    },
     accessDays: 21,
-    glance: { media: "Up to 1,000 photos and videos", video: "Videos up to 30 seconds" },
     features: [
       "Up to 1,000 combined media",
-      "Suggested 800 photos and 200 videos",
+      "Suggested allocation: 800 photos and 200 videos",
       "Videos up to 30 seconds",
       "All three ready-made templates",
-      "Free custom template",
-      "Event QR code",
+      "Five color palettes per template",
+      "Choose one template and color palette",
+      "Digital event QR code",
+      QR_INCLUDED,
+      "FREE Custom Design",
+      "FREE Digital Invitation & RSVP",
       "Priority support",
+      "Guest names and messages",
+      "Shared gallery",
       "Organiser dashboard",
+      "Individual photo downloads",
       "ZIP download",
       "21-day post-event access",
     ],
+    highlights: [QR_INCLUDED, "FREE Custom Design", "FREE Digital Invitation & RSVP"],
   },
 ];
 
-export const CUSTOM_TEMPLATE_FEATURE = "Free custom template";
+export const PACKAGE_IDS = PACKAGES.map((p) => p.id);
 
-export const SIGNATURE = PACKAGES.find((p) => p.id === "signature")!;
+export function getPackage(id: unknown): Package | null {
+  return PACKAGES.find((p) => p.id === id) ?? null;
+}
 
-/** "Essential: 7 days, Memories: 14 days, Signature: 21 days" style list. */
-export const ACCESS_BY_PACKAGE = PACKAGES.map((p) => ({ name: p.name, days: p.accessDays }));
+export const SIGNATURE = getPackage("signature")!;
+
+/** "7 days after the event" */
+export const accessLabel = (pkg: Package) => `${pkg.accessDays} days after the event`;
+
+/** "RM79" */
+export const rm = (amount: number) => `RM${amount.toLocaleString("en-MY")}`;
+
+// ---------------------------------------------------------------------------
+// Price calculation
+
+/** Which add-on services the customer wants. */
+export interface AddOnChoices {
+  /** Essential only: Memories and Signature include 100 cards. */
+  qrCards: boolean;
+  customDesign: boolean;
+  audioGuestbook: boolean;
+  invitationRsvp: boolean;
+}
+
+const CHOICE_KEYS: Record<AddOnId, keyof AddOnChoices> = {
+  "qr-cards": "qrCards",
+  "custom-design": "customDesign",
+  "audio-guestbook": "audioGuestbook",
+  "invitation-rsvp": "invitationRsvp",
+};
+
+export interface PriceLine {
+  id: AddOnId;
+  name: string;
+}
+
+export interface PriceBreakdown {
+  packagePrice: number;
+  /** Paid add-ons with a fixed price (QR cards RM30, Custom Design RM49). */
+  fixed: (PriceLine & { price: number })[];
+  /** Benefits the package includes at no charge (QR cards, free Custom Design, free RSVP). */
+  included: PriceLine[];
+  /** Selected services whose price is confirmed by the team. Never added to the total. */
+  enquiry: PriceLine[];
+  /** Charges confirmed separately (delivery of physical cards). Never added to the total. */
+  separate: { id: "delivery"; name: string; note: string }[];
+  /** Package price plus fixed add-ons only. */
+  total: number;
+}
+
+/** True when the order involves printed cards, included or added. */
+export function hasPhysicalCards(pkg: Package, choices: Pick<AddOnChoices, "qrCards">): boolean {
+  return availabilityFor("qr-cards", pkg.id) === "included" || choices.qrCards;
+}
+
+/**
+ * Package price plus the fixed-price add-ons the customer selected. Included
+ * benefits cost nothing; enquiry-based services and delivery are listed but
+ * never added. A QR card choice is ignored for packages that include cards.
+ */
+export function calculateTotal(pkg: Package, choices: AddOnChoices): PriceBreakdown {
+  const fixed: PriceBreakdown["fixed"] = [];
+  const included: PriceLine[] = [];
+  const enquiry: PriceLine[] = [];
+
+  for (const addOn of ADD_ONS) {
+    const availability = availabilityFor(addOn.id, pkg.id);
+    const line = { id: addOn.id, name: addOn.id === "qr-cards" ? "100 physical A7 QR cards" : addOn.name };
+    if (availability === "included") {
+      // QR cards are always part of Memories and Signature; free Custom Design
+      // and RSVP count once the customer chooses to use them.
+      if (addOn.id === "qr-cards" || choices[CHOICE_KEYS[addOn.id]]) included.push(line);
+      continue;
+    }
+    if (!choices[CHOICE_KEYS[addOn.id]]) continue;
+    if (addOn.price === null) enquiry.push(line);
+    else fixed.push({ ...line, price: addOn.price });
+  }
+
+  const separate: PriceBreakdown["separate"] = hasPhysicalCards(pkg, choices) ? [{ id: "delivery", name: "Delivery of QR cards", note: DELIVERY_NOTE }] : [];
+  const total = pkg.price + fixed.reduce((sum, f) => sum + f.price, 0);
+  return { packagePrice: pkg.price, fixed, included, enquiry, separate, total };
+}
+
+export const ENQUIRY_TOTAL_NOTE = "Your final total may be confirmed by our team depending on selected enquiry-based add-ons.";
+
+/** Custom Design price for this package: 49 for Essential and Memories, 0 (included) for Signature. */
+export function customDesignPrice(pkg: Package): number {
+  return availabilityFor("custom-design", pkg.id) === "included" ? 0 : (getAddOn("custom-design").price ?? 0);
+}

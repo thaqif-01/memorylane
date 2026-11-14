@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "light" | "outlineLight" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "light" | "outlineLight" | "outlineIvory" | "danger";
 type Size = "sm" | "md" | "lg";
 
 // Buttons are near-square (2px) like a stationery card edge, with slightly
@@ -15,6 +15,7 @@ const variants: Record<Variant, string> = {
   ghost: "text-ink hover:bg-burgundy/[0.06] active:bg-burgundy/10",
   light: "bg-ivory text-burgundy hover:bg-cream active:bg-cream",
   outlineLight: "border border-champagne/70 text-ivory hover:border-champagne hover:bg-ivory/[0.06] active:bg-ivory/10",
+  outlineIvory: "border border-ivory/80 bg-transparent text-ivory hover:border-ivory hover:bg-ivory/[0.08] active:bg-ivory/[0.12]",
   danger: "bg-danger text-white hover:bg-[#93201a] active:bg-[#93201a]",
 };
 

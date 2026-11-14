@@ -1,11 +1,8 @@
 import { Monogram } from "@/components/brand/monogram";
-import { ButtonLink, buttonClasses } from "@/components/ui/button";
-import { contactHref } from "@/lib/site-config";
+import { ButtonLink } from "@/components/ui/button";
 
-// "Create Your Event" opens the contact link set in lib/site-config.ts; until
-// one is set it leads back to the packages.
+// "Create Your Event" opens the booking request form.
 export function FinalCta() {
-  const contact = contactHref("creating an event");
   return (
     <section aria-labelledby="final-cta-title" className="bg-burgundy text-ivory">
       <div data-reveal className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-8 lg:py-32">
@@ -14,15 +11,9 @@ export function FinalCta() {
           Your memories deserve a <em className="italic text-blush">beautiful place.</em>
         </h2>
         <div className="mt-10">
-          {contact ? (
-            <a href={contact} className={buttonClasses({ size: "lg", variant: "light" })}>
-              Create Your Event
-            </a>
-          ) : (
-            <ButtonLink href="/#pricing" size="lg" variant="light">
-              Create Your Event
-            </ButtonLink>
-          )}
+          <ButtonLink href="/order" size="lg" variant="light">
+            Create Your Event
+          </ButtonLink>
         </div>
       </div>
     </section>

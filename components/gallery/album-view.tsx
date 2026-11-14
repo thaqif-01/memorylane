@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowLeft, Camera, CheckCircle2, ImageOff, Lock, MapPin, RotateCcw, X } from "lucide-react";
+import { ArrowLeft, Camera, CheckCircle2, ImageOff, Lock, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Logo } from "@/components/layout/logo";
-import { Botanical } from "@/components/ui/botanical";
+import { backdropClass, TemplatePageHeader, TemplateTopDecor } from "@/components/event/templates";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { DemoBadge } from "@/components/ui/demo-badge";
 import { demoActions, useDemoState } from "@/lib/demo-store";
@@ -32,8 +32,9 @@ export function AlbumView() {
   const lastAdded = lastAddedId ? shown.find((m) => m.id === lastAddedId) : undefined;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory">
-      <header className="border-b border-line bg-ivory">
+    <div className={`relative flex min-h-dvh flex-col ${backdropClass(event.templateId)}`}>
+      <TemplateTopDecor templateId={event.templateId} />
+      <header className="relative border-b border-line bg-ivory/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
           <Link href="/event/demo" className="inline-flex min-h-11 items-center gap-2 font-bold text-ink hover:text-rosewood">
             <ArrowLeft className="size-4" aria-hidden />
@@ -47,19 +48,10 @@ export function AlbumView() {
       </header>
 
       <main className="relative mx-auto w-full max-w-7xl flex-1 overflow-x-clip px-4 pb-20 pt-12 sm:px-8 sm:pt-16">
-        {/* Rose sprays frame the album title like the opening page of a keepsake book. */}
-        <Botanical name="roseCornerSpray" className="absolute -left-10 top-0 hidden w-64 text-rosewood/40 lg:block" />
-        <Botanical name="roseCornerSpray" flip="x" className="absolute -right-10 top-0 hidden w-64 text-rosewood/40 lg:block" />
-        <section className="relative mx-auto max-w-2xl text-center">
-          <Botanical name="roseSprigDivider" className="mx-auto w-44 text-rosewood/75" />
-          <h1 className="mt-4 font-serif text-[2.4rem] leading-tight sm:text-[3.4rem]">{event.name}</h1>
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-muted">
-            <span className="font-bold text-rosewood">{formatEventDate(event.date)}</span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="size-4" aria-hidden /> {event.venue}
-            </span>
-          </p>
-          <p className="mx-auto mt-6 max-w-lg font-serif text-xl italic leading-relaxed text-ink">
+        {/* The template's own heading: florals, a drawing title block or confetti. */}
+        <TemplatePageHeader templateId={event.templateId} eyebrow="The shared album" title={event.name} meta={`${formatEventDate(event.date)} · ${event.venue}`} />
+        <section className={`relative mx-auto ${event.templateId === "modern" ? "max-w-5xl text-left" : "max-w-2xl text-center"}`}>
+          <p className={`mt-6 max-w-lg text-lg leading-relaxed text-ink ${event.templateId === "modern" ? "" : "mx-auto font-serif italic"}`}>
             Shared by your fellow guests. Tap a photo to see it up close.
           </p>
           <p className="mt-6 text-ink">
@@ -107,6 +99,7 @@ export function AlbumView() {
               memories={shown}
               renderItem={(memory) => (
                 <MemoryCard
+                  templateId={event.templateId}
                   memory={memory}
                   onOpen={(m) => setOpenId(m.id)}
                   highlighted={memory.id === lastAddedId}

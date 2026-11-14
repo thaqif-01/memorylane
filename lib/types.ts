@@ -1,6 +1,8 @@
 // Shared domain types. These mirror the shape a future Supabase schema could use
 // (events, memories, settings) so the swap to a real backend stays mechanical.
 
+import type { TemplateId } from "./event-design";
+
 export type EventCategory = "wedding" | "annual-dinner" | "birthday" | "special-event";
 
 export type MemoryMoment = "ceremony" | "reception" | "portraits" | "candid" | "details";
@@ -17,7 +19,12 @@ export interface EventDetails {
   slug: string;
   name: string;
   hosts: string;
+  /** Event type: only changes the wording above the headline. */
   category: EventCategory;
+  /** Look of the invitation, upload page and gallery (lib/event-design.ts). */
+  templateId: TemplateId;
+  /** One of the template's five palettes, e.g. "botanical-sage-garden". */
+  paletteId: string;
   /** ISO date (YYYY-MM-DD). */
   date: string;
   venue: string;

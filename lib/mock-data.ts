@@ -1,6 +1,7 @@
 // Demo content for the prototype. Nothing here is fetched from a server.
 // When a backend arrives, these become seed rows / fixtures.
 
+import { DEFAULT_DESIGN } from "./event-design";
 import { coverImages, galleryImages, occasionImages } from "./image-assets";
 import type { EventDetails, GallerySettings, Memory, MemoryMoment, Occasion } from "./types";
 
@@ -10,6 +11,8 @@ export const DEMO_EVENT: EventDetails = {
   name: "Aisyah & Daniel's Wedding",
   hosts: "Aisyah & Daniel",
   category: "wedding",
+  templateId: DEFAULT_DESIGN.templateId,
+  paletteId: DEFAULT_DESIGN.paletteId,
   date: "2026-10-24",
   venue: "Laman Seri Garden Hall, Kuala Lumpur",
   welcomeMessage: "We're so glad you're here. Help us remember this beautiful day.",

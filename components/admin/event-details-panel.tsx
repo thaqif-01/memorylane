@@ -5,16 +5,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { COVER_OPTIONS, coverImages } from "@/lib/image-assets";
-import { InvitationPreviewCard } from "@/components/event/invitation-preview-card";
+import { InvitationPhonePreview } from "@/components/event/invitation-preview-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { demoActions, useDemoState } from "@/lib/demo-store";
 import { DEMO_EVENT } from "@/lib/mock-data";
-import { THEMES, THEME_LIST } from "@/lib/themes";
+import { PalettePicker } from "@/components/event/palette-picker";
+import { EVENT_COPY, EVENT_TEMPLATES, resolveDesign, type TemplateId } from "@/lib/event-design";
 import type { EventCategory, EventDetails } from "@/lib/types";
 import { Feedback, PageHeader, Panel, StatusPill } from "./admin-ui";
 
-type Draft = Pick<EventDetails, "hosts" | "name" | "welcomeMessage" | "category" | "date" | "venue" | "coverImage">;
+type Draft = Pick<EventDetails, "hosts" | "name" | "welcomeMessage" | "category" | "templateId" | "paletteId" | "date" | "venue" | "coverImage">;
 
 const HOSTS_LIMIT = 60;
 const NAME_LIMIT = 80;
@@ -25,6 +26,8 @@ const toDraft = (e: EventDetails): Draft => ({
   name: e.name,
   welcomeMessage: e.welcomeMessage,
   category: e.category,
+  templateId: e.templateId,
+  paletteId: e.paletteId,
   date: e.date,
   venue: e.venue,
   coverImage: e.coverImage,
@@ -80,7 +83,7 @@ export function EventDetailsPanel() {
     setSaved(false);
   }
 
-  const previewTheme = THEMES[draft.category];
+  const design = resolveDesign(draft.templateId, draft.paletteId);
 
   return (
     <div className="space-y-6">
@@ -174,35 +177,67 @@ export function EventDetailsPanel() {
               </fieldset>
 
               <fieldset>
-                <legend className="font-bold text-burgundy">Event category</legend>
-                <p className="mt-1 text-sm text-muted">Sets the visual theme guests see.</p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {THEME_LIST.map((theme) => {
-                    const active = draft.category === theme.category;
+                <legend className="font-bold text-burgundy">Event type</legend>
+                <p className="mt-1 text-sm text-muted">Changes the wording above your names or title. Any template suits any event.</p>
+                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {(Object.keys(EVENT_COPY) as EventCategory[]).map((category) => {
+                    const active = draft.category === category;
                     return (
                       <label
-                        key={theme.category}
+                        key={category}
+                        className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${
+                          active ? "border-rosewood bg-card font-bold text-burgundy ring-1 ring-rosewood" : "border-line bg-card/60 text-ink hover:border-burgundy/30"
+                        }`}
+                      >
+                        <input type="radio" name="category" value={category} checked={active} onChange={() => set("category", category)} className="accent-burgundy" />
+                        {EVENT_COPY[category].label}
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend className="font-bold text-burgundy">Template</legend>
+                <p className="mt-1 text-sm text-muted">Sets the look of the invitation, upload page and gallery.</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                  {EVENT_TEMPLATES.map((template) => {
+                    const active = design.template.id === template.id;
+                    return (
+                      <label
+                        key={template.id}
                         className={`flex cursor-pointer items-start gap-3 rounded-md border p-3.5 transition-colors ${
                           active ? "border-rosewood bg-card ring-1 ring-rosewood" : "border-line bg-card/60 hover:border-burgundy/30"
                         }`}
                       >
                         <input
                           type="radio"
-                          name="category"
-                          value={theme.category}
+                          name="template"
+                          value={template.id}
                           checked={active}
-                          onChange={() => set("category", theme.category as EventCategory)}
+                          onChange={() => {
+                            set("templateId", template.id as TemplateId);
+                            set("paletteId", template.palettes[0].id);
+                          }}
                           className="mt-1 accent-burgundy"
                         />
                         <span>
-                          <span className="block font-bold text-burgundy">{theme.label}</span>
-                          <span className="mt-0.5 block text-sm leading-relaxed text-muted">{theme.summary}</span>
+                          <span className="block font-bold text-burgundy">{template.name}</span>
+                          <span className="mt-0.5 block text-sm leading-snug text-muted">{template.elements.slice(0, 2).join(", ")}</span>
                         </span>
                       </label>
                     );
                   })}
                 </div>
               </fieldset>
+
+              <PalettePicker
+                template={design.template}
+                value={design.palette.id}
+                onChange={(id) => set("paletteId", id)}
+                legend={`${design.template.name} color palette`}
+                name="dashboard-palette"
+              />
 
               {saved && !dirty && (
                 <Feedback tone="success">
@@ -227,12 +262,21 @@ export function EventDetailsPanel() {
 
         <div className="xl:sticky xl:top-10 xl:self-start">
           <Panel title="Live preview" description={dirty ? "Showing unsaved changes." : "Matches the guest page."}>
-            <InvitationPreviewCard
-              theme={previewTheme}
+            <InvitationPhonePreview
+              templateId={design.template.id}
+              paletteId={design.palette.id}
+              category={draft.category}
               content={{ ...draft, cover: draft.coverImage }}
             />
-            <Link href={`/themes/${previewTheme.slug}`} target="_blank" className="mt-4 inline-flex items-center gap-1 text-sm text-rosewood hover:underline">
-              Full {previewTheme.label.toLowerCase()} theme preview <ExternalLink className="size-3.5" aria-hidden />
+            <p className="mt-3 text-sm text-muted">
+              {design.template.name} · {design.palette.name}. Once saved, the invitation, upload page and gallery all use it.
+            </p>
+            <Link
+              href={`/themes/${design.template.id}?palette=${design.palette.id}`}
+              target="_blank"
+              className="mt-2 inline-flex items-center gap-1 text-sm text-rosewood hover:underline"
+            >
+              Full {design.template.name} template preview <ExternalLink className="size-3.5" aria-hidden />
             </Link>
           </Panel>
         </div>

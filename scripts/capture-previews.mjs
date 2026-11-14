@@ -30,9 +30,6 @@ const SHOTS = [
   { file: "guest-upload.webp", path: "/event/demo/upload", device: PHONE },
   { file: "guest-gallery.webp", path: "/event/demo/album", device: PHONE, scrollTo: "main img" },
   { file: "organiser-dashboard.webp", path: "/admin", device: DESKTOP, organiser: true },
-  { file: "template-wedding.webp", path: "/themes/wedding", device: PHONE },
-  { file: "template-annual-dinner.webp", path: "/themes/annual-dinner", device: PHONE },
-  { file: "template-birthday.webp", path: "/themes/birthday", device: PHONE },
 ];
 
 function findBrowser() {

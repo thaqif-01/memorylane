@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, DM_Sans, Pinyon_Script } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Fraunces, Instrument_Sans, Jost, Pinyon_Script } from "next/font/google";
 import "./globals.css";
+
+// --- Evermory brand ---------------------------------------------------------
 
 // Bodoni Moda: high-contrast Didone for headlines, section titles and template
 // names. The optical-size axis keeps hairlines sturdy at smaller sizes.
@@ -11,19 +13,51 @@ const bodoni = Bodoni_Moda({
   axes: ["opsz"],
 });
 
-// DM Sans: clean, highly legible sans for body copy, navigation, forms,
-// pricing details and the organiser dashboard.
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+// Instrument Sans: a crisp, slightly condensed grotesque for body copy,
+// navigation, forms, prices and the organiser dashboard. Pairs with Bodoni's
+// contrast without competing with it.
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["wdth"],
 });
 
-// Pinyon Script: calligraphic accents only (a word in a heading, a signature).
+// Pinyon Script: calligraphic accents only (the Botanical template's
+// invitation line, a signature). Never body copy, labels or prices.
 const pinyon = Pinyon_Script({
   variable: "--font-pinyon",
   subsets: ["latin"],
   weight: "400",
+});
+
+// --- Event templates ----------------------------------------------------------
+// Not preloaded: a page downloads them only when it shows that template.
+
+// Cormorant Garamond: the Botanical template's stationery serif.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
+  preload: false,
+});
+
+// Jost: the Modern template's geometric sans, for display and text alike.
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  preload: false,
+});
+
+// Fraunces (soft axis): the Joyful template's expressive display face.
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT", "WONK"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -37,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#570d13",
+  themeColor: "#440512",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -45,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={`${bodoni.variable} ${dmSans.variable} ${pinyon.variable} h-full antialiased`}
+      className={`${bodoni.variable} ${instrument.variable} ${pinyon.variable} ${cormorant.variable} ${jost.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

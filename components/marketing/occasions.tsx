@@ -3,12 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { marketingImages } from "@/lib/image-assets";
 
-// Four occasions, photo first. Each opens the template made for it.
+// Four occasions, photo first. Every template suits every occasion; each link
+// opens a template preview filled with that kind of sample event.
 const OCCASIONS = [
-  { title: "Weddings & engagements", image: marketingImages.wedding, href: "/themes/wedding" },
-  { title: "Birthdays", image: marketingImages.birthday, href: "/themes/birthday" },
-  { title: "Corporate events", image: marketingImages.corporate, href: "/themes/annual-dinner" },
-  { title: "Family celebrations", image: marketingImages.family, href: "/themes/special-event" },
+  { title: "Weddings & engagements", image: marketingImages.wedding, href: "/themes/botanical?sample=wedding" },
+  { title: "Birthdays", image: marketingImages.birthday, href: "/themes/joyful?sample=birthday" },
+  { title: "Corporate events", image: marketingImages.corporate, href: "/themes/modern?sample=corporate" },
+  { title: "Family celebrations", image: marketingImages.family, href: "/themes/botanical?sample=family" },
 ];
 
 export function Occasions() {

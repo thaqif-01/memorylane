@@ -4,8 +4,7 @@ import { AlertCircle, ArrowLeft, Camera, CheckCircle2, ImagePlus, Images, Loader
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type DragEvent, type FormEvent } from "react";
-import { EvermoryEmblem } from "@/components/layout/logo";
-import { Botanical } from "@/components/ui/botanical";
+import { backdropClass, TemplatePageHeader, TemplateTopDecor } from "@/components/event/templates";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { DemoBadge } from "@/components/ui/demo-badge";
 import { demoActions, useDemoState } from "@/lib/demo-store";
@@ -120,8 +119,9 @@ export function UploadMemoryForm() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-ivory">
-      <header className="border-b border-line bg-ivory/90 backdrop-blur">
+    <div className={`relative flex min-h-dvh flex-col ${backdropClass(event.templateId)}`}>
+      <TemplateTopDecor templateId={event.templateId} />
+      <header className="relative border-b border-line bg-ivory/90 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-2xl items-center justify-between gap-4 px-5">
           <Link href="/event/demo" className="inline-flex items-center gap-2 text-sm text-ink hover:text-burgundy">
             <ArrowLeft className="size-4" aria-hidden />
@@ -131,16 +131,13 @@ export function UploadMemoryForm() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-2xl flex-1 px-5 pb-20 pt-10">
-        <div className="text-center">
-          <EvermoryEmblem className="mx-auto size-10 text-rosewood" />
-          <p className="mt-4 font-serif text-lg italic text-rosewood">{event.hosts}</p>
-          <h1 className="mt-1 font-serif text-[2.4rem] leading-tight sm:text-5xl">
-            {status === "success" ? "Thank you for sharing" : "Share your memory"}
-          </h1>
-          <p className="mt-3 text-muted">{formatEventDate(event.date)}</p>
-          <Botanical name="roseSprigDivider" className="mx-auto mt-6 w-40 text-rosewood/70" />
-        </div>
+      <main className="relative mx-auto w-full max-w-2xl flex-1 overflow-x-clip px-5 pb-20 pt-10">
+        <TemplatePageHeader
+          templateId={event.templateId}
+          eyebrow={event.hosts}
+          title={status === "success" ? "Thank you for sharing" : "Share your memory"}
+          meta={formatEventDate(event.date)}
+        />
 
         {!event.submissionsOpen && status !== "success" ? (
           <div className="mt-10 rounded-2xl border border-line bg-card p-8 text-center">

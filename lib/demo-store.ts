@@ -11,6 +11,7 @@
 // calls and swap `load()` for a fetch. Components only talk to this module.
 
 import { useSyncExternalStore } from "react";
+import { DEFAULT_DESIGN, getPalette } from "./event-design";
 import { DEMO_CREDENTIALS, DEMO_EVENT, DEMO_SETTINGS, SEED_MEMORIES } from "./mock-data";
 import type { EventDetails, GallerySettings, ImageAsset, Memory, MemoryMoment } from "./types";
 
@@ -62,7 +63,13 @@ function load(): DemoState {
     if (raw) {
       const saved = JSON.parse(raw) as Partial<PersistedState>;
       if (saved.version === 1) {
-        if (saved.event) next.event = { ...next.event, ...saved.event };
+        if (saved.event) {
+          next.event = { ...next.event, ...saved.event };
+          // Saved before templates had palettes, or an id that no longer exists.
+          if (!getPalette(next.event.templateId, next.event.paletteId)) {
+            next.event = { ...next.event, templateId: DEFAULT_DESIGN.templateId, paletteId: DEFAULT_DESIGN.paletteId };
+          }
+        }
         if (Array.isArray(saved.memories)) next.memories = saved.memories;
         if (Array.isArray(saved.likedIds)) next.likedIds = saved.likedIds;
         if (saved.settings) next.settings = { ...next.settings, ...saved.settings };

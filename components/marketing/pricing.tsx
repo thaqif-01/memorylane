@@ -1,12 +1,10 @@
-import { Check } from "lucide-react";
-import { buttonClasses } from "@/components/ui/button";
-import { PACKAGES } from "@/lib/pricing";
-import { contactHref } from "@/lib/site-config";
+import { Check, Clock, Plus, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ButtonLink } from "@/components/ui/button";
+import { addOnPriceLabel, optionalAddOns } from "@/lib/add-ons";
+import { PACKAGES, rm, type Package } from "@/lib/pricing";
 
-// What every package shares, stated once so the columns only show differences.
-const EVERY_PACKAGE = ["Three ready-made templates", "Event QR code", "Guest names and messages", "Shared gallery", "Organiser dashboard", "ZIP download"];
-
-/** Three packages side by side. Memories, the recommended one, is set in burgundy. */
+/** Essential, Memories and Signature, each with its complete feature list and optional add-ons. */
 export function Pricing() {
   return (
     <div id="pricing" className="scroll-mt-20">
@@ -17,80 +15,108 @@ export function Pricing() {
         <p className="mt-4 text-lg text-muted">Pay once per event. Nothing for guests to pay.</p>
       </div>
 
-      <ul data-reveal="stagger" className="mt-12 grid gap-4 md:grid-cols-3 md:gap-0 lg:mt-14">
-        {PACKAGES.map((pkg) => {
-          const featured = Boolean(pkg.recommended);
-          const suggested = pkg.features.find((f) => f.startsWith("Suggested"));
-          const extras = pkg.customDesign ? ["Free custom design", "Priority support"] : [];
-          const contact = contactHref(`the ${pkg.name} package`);
-          const rows: [string, string, string?][] = [
-            ["Media", pkg.glance.media, suggested],
-            ["Video", pkg.glance.video],
-            ["Access", `${pkg.accessDays} days after the event`],
-          ];
-          return (
-            <li
-              key={pkg.id}
-              className={`relative flex flex-col px-6 py-9 sm:px-8 ${
-                featured ? "bg-burgundy text-ivory md:-my-5 md:py-14 md:shadow-lift" : "border border-line bg-cream"
-              }`}
-            >
-              {featured && (
-                <p className="absolute inset-x-0 top-0 bg-wine py-1.5 text-center text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-champagne">
-                  Recommended
-                </p>
-              )}
-              <h3 className={`font-serif text-[1.8rem] leading-tight ${featured ? "text-ivory" : ""}`}>{pkg.name}</h3>
-              <p className="mt-3 flex items-baseline gap-2">
-                <span className={`font-sans text-[2.6rem] font-semibold leading-none tracking-tight tabular-nums ${featured ? "text-ivory" : "text-burgundy"}`}>
-                  RM{pkg.price}
-                </span>
-                <span className={`text-sm ${featured ? "text-ivory/80" : "text-muted"}`}>per event</span>
-              </p>
-              <dl className={`mt-7 flex-1 border-t ${featured ? "border-champagne/35" : "border-line"}`}>
-                {rows.map(([label, value, note]) => (
-                  <div key={label} className={`grid grid-cols-[4.5rem_1fr] gap-2 border-b py-3 ${featured ? "border-champagne/35" : "border-line"}`}>
-                    <dt className={`text-[0.72rem] font-semibold uppercase leading-6 tracking-[0.18em] ${featured ? "text-champagne" : "text-rosewood"}`}>{label}</dt>
-                    <dd>
-                      <span className={`font-semibold ${featured ? "text-ivory" : "text-ink"}`}>{value}</span>
-                      {note && <span className={`mt-0.5 block text-sm ${featured ? "text-ivory/75" : "text-muted"}`}>{note}</span>}
-                    </dd>
-                  </div>
-                ))}
-                {extras.length > 0 && (
-                  <div className="grid grid-cols-[4.5rem_1fr] gap-2 border-b border-line py-3">
-                    <dt className="text-[0.72rem] font-semibold uppercase leading-6 tracking-[0.18em] text-rosewood">Extras</dt>
-                    <dd className="font-semibold text-ink">
-                      {extras.map((x) => (
-                        <span key={x} className="block">
-                          {x}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                )}
-              </dl>
-              {contact && (
-                <a href={contact} className={buttonClasses({ variant: featured ? "light" : "secondary", className: "mt-8 w-full" })}>
-                  Choose {pkg.name}
-                </a>
-              )}
-            </li>
-          );
-        })}
+      <ul data-reveal="stagger" className="mx-auto mt-12 grid max-w-xl gap-6 lg:mt-16 lg:max-w-none lg:grid-cols-3 lg:items-start lg:gap-0">
+        {PACKAGES.map((pkg) => (
+          <PricingCard key={pkg.id} pkg={pkg} />
+        ))}
       </ul>
 
       <div data-reveal className="mx-auto mt-12 max-w-3xl text-center">
-        <p className="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-rosewood">Every package includes</p>
-        <ul className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {EVERY_PACKAGE.map((item) => (
-            <li key={item} className="inline-flex items-center gap-2 text-ink">
-              <Check className="size-4 text-rosewood" strokeWidth={1.75} aria-hidden /> {item}
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-sm text-muted">Prices in Malaysian Ringgit. The online demo shows photo uploads only.</p>
+        <p className="text-ink">
+          Add-ons marked &ldquo;price available upon enquiry&rdquo; are quoted by our team after you send your booking request.{" "}
+          <Link href="/add-ons" className="font-semibold text-burgundy underline underline-offset-4">
+            About the add-ons
+          </Link>
+        </p>
+        <p className="mt-3 text-sm text-muted">Prices in Malaysian Ringgit, per event. The online demo shows photo uploads only.</p>
       </div>
     </div>
+  );
+}
+
+export function PricingCard({ pkg }: { pkg: Package }) {
+  const featured = Boolean(pkg.recommended);
+  const premium = Boolean(pkg.premium);
+  const surface = featured
+    ? "bg-burgundy text-ivory lg:-mt-6 lg:shadow-lift lg:z-10"
+    : premium
+      ? "border-2 border-champagne bg-cream"
+      : "border border-line bg-cream";
+  const rule = featured ? "border-champagne/35" : "border-line";
+  const subtle = featured ? "text-ivory/80" : "text-muted";
+  const addOns = optionalAddOns(pkg.id);
+
+  return (
+    <li className={`relative flex flex-col ${surface}`}>
+      {featured && (
+        <p className="bg-wine py-2 text-center text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-champagne">Recommended</p>
+      )}
+      {premium && (
+        <p className="flex items-center justify-center gap-2 bg-champagne px-3 py-2 text-center text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-wine">
+          <Sparkles className="size-3.5 shrink-0" strokeWidth={2} aria-hidden /> Free Custom Design &amp; RSVP
+        </p>
+      )}
+
+      <div className="flex flex-1 flex-col px-6 pb-8 pt-8 sm:px-8">
+        <h3 className={`font-serif text-[1.9rem] leading-tight ${featured ? "text-ivory" : "text-burgundy"}`}>{pkg.name}</h3>
+        <p className={`mt-1.5 min-h-[3rem] leading-snug ${premium ? "font-serif text-[1.05rem] italic text-rosewood" : subtle}`}>{pkg.summary}</p>
+
+        <p className="mt-5 flex items-baseline gap-2">
+          <span className={`font-sans text-[2.9rem] font-semibold leading-none tracking-tight tabular-nums ${featured ? "text-ivory" : "text-burgundy"}`}>
+            {rm(pkg.price)}
+          </span>
+          <span className={`text-sm ${subtle}`}>per event</span>
+        </p>
+        <p className={`mt-4 flex items-center gap-2 border-y py-2.5 text-[0.92rem] font-semibold ${rule} ${featured ? "text-champagne" : "text-rosewood"}`}>
+          <Clock className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
+          Gallery open {pkg.accessDays} days after the event
+        </p>
+
+        <ul className="mt-5 space-y-2.5" aria-label={`${pkg.name} features`}>
+          {pkg.features.map((feature) =>
+            pkg.highlights.includes(feature) ? (
+              <li
+                key={feature}
+                className={`-mx-3 flex items-center gap-3 px-3 py-2 font-semibold ${
+                  featured ? "border border-champagne/50 bg-wine/40 text-ivory" : "border border-champagne bg-petal text-burgundy"
+                }`}
+              >
+                <Sparkles className={`size-4 shrink-0 ${featured ? "text-champagne" : ""}`} strokeWidth={2} aria-hidden /> {feature}
+              </li>
+            ) : (
+              <li key={feature} className={`grid grid-cols-[1rem_1fr] gap-3 text-[0.97rem] leading-snug ${featured ? "text-ivory" : "text-ink"}`}>
+                <Check className={`mt-0.5 size-4 ${featured ? "text-champagne" : "text-rosewood"}`} strokeWidth={2.25} aria-hidden />
+                <span>{feature}</span>
+              </li>
+            ),
+          )}
+        </ul>
+
+        {addOns.length > 0 && (
+          <div className={`mt-6 border-t pt-4 ${rule}`}>
+            <p className={`text-[0.72rem] font-semibold uppercase tracking-[0.2em] ${featured ? "text-champagne" : "text-rosewood"}`}>Optional add-ons</p>
+            <ul className="mt-2.5 space-y-2" aria-label={`${pkg.name} optional add-ons`}>
+              {addOns.map((addOn) => {
+                const price = addOnPriceLabel(addOn.id, pkg.id);
+                const enquiry = !price.startsWith("RM");
+                return (
+                  <li key={addOn.id} className={`grid grid-cols-[1rem_1fr] gap-3 text-[0.93rem] leading-snug ${featured ? "text-ivory" : "text-ink"}`}>
+                    <Plus className={`mt-0.5 size-4 ${featured ? "text-champagne" : "text-rosewood"}`} strokeWidth={2} aria-hidden />
+                    <span>
+                      {addOn.id === "qr-cards" ? "100 physical A7 QR cards" : addOn.name}
+                      <span className={`block text-sm ${enquiry ? subtle : `font-semibold ${featured ? "text-champagne" : "text-burgundy"}`}`}>{price}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+
+        <ButtonLink href={`/order?package=${pkg.id}`} variant={featured ? "light" : "primary"} size="lg" className="mt-8 w-full">
+          Order {pkg.name}
+        </ButtonLink>
+      </div>
+    </li>
   );
 }
