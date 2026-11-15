@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Cormorant_Garamond, Fraunces, Instrument_Sans, Jost, Pinyon_Script } from "next/font/google";
+import { BotanicalFilters } from "@/components/event/templates/botanical-filters";
 import "./globals.css";
 
 // --- Evermory brand ---------------------------------------------------------
@@ -81,7 +82,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${bodoni.variable} ${instrument.variable} ${pinyon.variable} ${cormorant.variable} ${jost.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {/* Watercolor filters for the Botanical event template (colour-free, shared). */}
+        <BotanicalFilters />
+      </body>
     </html>
   );
 }

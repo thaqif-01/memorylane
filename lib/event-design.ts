@@ -21,6 +21,29 @@ export interface Palette {
   name: string;
   /** The five approved colours, in the order they were specified. */
   colors: [string, string, string, string, string];
+  /** Botanical only: colours for the watercolor flowers and foliage. */
+  flora?: Flora;
+}
+
+/**
+ * Roles for the Botanical watercolor artwork. Built from the palette's own
+ * colours; where a palette has no green (Dusty Rose, Lavender Bloom) the
+ * foliage is a muted sage chosen to sit quietly beside it.
+ */
+export interface Flora {
+  /** Main petal wash. */
+  bloom: string;
+  /** Pale outer petals and highlights. */
+  bloomLight: string;
+  /** Petal hearts and shading. */
+  bloomDeep: string;
+  leaf: string;
+  leafLight: string;
+  leafDeep: string;
+  /** Berries, flower centres, tiny accents. */
+  berry: string;
+  /** Fine borders and dividers. */
+  line: string;
 }
 
 export interface EventTemplate {
@@ -45,10 +68,11 @@ export interface EventTemplate {
   palettes: [Palette, Palette, Palette, Palette, Palette];
 }
 
-const palette = (templateId: TemplateId, name: string, colors: Palette["colors"]): Palette => ({
+const palette = (templateId: TemplateId, name: string, colors: Palette["colors"], flora?: Flora): Palette => ({
   id: `${templateId}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
   name,
   colors,
+  flora,
 });
 
 export const EVENT_TEMPLATES: [EventTemplate, EventTemplate, EventTemplate] = [
@@ -56,8 +80,8 @@ export const EVENT_TEMPLATES: [EventTemplate, EventTemplate, EventTemplate] = [
     id: "botanical",
     number: "01",
     name: "Botanical",
-    description: "Minimalist botanical: fine flowers and leaves, organic curves and generous white space.",
-    elements: ["Flowers and leaves", "Fine botanical illustrations", "Delicate frames", "Refined serif type"],
+    description: "English garden watercolor: roses, peonies and eucalyptus framing a fine double-ruled stationery card, with generous white space.",
+    elements: ["Watercolor roses and peonies", "Eucalyptus and olive", "Fine double-ruled border", "Cormorant serif with small caps"],
     style: {
       card: "arch",
       font: "serif",
@@ -65,11 +89,61 @@ export const EVENT_TEMPLATES: [EventTemplate, EventTemplate, EventTemplate] = [
     },
     defaultSample: "wedding",
     palettes: [
-      palette("botanical", "Soft Ivory", ["#F7EDDD", "#D8C7AE", "#A8B69C", "#F0E4D7", "#440512"]),
-      palette("botanical", "Sage Garden", ["#E8EDE5", "#A8B69C", "#667C68", "#D6C6B4", "#3D493B"]),
-      palette("botanical", "Dusty Rose", ["#F3E5E3", "#D6A8A9", "#A77D7D", "#E5D1C4", "#56343C"]),
-      palette("botanical", "Lavender Bloom", ["#F0ECF6", "#C5B6D8", "#9383B1", "#E4D9E9", "#463A57"]),
-      palette("botanical", "Earthy Nature", ["#EFE6D7", "#B89B76", "#78816B", "#A96F55", "#493E32"]),
+      // Warm cream, blush and soft greenery.
+      palette("botanical", "Soft Ivory", ["#F7EDDD", "#D8C7AE", "#A8B69C", "#F0E4D7", "#440512"], {
+        bloom: "#E2B3A1",
+        bloomLight: "#F3E2D6",
+        bloomDeep: "#B57565",
+        leaf: "#8E9D82",
+        leafLight: "#BCC7B0",
+        leafDeep: "#5E6E55",
+        berry: "#6E2A33",
+        line: "#C8B38F",
+      }),
+      // Natural greens with warm cream roses.
+      palette("botanical", "Sage Garden", ["#E8EDE5", "#A8B69C", "#667C68", "#D6C6B4", "#3D493B"], {
+        bloom: "#E0CDB6",
+        bloomLight: "#F3EBDF",
+        bloomDeep: "#AE8F70",
+        leaf: "#6F876F",
+        leafLight: "#A8B69C",
+        leafDeep: "#445A47",
+        berry: "#3D493B",
+        line: "#9DAA92",
+      }),
+      // Blush, muted pink and soft burgundy.
+      palette("botanical", "Dusty Rose", ["#F3E5E3", "#D6A8A9", "#A77D7D", "#E5D1C4", "#56343C"], {
+        bloom: "#D49FA0",
+        bloomLight: "#EFD7D1",
+        bloomDeep: "#9E6E6F",
+        leaf: "#8E9A84",
+        leafLight: "#BEC6B3",
+        leafDeep: "#5E6B59",
+        berry: "#56343C",
+        line: "#C9A09E",
+      }),
+      // Lavender, muted violet and soft cream.
+      palette("botanical", "Lavender Bloom", ["#F0ECF6", "#C5B6D8", "#9383B1", "#E4D9E9", "#463A57"], {
+        bloom: "#BFAED6",
+        bloomLight: "#ECE4F2",
+        bloomDeep: "#8A78AC",
+        leaf: "#8D9A8C",
+        leafLight: "#C0C8BC",
+        leafDeep: "#5D6B5E",
+        berry: "#463A57",
+        line: "#B4A6CA",
+      }),
+      // Warm beige, terracotta and olive.
+      palette("botanical", "Earthy Nature", ["#EFE6D7", "#B89B76", "#78816B", "#A96F55", "#493E32"], {
+        bloom: "#D2937A",
+        bloomLight: "#EFD9C4",
+        bloomDeep: "#A2664D",
+        leaf: "#7F8A6C",
+        leafLight: "#ADB596",
+        leafDeep: "#555E45",
+        berry: "#493E32",
+        line: "#B89B76",
+      }),
     ],
   },
   {
@@ -314,6 +388,10 @@ export function themeStyle(template: EventTemplate, p: Palette): CSSProperties {
     "--ev-font-body": FONT_STACK[template.style.font].body,
   };
   p.colors.forEach((color, i) => (vars[`--ev-c${i + 1}`] = color));
+  // Botanical watercolor roles: --bf-bloom, --bf-leaf-deep, --bf-line...
+  if (p.flora) {
+    for (const [role, color] of Object.entries(p.flora)) vars[`--bf-${role.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`] = color;
+  }
   for (const [size, value] of Object.entries(template.style.radius)) vars[`--radius-${size}`] = value;
   return vars as CSSProperties;
 }
