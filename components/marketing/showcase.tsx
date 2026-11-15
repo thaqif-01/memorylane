@@ -69,7 +69,14 @@ export function Showcase() {
             See Evermory <em className="italic text-blush">in action.</em>
           </h2>
 
-          <div role="tablist" aria-label="Screens" aria-orientation="vertical" onKeyDown={onKeyDown} className="mt-10 grid grid-cols-4 border-b border-champagne/30 lg:grid-cols-1 lg:border-b-0 lg:border-l">
+          {/* Phones: a pill-shaped segmented control. Desktop: stacked buttons, the chosen one filled and showing its description. */}
+          <div
+            role="tablist"
+            aria-label="Screens"
+            aria-orientation="vertical"
+            onKeyDown={onKeyDown}
+            className="mt-10 grid grid-cols-4 gap-1 rounded-full bg-wine/70 p-1 ring-1 ring-champagne/25 lg:grid-cols-1 lg:gap-3 lg:rounded-none lg:bg-transparent lg:p-0 lg:ring-0"
+          >
             {VIEWS.map((v, i) => {
               const selected = i === active;
               return (
@@ -85,12 +92,14 @@ export function Showcase() {
                   aria-controls="showcase-panel"
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(i)}
-                  className={`relative -mb-px min-h-12 border-b-2 px-1 text-center text-sm font-semibold transition-colors duration-300 lg:-ml-px lg:mb-0 lg:border-b-0 lg:border-l-2 lg:py-4 lg:pl-6 lg:text-left ${
-                    selected ? "border-champagne text-ivory" : "border-transparent text-ivory/65 hover:text-ivory"
+                  className={`min-h-11 rounded-full px-2 text-center text-sm font-semibold transition-all duration-300 lg:rounded-2xl lg:border lg:px-6 lg:py-4 lg:text-left ${
+                    selected
+                      ? "bg-ivory text-burgundy shadow-[0_6px_18px_-8px_rgb(0_0_0/0.5)] lg:border-ivory"
+                      : "text-ivory/75 hover:bg-ivory/10 hover:text-ivory lg:border-champagne/30"
                   }`}
                 >
-                  <span className="lg:font-serif lg:text-[1.45rem] lg:font-medium">{v.label}</span>
-                  {selected && <span className="mt-1 hidden text-[0.95rem] font-normal text-ivory/80 lg:block">{v.body}</span>}
+                  <span className="lg:font-serif lg:text-[1.4rem] lg:font-medium">{v.label}</span>
+                  {selected && <span className="mt-1 hidden text-[0.95rem] font-normal text-burgundy/75 lg:block">{v.body}</span>}
                 </button>
               );
             })}

@@ -67,7 +67,8 @@ export function TemplateGrid({ mode = "stack" }: { mode?: "tabs" | "stack" }) {
     const template = EVENT_TEMPLATES.find((t) => t.id === active)!;
     return (
       <div>
-        <div role="tablist" aria-label="Templates" className="flex gap-5 overflow-x-auto border-b border-line sm:gap-10">
+        {/* A segmented control: the chosen template is a filled burgundy pill. */}
+        <div role="tablist" aria-label="Templates" className="grid grid-cols-3 gap-1 rounded-full border border-line bg-cream p-1 sm:inline-grid">
           {EVENT_TEMPLATES.map((t) => {
             const selected = t.id === active;
             return (
@@ -79,12 +80,12 @@ export function TemplateGrid({ mode = "stack" }: { mode?: "tabs" | "stack" }) {
                 aria-selected={selected}
                 aria-controls="template-panel"
                 onClick={() => setActive(t.id)}
-                className={`-mb-px flex min-h-12 shrink-0 items-center gap-2.5 border-b-2 pb-1 font-serif text-[1.2rem] transition-colors sm:text-[1.6rem] ${
-                  selected ? "border-burgundy text-burgundy" : "border-transparent text-muted hover:text-ink"
+                className={`flex min-h-12 items-center justify-center gap-2.5 rounded-full px-3 font-serif text-[1.1rem] transition-all duration-300 sm:px-6 sm:text-[1.35rem] ${
+                  selected ? "bg-burgundy text-ivory shadow-[0_6px_16px_-8px_rgb(68_5_18/0.6)]" : "text-ink hover:bg-petal"
                 }`}
               >
                 {t.name}
-                <span className="hidden sm:inline">
+                <span className={`hidden rounded-full p-0.5 sm:inline-flex ${selected ? "bg-ivory/90" : ""}`}>
                   <PaletteSwatches palette={t.palettes.find((p) => p.id === palettes[t.id])!} size="sm" />
                 </span>
               </button>

@@ -252,10 +252,13 @@ function ReferenceUpload({
             <button
               type="button"
               onClick={() => onRemove(ref.id)}
-              className="absolute right-1 top-1 flex size-7 items-center justify-center rounded-full bg-wine/85 text-ivory hover:bg-wine"
+              className="group absolute right-0 top-0 flex size-11 items-start justify-end p-1"
               aria-label={`Remove ${ref.file.name}`}
             >
-              <X className="size-4" aria-hidden />
+              {/* A 44px tap area around the small visible circle. */}
+              <span className="flex size-7 items-center justify-center rounded-full bg-wine/85 text-ivory group-hover:bg-wine">
+                <X className="size-4" aria-hidden />
+              </span>
             </button>
           </li>
         ))}

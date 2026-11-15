@@ -80,6 +80,11 @@ function initialDetails(params: URLSearchParams): OrderDetails {
   };
 }
 
+/** Smooth scrolling, unless the visitor has asked their device to reduce motion. */
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
 function firstStepWithError(errors: OrderErrors): number {
   return STEP_FIELDS.findIndex((fields) => fields.some((f) => errors[f]));
 }
@@ -98,9 +103,11 @@ export function OrderForm() {
   const [receipt, setReceipt] = useState<OrderReceipt | null>(null);
   const [today] = useState(todayInMalaysia);
   const [startedAt] = useState(() => Date.now());
+  const [announcement, setAnnouncement] = useState("");
   const topRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const referencesRef = useRef(references);
+  const headingFocusPending = useRef(false);
 
   // Release image previews when leaving the page.
   useEffect(() => {
@@ -122,21 +129,40 @@ export function OrderForm() {
     });
   };
 
-  const goTo = (target: number) => {
+  /**
+   * Moves to a step. By default keyboard focus goes to the new step's heading,
+   * so screen readers announce it and Tab continues from there; when errors
+   * send the customer back, focus goes to the first problem field instead.
+   */
+  const goTo = (target: number, { focusHeading = true } = {}) => {
+    headingFocusPending.current = focusHeading;
     setStep(target);
     setFurthest((f) => Math.max(f, target));
     setSubmitError(null);
-    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: "start" }));
   };
 
+  // After a step change has rendered, focus its heading (see goTo).
+  useEffect(() => {
+    if (!headingFocusPending.current) return;
+    headingFocusPending.current = false;
+    formRef.current?.querySelector<HTMLElement>("[data-step-heading]")?.focus({ preventScroll: true });
+  }, [step]);
+
+  /** Tells screen readers how many fields need attention, then focuses the first one. */
   const focusFirstError = (found: OrderErrors) => {
     const fields = STEP_FIELDS.flat().filter((f) => found[f]);
+    const first = fields.length ? found[fields[0]] : "";
+    const count = fields.length;
+    // Cleared first so the same message is announced again on a repeat attempt.
+    setAnnouncement("");
     requestAnimationFrame(() => {
+      setAnnouncement(`${count} ${count === 1 ? "field needs" : "fields need"} attention. ${first ?? ""}`.trim());
       for (const field of fields) {
         const el = formRef.current?.querySelector<HTMLElement>(`#${field}, [name="${field}"]`);
         if (el) {
-          el.focus();
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.focus({ preventScroll: true });
+          el.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
           return;
         }
       }
@@ -217,7 +243,7 @@ export function OrderForm() {
     if (Object.keys(found).length) {
       setErrors(found);
       const target = firstStepWithError(found);
-      if (target !== step) goTo(target);
+      if (target !== step) goTo(target, { focusHeading: false });
       focusFirstError(found);
       return;
     }
@@ -241,7 +267,8 @@ export function OrderForm() {
       if (data?.fieldErrors && Object.keys(data.fieldErrors).length) {
         setErrors(data.fieldErrors);
         const target = firstStepWithError(data.fieldErrors);
-        if (target >= 0 && target !== step) goTo(target);
+        if (target >= 0 && target !== step) goTo(target, { focusHeading: false });
+        focusFirstError(data.fieldErrors);
       }
       setSubmitError(data?.error ?? "We couldn't send your booking request. Please try again.");
     } catch {
@@ -270,6 +297,11 @@ export function OrderForm() {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
         <form ref={formRef} onSubmit={submit} noValidate aria-label={ORDER_STEPS[step]} className="min-w-0">
+          {/* Read out by screen readers when a step has problems; invisible on screen. */}
+          <p aria-live="assertive" className="sr-only">
+            {announcement}
+          </p>
+
           {/* Spam trap: hidden from people, filled in by bots. */}
           <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
             <label htmlFor={FORM_KEYS.honeypot}>Leave this field empty</label>

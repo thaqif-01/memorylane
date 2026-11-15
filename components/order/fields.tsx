@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 // inline errors tied to their field with aria-describedby.
 
 export const inputClass =
-  "block h-12 w-full rounded-[3px] border border-line bg-card px-4 text-base text-ink placeholder:text-muted/70 focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/25 aria-[invalid=true]:border-danger";
+  "block h-12 w-full rounded-[3px] border border-line bg-card px-4 text-base text-ink placeholder:text-muted/70 focus:border-rosewood focus:outline-none focus:ring-[3px] focus:ring-rosewood/45 aria-[invalid=true]:border-danger";
 
 export const textareaClass = `${inputClass} h-auto min-h-28 py-3 leading-relaxed`;
 
@@ -168,7 +168,10 @@ export function CheckCard({
 export function StepHeading({ title, intro }: { title: string; intro?: string }) {
   return (
     <div>
-      <h2 className="font-serif text-[1.9rem] leading-tight text-burgundy sm:text-[2.2rem]">{title}</h2>
+      {/* Focused when the step opens (see goTo in order-form.tsx), so it is announced. */}
+      <h2 data-step-heading tabIndex={-1} className="font-serif text-[1.9rem] leading-tight text-burgundy outline-none sm:text-[2.2rem]">
+        {title}
+      </h2>
       {intro && <p className="mt-2 text-muted">{intro}</p>}
     </div>
   );
