@@ -24,7 +24,7 @@ export function isSupabaseConfigured(): boolean {
 
 /** Public address of the guest site, used for QR codes. */
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://guestbook.nyoptech.my").replace(/\/+$/, "");
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "https://evermory.nyoptech.my").replace(/\/+$/, "");
 }
 
 export class SupabaseNotConfiguredError extends Error {

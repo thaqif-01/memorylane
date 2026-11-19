@@ -240,7 +240,7 @@ hang off that row. **Adding a wedding means adding rows, not copying code.**
 | `NEXT_PUBLIC_SUPABASE_URL` | No |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`; legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` also works) | No |
 | `SUPABASE_SECRET_KEY` (`sb_secret_…`; legacy `SUPABASE_SERVICE_ROLE_KEY` also works) | **Yes**: server only |
-| `NEXT_PUBLIC_SITE_URL` (`https://guestbook.nyoptech.my`) | No |
+| `NEXT_PUBLIC_SITE_URL` (`https://evermory.nyoptech.my`) | No |
 
 ### Adding another wedding
 
