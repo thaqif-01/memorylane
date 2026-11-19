@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Bodoni_Moda, Cormorant_Garamond, Fraunces, Instrument_Sans, Jost, Pinyon_Script } from "next/font/google";
+import { BackgroundMusic } from "@/components/brand/background-music";
 import { BotanicalFilters } from "@/components/event/templates/botanical-filters";
 import "./globals.css";
 
@@ -80,12 +82,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
+      // The Grand Entrance marks <html> before React loads when the doors were
+      // already opened this session (components/brand/grand-entrance.tsx).
+      suppressHydrationWarning
       className={`${bodoni.variable} ${instrument.variable} ${pinyon.variable} ${cormorant.variable} ${jost.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {children}
         {/* Watercolor filters for the Botanical event template (colour-free, shared). */}
         <BotanicalFilters />
+        {/* Piano music started by the homepage doors; shown only on marketing pages.
+            It reads the URL, so it sits in Suspense to keep dynamic routes prerenderable. */}
+        <Suspense fallback={null}>
+          <BackgroundMusic />
+        </Suspense>
       </body>
     </html>
   );

@@ -393,6 +393,129 @@ dialog.bb-dialog::backdrop {
   }
 }
 
+/*
+ * Evermory Grand Entrance (components/brand/grand-entrance.tsx). The doors
+ * swing inward on their outer hinges; data-phase on the root drives it:
+ * closed -> opening -> fading -> removed.
+ */
+html[data-entered] .grand-entrance {
+  display: none;
+}
+html:has(.grand-entrance:is([data-phase="closed"], [data-phase="opening"])) {
+  overflow: hidden;
+}
+.grand-entrance {
+  transition: opacity var(--ge-fade, 500ms) ease;
+}
+/* The doors' own parent carries the perspective so they swing in depth. */
+.ge-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+}
+.grand-entrance[data-phase="fading"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.ge-velvet {
+  background-color: var(--color-oxblood);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 4px),
+    radial-gradient(130% 85% at 100% 42%, #66111f 0%, var(--color-oxblood) 42%, var(--color-wine) 100%);
+  box-shadow:
+    inset -1px 0 0 rgb(0 0 0 / 0.5),
+    inset 0 0 140px rgb(0 0 0 / 0.45);
+}
+.ge-door {
+  backface-visibility: hidden;
+  transition: transform var(--ge-open, 1600ms) cubic-bezier(0.62, 0, 0.24, 1);
+  will-change: transform;
+}
+.ge-door-left {
+  transform-origin: 0 50%;
+}
+.ge-door-right {
+  transform-origin: 100% 50%;
+}
+.ge-shade,
+.ge-light,
+.ge-seam-glow {
+  opacity: 0;
+}
+.ge-shade {
+  transition: opacity var(--ge-open, 1600ms) ease;
+}
+.ge-light {
+  transition: opacity 900ms ease 250ms;
+}
+.ge-seam-glow {
+  transition: opacity 260ms ease;
+}
+.ge-seam {
+  transition: opacity 500ms ease 200ms;
+}
+/* Background music button: three bars that move while music plays. */
+@keyframes music-bar {
+  0%,
+  100% {
+    height: 30%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+.music-bar.is-playing {
+  height: 60%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .music-bar.is-playing {
+    animation: music-bar 0.9s ease-in-out infinite;
+  }
+}
+
+/* A slow, faint halo behind the medallion. */
+@keyframes ge-halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ge-halo {
+    animation: ge-halo 5.5s ease-in-out infinite;
+  }
+}
+.grand-entrance:is([data-phase="opening"], [data-phase="fading"]) .ge-seam {
+  opacity: 0;
+}
+.ge-content {
+  transition:
+    opacity 420ms ease,
+    transform 520ms var(--ease-soft);
+}
+.grand-entrance:is([data-phase="opening"], [data-phase="fading"]) {
+  .ge-door-left {
+    transform: rotateY(84deg);
+  }
+  .ge-door-right {
+    transform: rotateY(-84deg);
+  }
+  .ge-shade,
+  .ge-light,
+  .ge-seam-glow {
+    opacity: 1;
+  }
+  .ge-content {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
 /* A text link with a champagne rule that extends on hover. */
 .link-sweep {
   background-image: linear-gradient(var(--color-champagne), var(--color-champagne));
