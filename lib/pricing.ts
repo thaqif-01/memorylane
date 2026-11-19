@@ -167,7 +167,7 @@ export interface PriceLine {
 
 export interface PriceBreakdown {
   packagePrice: number;
-  /** Paid add-ons with a fixed price (QR cards RM30, Custom Design RM49). */
+  /** Paid add-ons with a fixed price (QR cards RM30, Custom Design RM49, Digital Invitation RM49). */
   fixed: (PriceLine & { price: number })[];
   /** Benefits the package includes at no charge (QR cards, free Custom Design, free Digital Invitation). */
   included: PriceLine[];

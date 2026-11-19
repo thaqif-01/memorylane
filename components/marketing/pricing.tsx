@@ -23,7 +23,7 @@ export function Pricing() {
 
       <div data-reveal className="mx-auto mt-12 max-w-3xl text-center">
         <p className="text-ink">
-          Add-ons marked &ldquo;price available upon enquiry&rdquo; are quoted by our team after you send your booking request.{" "}
+          Physical QR Cards, Custom Design and a Digital Invitation can be added to any package.{" "}
           <Link href="/add-ons" className="font-semibold text-burgundy underline underline-offset-4">
             About the add-ons
           </Link>

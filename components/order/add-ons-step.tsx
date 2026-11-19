@@ -3,7 +3,7 @@
 import { Check, ImagePlus, Info, Loader2, Sparkles, X } from "lucide-react";
 import { useRef } from "react";
 import { QrCardPreview } from "@/components/marketing/add-on-visuals";
-import { addOnPriceLabel, availabilityFor, CUSTOM_DESIGN, DELIVERY_NOTE, ENQUIRY_LABEL, getAddOn, QR_CARDS } from "@/lib/add-ons";
+import { addOnPriceLabel, availabilityFor, CUSTOM_DESIGN, DELIVERY_NOTE, getAddOn, QR_CARDS } from "@/lib/add-ons";
 import { MAX_LENGTH, qrCardsWanted, REFERENCE_IMAGES } from "@/lib/orders/schema";
 import { getPackage, PACKAGES } from "@/lib/pricing";
 import type { StepProps } from "./customer-details-step";
@@ -40,7 +40,7 @@ export function AddOnsStep({
 
   return (
     <div className="space-y-12">
-      <StepHeading title="Add-ons" intro={`Make your ${pkg.name} event even more memorable. Prices on enquiry are confirmed by our team before anything is booked.`} />
+      <StepHeading title="Add-ons" intro={`Make your ${pkg.name} event even more memorable. Delivery of printed cards is confirmed separately by our team.`} />
 
       {/* Physical QR cards */}
       <section aria-labelledby="qr-title" className="space-y-4">
@@ -162,7 +162,7 @@ export function AddOnsStep({
           onChange={(on) => update({ invitationRsvp: on })}
           highlight={rsvpFree}
           title={rsvpFree ? "Yes, set up my free Digital Invitation" : `Add ${rsvp.name}`}
-          aside={rsvpFree ? "FREE" : ENQUIRY_LABEL}
+          aside={rsvpFree ? "FREE" : addOnPriceLabel("invitation-rsvp", pkg.id)}
           detail={rsvp.description}
         />
         {details.invitationRsvp && (

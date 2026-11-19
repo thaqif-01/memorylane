@@ -1,7 +1,8 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import Link from "next/link";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { DELIVERY_NOTE, getAddOn, QR_CARDS } from "@/lib/add-ons";
 import { MAX_PHOTOS_PER_SUBMISSION } from "@/lib/events/limits";
 import { PACKAGES, rm } from "@/lib/pricing";
@@ -23,7 +24,7 @@ interface Faq {
 
 const GROUPS: { title: string; items: Faq[] }[] = [
   {
-    title: "Getting started",
+    title: "Getting Started",
     items: [
       {
         q: "What is Evermory?",
@@ -54,7 +55,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "Packages & templates",
+    title: "Packages & Templates",
     items: [
       {
         q: "What is the difference between Essential, Memories and Signature?",
@@ -103,7 +104,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "Uploading & gallery",
+    title: "Uploading & Gallery",
     items: [
       {
         q: "Can guests upload photos and videos?",
@@ -132,7 +133,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "QR cards & delivery",
+    title: "QR Cards & Delivery",
     items: [
       {
         q: "Are physical QR cards provided?",
@@ -155,7 +156,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "Access & expiry",
+    title: "Access & Expiry",
     items: [
       {
         q: "How long can we access our event memories?",
@@ -181,14 +182,14 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "Additional services",
+    title: "Additional Services",
     items: [
       {
         q: "Do you provide digital invitations with RSVP?",
         a: (
           <p>
             Yes. Our Digital Invitation is a personalised invitation with calendar, contacts, countdown, navigation, song, effects, attendance, RSVP / Wish
-            and a guest list, and you can request your own design. It&apos;s included free with {signature.name} and available on enquiry with {essential.name} and {memories.name}.
+            and a guest list, and you can request your own design. It&apos;s {rm(getAddOn("invitation-rsvp").price ?? 0)} with {essential.name} or {memories.name}, and included free with {signature.name}.
           </p>
         ),
       },
@@ -203,7 +204,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     ],
   },
   {
-    title: "Booking & payment",
+    title: "Booking & Payment",
     items: [
       {
         q: "Does submitting an order request confirm my booking?",
@@ -213,8 +214,8 @@ const GROUPS: { title: string; items: Faq[] }[] = [
         q: "How will I know the final price?",
         a: (
           <p>
-            The order summary shows the fixed package and add-on prices. Enquiry-based services and any delivery fee are confirmed separately by our team. No payment
-            is taken on the website.
+            The order summary shows your package and add-on prices. Any delivery fee for printed QR cards is confirmed separately by our team. No payment is taken
+            on the website.
           </p>
         ),
       },
@@ -222,83 +223,180 @@ const GROUPS: { title: string; items: Faq[] }[] = [
   },
 ];
 
+function slug(text: string) {
+  return text.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
+}
+
+/** One question: a full-width button that opens its answer with a smooth height change. */
 function FaqItem({ item }: { item: Faq }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
-    <div className="border-b border-line">
-      <h4>
+    <div className={`rounded-2xl border transition-colors duration-300 ${open ? "border-champagne bg-card" : "border-line bg-cream hover:border-champagne"}`}>
+      <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={`${id}-answer`}
           id={`${id}-question`}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full items-start justify-between gap-6 py-5 text-left font-serif text-[1.2rem] leading-snug text-burgundy sm:text-[1.3rem]"
+          className="flex min-h-16 w-full items-center justify-between gap-5 rounded-2xl px-5 py-4 text-left text-[1.06rem] font-semibold leading-snug text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy sm:px-6 sm:text-[1.12rem]"
         >
           {item.q}
-          <span aria-hidden className="relative mt-2 size-3.5 shrink-0">
-            <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-burgundy" />
-            <span className={`absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-burgundy transition-transform duration-300 ${open ? "scale-y-0" : ""}`} />
+          <span
+            aria-hidden
+            className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 ${open ? "border-burgundy bg-burgundy text-ivory" : "border-burgundy/30 text-burgundy"}`}
+          >
+            <span className="absolute h-[1.5px] w-3.5 rounded-full bg-current" />
+            <span className={`absolute h-3.5 w-[1.5px] rounded-full bg-current transition-transform duration-300 ${open ? "scale-y-0" : ""}`} />
           </span>
         </button>
-      </h4>
+      </h3>
       <div
         id={`${id}-answer`}
         role="region"
         aria-labelledby={`${id}-question`}
-        className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+        className={`grid transition-[grid-template-rows] duration-400 ease-[var(--ease-soft)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
       >
         <div className="overflow-hidden" inert={!open}>
-          <div className="max-w-2xl pb-6 leading-relaxed text-ink [&_a]:font-semibold [&_a]:text-burgundy [&_a]:underline [&_a]:underline-offset-4">{item.a}</div>
+          <div className="max-w-2xl px-5 pb-6 text-[1.03rem] leading-[1.7] text-ink/90 sm:px-6 [&_a]:font-semibold [&_a]:text-burgundy [&_a]:underline [&_a]:underline-offset-4 [&_dt]:text-burgundy">
+            {item.a}
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-export function Faq() {
+/** Lights the category the reader is looking at: the last one whose heading has passed a third of the way down the screen. */
+function useActiveGroup(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [ids]);
+  return active;
+}
+
+const GROUP_IDS = GROUPS.map((g) => `faq-${slug(g.title)}`);
+
+function ContactCard({ className = "" }: { className?: string }) {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="scroll-mt-16 bg-cream">
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-8 lg:grid-cols-[17rem_1fr] lg:gap-20 lg:py-28">
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 id="faq-title" className="font-serif text-[2.3rem] leading-[1.06] sm:text-[3rem]">
-            Questions, answered
-          </h2>
-          <p className="mt-4 text-muted">
-            Something else? Email{" "}
+    <div className={`rounded-[1.6rem] bg-burgundy p-7 text-ivory sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-9 ${className}`}>
+      <div>
+      <p className="font-serif text-[1.6rem] leading-tight">
+        Still have <em className="font-normal italic text-champagne">questions?</em>
+      </p>
+      <p className="mt-2 text-[1rem] leading-relaxed text-ivory/85">Send us an email and we&apos;ll be happy to help.</p>
+      </div>
+      <a
+        href={`mailto:${SITE.contact.email}`}
+        className="mt-5 inline-flex min-h-12 shrink-0 items-center gap-2.5 rounded-[3px] bg-ivory px-5 sm:mt-0 font-semibold text-burgundy transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-cream"
+      >
+        <Mail className="size-4" strokeWidth={1.75} aria-hidden />
+        {SITE.contact.email}
+      </a>
+    </div>
+  );
+}
+
+/**
+ * The FAQ page: a sticky column with the heading, the categories and the
+ * contact card, beside the questions grouped by category. On phones the
+ * categories become a row of chips above the questions.
+ */
+export function FaqPage() {
+  const active = useActiveGroup(GROUP_IDS);
+  const total = GROUPS.reduce((n, g) => n + g.items.length, 0);
+
+  return (
+    <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[19rem_1fr] lg:gap-16 lg:pb-32 lg:pt-20">
+      <aside className="lg:sticky lg:top-28 lg:self-start">
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-burgundy/25 bg-cream px-4 py-1.5 text-[0.85rem] font-bold uppercase tracking-[0.18em] text-burgundy">
+          <span aria-hidden className="size-1.5 rounded-full bg-rosewood" />
+          FAQ
+        </p>
+        <h1 className="mt-5 font-serif text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-[3.4rem]">
+          Questions, <em className="block font-normal italic text-rosewood">answered.</em>
+        </h1>
+        <p className="mt-4 text-[1.08rem] leading-relaxed text-muted">Everything you need to know before creating your Evermory experience.</p>
+
+        <nav aria-label="FAQ categories" className="mt-7">
+          <p className="mb-3 text-[0.95rem] font-semibold text-ink">
+            {GROUPS.length} topics · {total} questions
+          </p>
+          <ul className="flex flex-wrap gap-2 lg:block lg:space-y-1">
+            {GROUPS.map((g, i) => {
+              const id = GROUP_IDS[i];
+              const on = active === id;
+              return (
+                <li key={g.title}>
+                  <a
+                    href={`#${id}`}
+                    aria-current={on ? "true" : undefined}
+                    className={`flex min-h-11 items-center gap-3 rounded-full border px-4 text-[0.95rem] transition-colors duration-300 lg:min-h-10 lg:rounded-xl lg:border-transparent lg:px-3 ${
+                      on ? "border-burgundy bg-burgundy text-ivory lg:bg-burgundy" : "border-line bg-cream text-ink hover:border-burgundy/40 lg:bg-transparent lg:hover:bg-cream"
+                    }`}
+                  >
+                    <span className={`hidden font-serif text-[0.95rem] italic tabular-nums lg:inline ${on ? "text-champagne" : "text-rosewood"}`}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-medium">{g.title}</span>
+                    <span className={`ml-auto hidden text-[0.85rem] tabular-nums lg:inline ${on ? "text-ivory/75" : "text-muted"}`}>{g.items.length}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <p className="mt-8 flex items-start gap-2.5 border-t border-line pt-6 text-[0.98rem] leading-relaxed text-muted">
+          <Mail className="mt-1 size-4 shrink-0 text-rosewood" strokeWidth={1.75} aria-hidden />
+          <span>
+            Can&apos;t find your answer? Email{" "}
             <a href={`mailto:${SITE.contact.email}`} className="font-semibold text-burgundy underline underline-offset-4">
               {SITE.contact.email}
             </a>
-            .
-          </p>
-          <nav aria-label="Question topics" className="mt-8 hidden lg:block">
-            <ul className="space-y-1.5 border-l border-line">
-              {GROUPS.map((g) => (
-                <li key={g.title}>
-                  <a href={`#faq-${slug(g.title)}`} className="-ml-px block border-l border-transparent py-1 pl-4 text-ink hover:border-burgundy hover:text-burgundy">
-                    {g.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-        <div className="space-y-12">
-          {GROUPS.map((group) => (
-            <div key={group.title} id={`faq-${slug(group.title)}`} className="scroll-mt-24">
-              <h3 className="border-b border-burgundy/30 pb-3 text-sm font-semibold text-rosewood">{group.title}</h3>
+          </span>
+        </p>
+      </aside>
+
+      <div className="space-y-14">
+        {GROUPS.map((group, i) => (
+          <section key={group.title} id={GROUP_IDS[i]} aria-labelledby={`${GROUP_IDS[i]}-title`} className="scroll-mt-28">
+            <div className="mb-5 flex items-baseline gap-4 border-b border-line pb-4">
+              <span className="font-serif text-[1.3rem] italic tabular-nums text-rosewood">{String(i + 1).padStart(2, "0")}</span>
+              <h2 id={`${GROUP_IDS[i]}-title`} className="font-serif text-[1.85rem] leading-tight sm:text-[2.1rem]">
+                {group.title}
+              </h2>
+            </div>
+            <div className="space-y-3">
               {group.items.map((item) => (
                 <FaqItem key={item.q} item={item} />
               ))}
             </div>
-          ))}
-        </div>
+          </section>
+        ))}
+        <ContactCard />
       </div>
-    </section>
+    </div>
   );
-}
-
-function slug(text: string) {
-  return text.toLowerCase().replace(/[^a-z]+/g, "-").replace(/-$/, "");
 }

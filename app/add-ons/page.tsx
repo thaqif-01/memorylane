@@ -6,7 +6,7 @@ import { AddOnsSection } from "@/components/marketing/add-ons";
 export const metadata: Metadata = {
   title: "Add-ons",
   description:
-    "Physical QR Cards (RM30, included with Memories and Signature), Custom Design (RM49, included with Signature) and Digital Invitation with RSVP / Wish (on enquiry, included with Signature).",
+    "Physical QR Cards (RM30, included with Memories and Signature), Custom Design (RM49, included with Signature) and Digital Invitation with RSVP / Wish (RM49, included with Signature).",
 };
 
 export default function AddOnsPage() {

@@ -23,6 +23,6 @@ export const NAV_LINKS = [
   { href: "/#templates", label: "Templates" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/add-ons", label: "Add-ons" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/faq", label: "FAQ" },
   { href: "/demo", label: "Demo" },
 ];

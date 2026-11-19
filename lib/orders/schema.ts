@@ -47,7 +47,7 @@ export interface OrderDetails {
   designNotes: string;
   /** Essential only: add 100 physical A7 QR cards (RM30). Memories and Signature include them. */
   qrCards: boolean;
-  /** On enquiry with Essential and Memories, free with Signature. */
+  /** RM49 with Essential and Memories, free with Signature. */
   invitationRsvp: boolean;
   rsvpNotes: string;
   // Step 5: review

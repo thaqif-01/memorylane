@@ -18,11 +18,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useState, type ComponentType } from "react";
+import { useRef, useState, type ComponentType } from "react";
 import { ADD_ONS, availabilityFor, DELIVERY_NOTE, getAddOn, INVITATION_FEATURES, type AddOn, type AddOnId, type InvitationFeatureId } from "@/lib/add-ons";
 import { calculateTotal, getPackage, hasPhysicalCards, PACKAGES, rm, type AddOnChoices, type PackageId } from "@/lib/pricing";
 import { CustomDesignPreview, QrCardsPreview } from "./add-on-previews";
-import { InvitationDemo } from "./invitation-demo";
+import { InvitationDemo, type InvitationDemoHandle } from "./invitation-demo";
 
 // "Make Your Memories Even More Special": the three add-ons as a catalogue of
 // wide horizontal sections, each in its own soft colour. Text and features on
@@ -41,13 +41,14 @@ interface SectionStyle {
   text: string;
   /** Secondary text on the section background (at least 4.5:1). */
   soft: string;
-  Preview: ComponentType;
+  /** The sample visual. The Digital Invitation uses its interactive demo instead. */
+  Preview?: ComponentType;
 }
 
 const SECTION_STYLES: Record<AddOnId, SectionStyle> = {
   "qr-cards": { label: "For your tables", bg: "#E8EDE5", panel: "#DCE4D5", accent: "#A8B69C", text: "#3D493B", soft: "#4A5948", Preview: QrCardsPreview },
   "custom-design": { label: "Made for your event", bg: "#F3E5E3", panel: "#EBD5D2", accent: "#D6A8A9", text: "#56343C", soft: "#66434B", Preview: CustomDesignPreview },
-  "invitation-rsvp": { label: "Before the big day", bg: "#F0ECF6", panel: "#E4DCEE", accent: "#C5B6D8", text: "#463A57", soft: "#554A66", Preview: InvitationDemo },
+  "invitation-rsvp": { label: "Before the big day", bg: "#F0ECF6", panel: "#E4DCEE", accent: "#C5B6D8", text: "#463A57", soft: "#554A66" },
 };
 
 const FEATURE_ICONS: Record<InvitationFeatureId, LucideIcon> = {
@@ -85,24 +86,37 @@ function FeatureList({ addOn, s }: { addOn: AddOn; s: SectionStyle }) {
   );
 }
 
-function InvitationFeatures({ s }: { s: SectionStyle }) {
+/** The nine features. Each one shows itself on the demo phone when tapped. */
+function InvitationFeatures({ s, current, onShow }: { s: SectionStyle; current: InvitationFeatureId | null; onShow: (id: InvitationFeatureId) => void }) {
   return (
     <ol className="grid grid-cols-1 gap-2.5 min-[30rem]:grid-cols-2 xl:grid-cols-3">
       {INVITATION_FEATURES.map((f) => {
         const Icon = FEATURE_ICONS[f.id];
+        const on = current === f.id;
         return (
-          <li key={f.id} className="flex gap-3 rounded-xl bg-white/60 p-3.5">
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full" style={{ background: s.panel, color: s.text }}>
-              <Icon className="size-[1.1rem]" strokeWidth={1.75} aria-hidden />
-            </span>
-            <span>
-              <span className="block text-[1rem] font-semibold leading-tight" style={{ color: s.text }}>
-                {f.label}
+          <li key={f.id}>
+            <button
+              type="button"
+              onClick={() => onShow(f.id)}
+              aria-pressed={on}
+              className="flex h-full w-full gap-3 rounded-xl p-3.5 text-left transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2"
+              style={{ background: on ? "#FFFFFF" : "rgb(255 255 255 / 0.6)", boxShadow: on ? `inset 0 0 0 1.5px ${s.text}` : undefined, outlineColor: s.text }}
+            >
+              <span
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-300"
+                style={on ? { background: s.text, color: "#FFFFFF" } : { background: s.panel, color: s.text }}
+              >
+                <Icon className="size-[1.1rem]" strokeWidth={1.75} aria-hidden />
               </span>
-              <span className="mt-1 block text-[0.88rem] leading-snug" style={{ color: s.soft }}>
-                {f.text}
+              <span>
+                <span className="block text-[1rem] font-semibold leading-tight" style={{ color: s.text }}>
+                  {f.label}
+                </span>
+                <span className="mt-1 block text-[0.88rem] leading-snug" style={{ color: s.soft }}>
+                  {f.text}
+                </span>
               </span>
-            </span>
+            </button>
           </li>
         );
       })}
@@ -129,6 +143,12 @@ function AddOnSection({
   const enquiry = addOn.price === null;
   const active = selected && !included;
   const invitation = addOn.id === "invitation-rsvp";
+  const demo = useRef<InvitationDemoHandle>(null);
+  const [feature, setFeature] = useState<InvitationFeatureId | null>(null);
+  const showFeature = (id: InvitationFeatureId) => {
+    setFeature(id);
+    demo.current?.show(id);
+  };
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const SubHeading = headingLevel === 2 ? "h3" : "h4";
   const titleId = `addon-${addOn.id}-title`;
@@ -158,11 +178,11 @@ function AddOnSection({
         <div className="px-4 pt-7 sm:px-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:py-8 lg:pl-2 lg:pr-8">
           {invitation ? (
             <div className="flex h-full items-center justify-center rounded-[1.4rem] px-3 py-8 sm:px-8" style={{ background: s.panel }}>
-              <s.Preview />
+              <InvitationDemo ref={demo} />
             </div>
           ) : (
             <div className="h-[19rem] overflow-hidden rounded-[1.4rem] sm:h-[25rem] lg:h-full lg:min-h-[25rem]" style={{ background: s.panel }}>
-              <s.Preview />
+              {s.Preview && <s.Preview />}
             </div>
           )}
         </div>
@@ -172,7 +192,12 @@ function AddOnSection({
           <SubHeading className="mb-4 text-[0.82rem] font-semibold uppercase tracking-[0.14em]" style={{ color: s.soft }}>
             {invitation ? "Interactive features" : "What's included"}
           </SubHeading>
-          {invitation ? <InvitationFeatures s={s} /> : <FeatureList addOn={addOn} s={s} />}
+          {invitation && (
+            <p className="-mt-2 mb-4 text-[0.95rem]" style={{ color: s.soft }}>
+              Tap a feature to see it on the sample invitation.
+            </p>
+          )}
+          {invitation ? <InvitationFeatures s={s} current={feature} onShow={showFeature} /> : <FeatureList addOn={addOn} s={s} />}
 
           {addOn.ownDesign && (
             <div className="mt-5 flex gap-3.5 rounded-xl border border-dashed p-4" style={{ borderColor: s.text, background: "rgb(255 255 255 / 0.45)" }}>
@@ -281,11 +306,14 @@ export function AddOnsSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   return (
     <div id="add-ons" className="scroll-mt-24">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-[0.8rem] font-semibold uppercase tracking-[0.24em] text-rosewood">Add-ons</p>
-        <Heading className="mt-4 font-serif text-[2.4rem] leading-[1.05] sm:text-[3.4rem]">
-          Make Your Memories <em className="italic text-rosewood">Even More Special</em>
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-burgundy/25 bg-cream px-4 py-1.5 text-[0.85rem] font-bold uppercase tracking-[0.18em] text-burgundy">
+          <span aria-hidden className="size-1.5 rounded-full bg-rosewood" />
+          Add-ons
+        </p>
+        <Heading className="mt-5 font-serif text-[2.7rem] leading-[1.02] tracking-[-0.01em] sm:text-[3.6rem]">
+          Make It <em className="font-normal italic text-rosewood">Yours.</em>
         </Heading>
-        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-muted">Add thoughtful details to create a more personal event experience.</p>
+        <p className="mx-auto mt-4 max-w-xl text-[1.12rem] leading-relaxed text-muted">Thoughtful extras for a more personal event experience.</p>
       </div>
 
       <fieldset className="mx-auto mt-10 w-full max-w-md">
@@ -320,7 +348,7 @@ export function AddOnsSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
       </ul>
 
       <div className="mx-auto mt-16 max-w-2xl border-t border-line pt-12 text-center">
-        <SubHeading className="font-serif text-[2rem] leading-tight sm:text-[2.4rem]">Ready to make it yours?</SubHeading>
+        <SubHeading className="font-serif text-[2rem] leading-tight sm:text-[2.4rem]">Ready to book?</SubHeading>
         <p className="mx-auto mt-3 max-w-lg text-muted">Choose the extras you love and continue to create your Evermory booking request.</p>
 
         <div aria-live="polite" className="mx-auto mt-6 max-w-lg text-[1rem] text-ink">

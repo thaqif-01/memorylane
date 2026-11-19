@@ -196,6 +196,241 @@ dialog.bb-dialog::backdrop {
   }
 }
 
+/*
+ * Brand motion. Slow, small and looping only on decoration: nothing here
+ * hides content, and every loop is switched off for reduced motion.
+ *   .line-reveal   heading lines rise out of a mask (wrap each line in one)
+ *   .float-soft    phones and cards drift a few pixels up and down
+ *   .twinkle       sparkles fade and scale
+ *   .sway          flowers, leaves and balloons rock from their base
+ *   .bob           balloons, bubbles and confetti rise and settle
+ *   .flicker       candle flames
+ *   .draw-stroke   an SVG flourish draws itself once (needs pathLength="1")
+ * Delays and durations come from --d and --t.
+ */
+@keyframes line-reveal {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(0.9, 1.08);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.06, 0.94);
+    opacity: 0.95;
+  }
+}
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.line-reveal {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-reveal > span {
+  display: block;
+}
+.sway,
+.flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.draw-stroke {
+  stroke-dasharray: 1;
+}
+/*
+ * Occasion scenes (components/marketing/occasion-scenes.tsx): a painted
+ * scene drifts very slowly while small lights, petals, confetti, leaves and
+ * stage beams move over it. All of it stops for reduced motion.
+ */
+@keyframes scene-drift {
+  from {
+    transform: scale(1.01) translate(0, 0);
+  }
+  to {
+    transform: scale(1.07) translate(-1.2%, -1%);
+  }
+}
+@keyframes scene-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--o, 0.9);
+  }
+  85% {
+    opacity: var(--o, 0.9);
+  }
+  to {
+    transform: translate3d(var(--drift, 20px), var(--fall, 340px), 0) rotate(var(--spin, 220deg));
+    opacity: 0;
+  }
+}
+@keyframes scene-rise {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--o, 0.7);
+  }
+  80% {
+    opacity: var(--o, 0.7);
+  }
+  to {
+    transform: translate3d(var(--drift, 8px), calc(var(--rise, 120px) * -1), 0);
+    opacity: 0;
+  }
+}
+@keyframes scene-beam {
+  0%,
+  100% {
+    transform: rotate(calc(var(--a, 0deg) - var(--swing, 7deg)));
+  }
+  50% {
+    transform: rotate(calc(var(--a, 0deg) + var(--swing, 7deg)));
+  }
+}
+@keyframes scene-glow {
+  0%,
+  100% {
+    opacity: var(--lo, 0.35);
+  }
+  50% {
+    opacity: var(--hi, 0.8);
+  }
+}
+@keyframes scene-shift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(var(--shift, 6%));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-drift {
+    animation: scene-drift 26s ease-in-out infinite alternate;
+  }
+  .scene-fall {
+    animation: scene-fall var(--t, 10s) linear var(--d, 0s) infinite both;
+  }
+  .scene-rise {
+    animation: scene-rise var(--t, 9s) ease-in-out var(--d, 0s) infinite both;
+  }
+  .scene-beam {
+    animation: scene-beam var(--t, 9s) ease-in-out var(--d, 0s) infinite;
+  }
+  .scene-glow {
+    animation: scene-glow var(--t, 5s) ease-in-out var(--d, 0s) infinite;
+  }
+  .scene-shift {
+    animation: scene-shift var(--t, 14s) ease-in-out var(--d, 0s) infinite;
+  }
+}
+
+/* A text link with a champagne rule that extends on hover. */
+.link-sweep {
+  background-image: linear-gradient(var(--color-champagne), var(--color-champagne));
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - 9px);
+  background-size: 38% 1.5px;
+  transition: background-size 450ms var(--ease-soft);
+}
+.link-sweep:hover,
+.link-sweep:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line-reveal > span {
+    animation: line-reveal 750ms var(--ease-soft) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .float-soft {
+    animation: float-soft var(--t, 7s) ease-in-out var(--d, 0s) infinite;
+  }
+  .twinkle {
+    animation: twinkle var(--t, 3.6s) ease-in-out var(--d, 0s) infinite;
+  }
+  .sway {
+    animation: sway var(--t, 6s) ease-in-out var(--d, 0s) infinite;
+  }
+  .bob {
+    animation: bob var(--t, 5s) ease-in-out var(--d, 0s) infinite;
+  }
+  .flicker {
+    animation: flicker var(--t, 1.6s) ease-in-out var(--d, 0s) infinite;
+  }
+  .draw-stroke {
+    animation: draw-stroke 1400ms var(--ease-soft) var(--d, 0ms) both;
+  }
+}
+
 /* The Digital Invitation sample's falling petals (components/marketing/invitation-demo.tsx). */
 @keyframes petal-fall {
   from {

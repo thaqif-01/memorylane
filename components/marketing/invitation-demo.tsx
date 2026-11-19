@@ -19,7 +19,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type Ref } from "react";
+import type { InvitationFeatureId } from "@/lib/add-ons";
 import { getSampleEvent } from "@/lib/event-design";
 
 // An interactive sample of the Digital Invitation add-on: a traditional
@@ -258,7 +259,7 @@ function useMelody() {
     ctx.current?.close();
   }, []);
 
-  return { playing, toggle: () => (playing ? stop() : play()) };
+  return { playing, toggle: () => (playing ? stop() : play()), start: () => !playing && play() };
 }
 
 function icsFile() {
@@ -341,7 +342,7 @@ function HomeScreen({ onNote }: { onNote: (text: string) => void }) {
       </div>
 
       {/* Contacts */}
-      <div className="px-6 pt-8">
+      <div data-contacts className="scroll-mt-20 px-6 pt-8">
         <SectionTitle>Contacts</SectionTitle>
         <ul className="mt-3 space-y-2">
           {[`${FIRST}'s family`, `${SECOND}'s family`].map((who) => (
@@ -645,7 +646,24 @@ function GuestsScreen({ replies }: { replies: Reply[] }) {
 
 // --- The phone -------------------------------------------------------------------
 
-export function InvitationDemo() {
+/** Lets the feature list beside the phone show a feature on it. */
+export interface InvitationDemoHandle {
+  show: (feature: InvitationFeatureId) => void;
+}
+
+const FEATURE_SCREEN: Record<InvitationFeatureId, Screen> = {
+  calendar: "calendar",
+  countdown: "calendar",
+  contacts: "home",
+  navigation: "navigation",
+  song: "home",
+  effects: "home",
+  attendance: "rsvp",
+  "rsvp-wish": "rsvp",
+  "guest-list": "guests",
+};
+
+export function InvitationDemo({ ref }: { ref?: Ref<InvitationDemoHandle> }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [effects, setEffects] = useState(true);
   const [replies, setReplies] = useState<Reply[]>(SAMPLE_REPLIES);
@@ -664,10 +682,26 @@ export function InvitationDemo() {
     scroller.current?.scrollTo({ top: 0 });
   };
 
+  const figure = useRef<HTMLElement>(null);
+  useImperativeHandle(ref, () => ({
+    show(feature) {
+      go(FEATURE_SCREEN[feature]);
+      if (feature === "effects") setEffects(true);
+      if (feature === "song") song.start();
+      if (feature === "contacts") requestAnimationFrame(() => {
+          const el = scroller.current?.querySelector<HTMLElement>("[data-contacts]");
+          if (el) scroller.current?.scrollTo({ top: el.offsetTop - 70, behavior: "smooth" });
+        });
+      // Bring the phone back into view when it has scrolled out (phones and tablets, where the list sits below it).
+      const box = figure.current?.getBoundingClientRect();
+      if (box && (box.bottom < 120 || box.top > window.innerHeight - 120)) figure.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+    },
+  }));
+
   const control = "inline-flex size-10 items-center justify-center rounded-full border bg-white/90 shadow-sm backdrop-blur transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
 
   return (
-    <figure className="mx-auto w-full max-w-[22.5rem]">
+    <figure ref={figure} className="mx-auto w-full max-w-[22.5rem]">
       <div className="rounded-[2.9rem] bg-[#221c2a] p-[9px] shadow-[0_2px_4px_rgb(0_0_0/0.2),0_40px_70px_-34px_rgb(52_40_70/0.75)]">
         <section aria-label="Interactive sample of a Digital Invitation" className="relative h-[44rem] overflow-hidden rounded-[2.35rem]" style={paper}>
           {/* Notch */}

@@ -144,8 +144,7 @@ function rsvpSection({ details: d, pkg }: OrderEmailInput): Section {
   return {
     title: "Digital Invitation",
     rows: [
-      row("Status", free ? `Included free with ${pkg.name}` : "Paid add-on"),
-      ...(free ? [] : [row("Price", "Enquiry required")]),
+      row("Status", free ? `Included free with ${pkg.name}` : `Paid add-on, ${rm(getAddOn("invitation-rsvp").price ?? 0)}`),
       row("Invitation and RSVP / Wish requirements", d.rsvpNotes || "—"),
     ],
   };
@@ -331,7 +330,8 @@ function addOnRows(input: OrderEmailInput): Row[] {
   }
   if (d.invitationRsvp) {
     const free = availabilityFor("invitation-rsvp", pkg.id) === "included";
-    rows.push(row("Digital Invitation", free ? "Included free" : "Requested (price and details to be confirmed by our team)"));
+    const fixed = price.fixed.find((f) => f.id === "invitation-rsvp");
+    rows.push(row("Digital Invitation", free || !fixed ? "Included free" : rm(fixed.price)));
   }
   return rows.length ? rows : [row("Add-ons", "None selected")];
 }
