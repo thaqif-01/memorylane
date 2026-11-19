@@ -21,8 +21,31 @@ export interface Palette {
   name: string;
   /** The five approved colours, in the order they were specified. */
   colors: [string, string, string, string, string];
-  /** Botanical only: colours for the watercolor flowers and foliage. */
+  /** Botanical only: colours for the small painted details (border sprig, divider, monogram). */
   flora?: Flora;
+  /** Botanical only: the watercolor arrangements recoloured for this palette. */
+  florals?: Record<FloralPiece, string>;
+}
+
+/**
+ * The three watercolor arrangements cut from the Botanical illustration
+ * (assets/botanical/floral-frame-source.webp), with their pixel sizes so
+ * layouts reserve the right shape. Rebuild with
+ * `node scripts/build-botanical-florals.mjs`.
+ */
+export const FLORAL_PIECES = {
+  /** The large top-left cluster: roses, hydrangea and trailing foliage. */
+  cluster: { width: 770, height: 1033 },
+  /** The small top-right spray: a rose, wax flowers and leaves. */
+  spray: { width: 332, height: 389 },
+  /** The bottom-right posy: one rose with hydrangea and a long sprig. */
+  posy: { width: 761, height: 783 },
+} as const;
+export type FloralPiece = keyof typeof FLORAL_PIECES;
+
+/** Image paths for one palette's arrangements, e.g. /images/botanical/sage-garden/cluster.webp. */
+function floralSet(slug: string): Record<FloralPiece, string> {
+  return { cluster: `/images/botanical/${slug}/cluster.webp`, spray: `/images/botanical/${slug}/spray.webp`, posy: `/images/botanical/${slug}/posy.webp` };
 }
 
 /**
@@ -68,12 +91,17 @@ export interface EventTemplate {
   palettes: [Palette, Palette, Palette, Palette, Palette];
 }
 
-const palette = (templateId: TemplateId, name: string, colors: Palette["colors"], flora?: Flora): Palette => ({
-  id: `${templateId}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-  name,
-  colors,
-  flora,
-});
+const palette = (templateId: TemplateId, name: string, colors: Palette["colors"], flora?: Flora): Palette => {
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return {
+    id: `${templateId}-${slug}`,
+    name,
+    colors,
+    flora,
+    // Every Botanical palette has its own recoloured watercolor set.
+    florals: templateId === "botanical" ? floralSet(slug) : undefined,
+  };
+};
 
 export const EVENT_TEMPLATES: [EventTemplate, EventTemplate, EventTemplate] = [
   {
@@ -133,16 +161,18 @@ export const EVENT_TEMPLATES: [EventTemplate, EventTemplate, EventTemplate] = [
         berry: "#463A57",
         line: "#B4A6CA",
       }),
-      // Warm beige, terracotta and olive.
-      palette("botanical", "Earthy Nature", ["#EFE6D7", "#B89B76", "#78816B", "#A96F55", "#493E32"], {
-        bloom: "#D2937A",
-        bloomLight: "#EFD9C4",
-        bloomDeep: "#A2664D",
-        leaf: "#7F8A6C",
-        leafLight: "#ADB596",
-        leafDeep: "#555E45",
-        berry: "#493E32",
-        line: "#B89B76",
+      // Pure white, warm ivory, champagne, soft sage and deep olive: white
+      // garden roses with champagne hearts and eucalyptus. The small painted
+      // details use champagne and sage, never white, so they show on white.
+      palette("botanical", "White Garden", ["#FFFFFF", "#F5F1E9", "#D8C7AE", "#A8B69C", "#3D493B"], {
+        bloom: "#E6DCCB",
+        bloomLight: "#F7F2E9",
+        bloomDeep: "#BFA987",
+        leaf: "#8FA08A",
+        leafLight: "#BCC8B6",
+        leafDeep: "#56664F",
+        berry: "#3D493B",
+        line: "#CDBB9C",
       }),
     ],
   },
@@ -199,14 +229,25 @@ export function getEventTemplate(id: unknown): EventTemplate | null {
 }
 
 /** A palette that belongs to the given template, or null. */
+/** Retired palette ids and the palette that replaced them, so saved events and old links keep working. */
+const REPLACED_PALETTES: Record<string, string> = {
+  "botanical-earthy-nature": "botanical-white-garden",
+};
+
+function currentPaletteId(paletteId: unknown): unknown {
+  return typeof paletteId === "string" ? (REPLACED_PALETTES[paletteId] ?? paletteId) : paletteId;
+}
+
 export function getPalette(templateId: unknown, paletteId: unknown): Palette | null {
-  return getEventTemplate(templateId)?.palettes.find((p) => p.id === paletteId) ?? null;
+  const id = currentPaletteId(paletteId);
+  return getEventTemplate(templateId)?.palettes.find((p) => p.id === id) ?? null;
 }
 
 /** Always returns a valid pair, falling back to the template's first palette or the default design. */
 export function resolveDesign(templateId?: unknown, paletteId?: unknown): { template: EventTemplate; palette: Palette } {
   const template = getEventTemplate(templateId) ?? getEventTemplate(DEFAULT_DESIGN.templateId)!;
-  const found = template.palettes.find((p) => p.id === paletteId);
+  const id = currentPaletteId(paletteId);
+  const found = template.palettes.find((p) => p.id === id);
   return { template, palette: found ?? template.palettes[0] };
 }
 
@@ -391,6 +432,10 @@ export function themeStyle(template: EventTemplate, p: Palette): CSSProperties {
   // Botanical watercolor roles: --bf-bloom, --bf-leaf-deep, --bf-line...
   if (p.flora) {
     for (const [role, color] of Object.entries(p.flora)) vars[`--bf-${role.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`] = color;
+  }
+  // Botanical watercolor arrangements: --bf-art-cluster, --bf-art-spray, --bf-art-posy.
+  if (p.florals) {
+    for (const [piece, src] of Object.entries(p.florals)) vars[`--bf-art-${piece}`] = `url("${src}")`;
   }
   for (const [size, value] of Object.entries(template.style.radius)) vars[`--radius-${size}`] = value;
   return vars as CSSProperties;

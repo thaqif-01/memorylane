@@ -2,7 +2,17 @@
 
 import { Check } from "lucide-react";
 import { useId } from "react";
+import { preload } from "react-dom";
 import type { EventTemplate, Palette } from "@/lib/event-design";
+
+/**
+ * Starts loading every palette's watercolor florals the moment someone shows
+ * interest in the picker (hover, touch or keyboard focus), so a palette switch
+ * swaps the flowers immediately instead of waiting for the download.
+ */
+function warmFlorals(template: EventTemplate) {
+  for (const p of template.palettes) for (const src of Object.values(p.florals ?? {})) preload(src, { as: "image", fetchPriority: "low" });
+}
 
 /** The five colors of a palette as a row of swatches. */
 export function PaletteSwatches({ palette, className = "", size = "md" }: { palette: Palette; className?: string; size?: "sm" | "md" }) {
@@ -47,10 +57,11 @@ export function PalettePicker({
   const autoName = useId();
   const group = name ?? `palette-${autoName}`;
   const selected = template.palettes.find((p) => p.id === value) ?? template.palettes[0];
+  const warm = { onPointerEnter: () => warmFlorals(template), onTouchStart: () => warmFlorals(template), onFocus: () => warmFlorals(template) };
 
   if (variant === "compact") {
     return (
-      <fieldset className="min-w-0">
+      <fieldset className="min-w-0" {...warm}>
         <legend className={hideLegend ? "sr-only" : `text-sm font-semibold ${tone === "dark" ? "text-ivory" : "text-ink"}`}>
           {legend}: <span className="font-normal">{selected.name}</span>
         </legend>
@@ -80,7 +91,7 @@ export function PalettePicker({
   }
 
   return (
-    <fieldset className="min-w-0">
+    <fieldset className="min-w-0" {...warm}>
       <legend className={hideLegend ? "sr-only" : "text-[0.95rem] font-semibold text-ink"}>{legend}</legend>
       <div className={`grid gap-2 sm:grid-cols-2 ${hideLegend ? "" : "mt-2"}`}>
         {template.palettes.map((p) => {

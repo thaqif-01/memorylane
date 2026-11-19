@@ -3,15 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EVENT_COPY } from "@/lib/event-design";
-import { BotanicalBorder, BotanicalDivider, CornerArrangement, Monogram } from "./botanical-art";
+import { BotanicalBorder, BotanicalDivider, FloralArt, Monogram } from "./botanical-art";
 import { BrandBar, dateParts, pageHeight, splitNames, type InvitationProps } from "./shared";
 
 // BOTANICAL: "English Garden × Fine Art Watercolor". A luxury stationery
 // suite translated to the guest pages. The invitation is a double-ruled card
-// on laid paper, dressed at three corners with original watercolor
-// arrangements (botanical-art.tsx), set in Cormorant Garamond with small-caps
-// details. The cover photo follows as a framed photo card. Florals frame the
-// content and never sit behind text, buttons, fields or photographs.
+// on laid paper, dressed at three corners with hand-painted watercolor
+// arrangements (FloralArt, recoloured for each palette), set in Cormorant
+// Garamond with small-caps details. The cover photo follows as a framed photo
+// card. Florals frame the content and never sit behind text, buttons, fields
+// or photographs.
 
 const smallCaps = "text-[0.74rem] font-semibold uppercase tracking-[0.2em]";
 
@@ -33,12 +34,13 @@ export function BotanicalInvitation({ category, content, uploadHref, albumHref, 
           {/* The invitation card */}
           <section
             aria-labelledby="event-title"
-            className="relative mx-auto max-w-[33rem] bg-cream px-8 pb-16 pt-[13.5rem] text-center shadow-[0_1px_1px_rgb(0_0_0/0.04),0_26px_50px_-30px_rgb(0_0_0/0.38)] @xl:px-16 @xl:pt-[15rem]"
+            className="relative mx-auto max-w-[33rem] bg-cream px-8 pb-36 pt-[13.5rem] text-center shadow-[0_1px_1px_rgb(0_0_0/0.04),0_26px_50px_-30px_rgb(0_0_0/0.38)] @xl:px-16 @xl:pb-40 @xl:pt-[15rem]"
           >
             <BotanicalBorder />
-            <CornerArrangement variant="lush" className="absolute -left-9 -top-12 w-[84%] max-w-[25rem]" />
-            <CornerArrangement variant="light" className="absolute -right-7 -top-9 w-[52%] max-w-[16rem]" style={{ transform: "scaleX(-1)" }} />
-            <CornerArrangement variant="light" className="absolute -bottom-9 -right-7 w-[48%] max-w-[15rem]" style={{ transform: "rotate(180deg)" }} />
+            {/* The illustration's own composition: cluster top left, spray top right, posy bottom right. */}
+            <FloralArt piece="cluster" className="absolute -left-6 -top-8 w-[56%] max-w-[18.5rem]" />
+            <FloralArt piece="spray" className="absolute -right-3 -top-5 w-[27%] max-w-[9rem]" />
+            <FloralArt piece="posy" className="absolute -bottom-8 -right-6 w-[50%] max-w-[16rem]" />
 
             <div className="relative">
               {names ? <Monogram first={names[0].charAt(0)} second={names[1].charAt(0)} /> : <BotanicalDivider className="mx-auto w-40" />}
@@ -100,7 +102,7 @@ export function BotanicalInvitation({ category, content, uploadHref, albumHref, 
             <figcaption className="font-display relative mt-5 flex items-center justify-center gap-1.5 text-[1.05rem] italic text-muted">
               <MapPin className="size-3.5 shrink-0" strokeWidth={1.6} aria-hidden /> {content.venue}
             </figcaption>
-            <CornerArrangement variant="light" className="absolute -bottom-7 -left-8 w-[42%]" style={{ transform: "scaleY(-1)" }} />
+            <FloralArt piece="posy" className="absolute -bottom-7 -left-8 w-[44%]" style={{ transform: "scaleX(-1)" }} />
           </figure>
 
           {children}
@@ -121,8 +123,8 @@ export function BotanicalInvitation({ category, content, uploadHref, albumHref, 
 export function BotanicalHeader({ eyebrow, title, meta, children }: { eyebrow: string; title: string; meta?: string; children?: ReactNode }) {
   return (
     <header className="relative mx-auto max-w-2xl px-2 pt-24 text-center @3xl:pt-28">
-      <CornerArrangement variant="lush" className="absolute -left-6 -top-10 w-40 @3xl:-left-40 @3xl:w-60" />
-      <CornerArrangement variant="light" className="absolute -right-4 -top-8 w-28 @3xl:-right-36 @3xl:w-44" style={{ transform: "scaleX(-1)" }} />
+      <FloralArt piece="cluster" className="absolute -left-5 -top-8 w-28 @3xl:-left-44 @3xl:w-56" />
+      <FloralArt piece="spray" className="absolute -right-2 -top-4 w-16 @3xl:-right-36 @3xl:w-32" />
       <p className={`relative text-rosewood ${smallCaps}`}>{eyebrow}</p>
       <h1 className="relative mt-3 text-[2.6rem] leading-[1.04] text-burgundy @xl:text-[3.3rem]">{title}</h1>
       {meta && <p className={`relative mt-4 text-muted ${smallCaps} !text-[0.7rem] !font-medium`}>{meta}</p>}

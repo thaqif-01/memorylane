@@ -66,6 +66,25 @@ To replace one, save your own **single-colour** SVG or transparent PNG at the
 same path. For a full-colour illustration, set its `mode` to `"image"` in
 `lib/botanical-assets.ts` so it is shown as-is instead of being recoloured.
 
+### Botanical template watercolor florals
+
+The Botanical event template uses one hand-painted watercolor illustration,
+`assets/botanical/floral-frame-source.webp` (transparent), cut into three
+arrangements (`cluster`, `spray`, `posy`) and recoloured for each of the five
+palettes into `public/images/botanical/<palette>/`. The recolour is selective:
+petals, pale flowers and foliage are each shifted to the palette's colours in
+OKLCH while lightness, texture and transparency are kept. After changing the
+source or the colour rules, rebuild with:
+
+```bash
+node scripts/build-botanical-florals.mjs
+```
+
+Each palette's image paths live in `lib/event-design.ts` (`florals`), and
+`themeStyle()` exposes them as `--bf-art-cluster`, `--bf-art-spray` and
+`--bf-art-posy`, so `<FloralArt piece="cluster" />` always shows the active
+palette's version.
+
 ## Routes
 
 | Route | What it is |

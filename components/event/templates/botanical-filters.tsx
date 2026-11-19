@@ -1,12 +1,12 @@
-// Watercolor filters for the Botanical template's artwork, mounted once in the
-// root layout. They hold no colours (the artwork is coloured by the palette's
-// CSS variables), so one copy serves every palette and every preview on the
-// page. Kept outside any hidden container: browsers ignore filters defined
-// inside display:none.
+// Watercolor filters for the Botanical template's small painted details
+// (border sprig, divider, monogram), mounted once in the root layout. They
+// hold no colours (the details are coloured by the palette's CSS variables),
+// so one copy serves every palette and every preview on the page. Kept
+// outside any hidden container: browsers ignore filters defined inside
+// display:none.
 //
 //   bf-wash    petals: a softly warped edge, pigment pooling darker along the
 //              rim, and paper grain through the wash
-//   bf-ruffle  peony petals: the same with looser, frillier edges
 //   bf-leaf    foliage: a gentler warp
 //   bf-line    stems and fine lines: a slight hand-drawn wobble
 
@@ -37,7 +37,6 @@ export function BotanicalFilters() {
     <svg aria-hidden width="0" height="0" focusable="false" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }}>
       <defs>
         <Wash id="bf-wash" warp={5} freq={0.022} rim={1.3} seed={7} />
-        <Wash id="bf-ruffle" warp={10} freq={0.05} rim={1.4} seed={13} />
         <Wash id="bf-leaf" warp={3.2} freq={0.03} rim={1} seed={21} />
         <filter id="bf-line" x="-10%" y="-10%" width="120%" height="120%">
           <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves={1} seed={3} result="warp" />
