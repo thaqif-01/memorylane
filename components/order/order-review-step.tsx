@@ -90,8 +90,8 @@ export function OrderReviewStep({
             <Row label="Revisions" value={`Up to ${CUSTOM_DESIGN.revisions} reasonable revision rounds`} />
           </>
         )}
-        <Row label="Digital Invitation & RSVP" value={details.invitationRsvp ? addOnPriceLabel("invitation-rsvp", pkg.id) : "Not selected"} />
-        {details.invitationRsvp && details.rsvpNotes && <Row label="RSVP requirements" value={details.rsvpNotes} />}
+        <Row label="Digital Invitation" value={details.invitationRsvp ? addOnPriceLabel("invitation-rsvp", pkg.id) : "Not selected"} />
+        {details.invitationRsvp && details.rsvpNotes && <Row label="Invitation and RSVP / Wish requirements" value={details.rsvpNotes} />}
       </ReviewGroup>
 
       <div className="bg-burgundy px-5 py-6 text-ivory sm:px-7">

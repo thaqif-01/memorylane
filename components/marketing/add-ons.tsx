@@ -1,129 +1,260 @@
 "use client";
 
-import { Check, Plus, Sparkles } from "lucide-react";
+import {
+  CalendarDays,
+  Check,
+  Contact,
+  MessageCircleHeart,
+  Music,
+  Navigation,
+  Palette,
+  Plus,
+  Sparkles,
+  Timer,
+  Truck,
+  UserCheck,
+  Users,
+  WandSparkles,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useState, type ComponentType } from "react";
-import { ADD_ONS, availabilityFor, DELIVERY_NOTE, ENQUIRY_LABEL, getAddOn, type AddOn, type AddOnId } from "@/lib/add-ons";
+import { ADD_ONS, availabilityFor, DELIVERY_NOTE, getAddOn, INVITATION_FEATURES, type AddOn, type AddOnId, type InvitationFeatureId } from "@/lib/add-ons";
 import { calculateTotal, getPackage, hasPhysicalCards, PACKAGES, rm, type AddOnChoices, type PackageId } from "@/lib/pricing";
-import { CustomDesignPreview, InvitationRsvpPreview, QrCardsPreview } from "./add-on-previews";
+import { CustomDesignPreview, QrCardsPreview } from "./add-on-previews";
+import { InvitationDemo } from "./invitation-demo";
 
 // "Make Your Memories Even More Special": the three add-ons as a catalogue of
-// cards, each in its own soft colour with a sample preview. Pick a package
-// first; each card then shows that package's price, an Add or Request button,
-// or "Included" when the package already has it, so nothing is charged twice.
-// Choices carry into /order?package=&addon=, where the server prices them
-// again from lib/pricing.ts and lib/add-ons.ts.
+// wide horizontal sections, each in its own soft colour. Text and features on
+// the left, the sample visual on the right, and a price bar along the bottom.
+// Pick a package first; each section then shows that package's price, an Add
+// or Request button, or "Included" when the package already has it, so
+// nothing is charged twice. Choices carry into /order?package=&addon=, where
+// the server prices them again from lib/pricing.ts and lib/add-ons.ts.
 
-interface CardStyle {
+interface SectionStyle {
   label: string;
   bg: string;
+  /** Panel behind the sample visual. */
+  panel: string;
   accent: string;
   text: string;
-  /** Secondary text on the card background (at least 4.5:1). */
+  /** Secondary text on the section background (at least 4.5:1). */
   soft: string;
   Preview: ComponentType;
 }
 
-const CARD_STYLES: Record<AddOnId, CardStyle> = {
-  "qr-cards": { label: "For your tables", bg: "#E8EDE5", accent: "#A8B69C", text: "#3D493B", soft: "#526150", Preview: QrCardsPreview },
-  "custom-design": { label: "Made for your event", bg: "#F3E5E3", accent: "#D6A8A9", text: "#56343C", soft: "#6E4C53", Preview: CustomDesignPreview },
-  "invitation-rsvp": { label: "Before the big day", bg: "#F0ECF6", accent: "#C5B6D8", text: "#463A57", soft: "#5D516F", Preview: InvitationRsvpPreview },
+const SECTION_STYLES: Record<AddOnId, SectionStyle> = {
+  "qr-cards": { label: "For your tables", bg: "#E8EDE5", panel: "#DCE4D5", accent: "#A8B69C", text: "#3D493B", soft: "#4A5948", Preview: QrCardsPreview },
+  "custom-design": { label: "Made for your event", bg: "#F3E5E3", panel: "#EBD5D2", accent: "#D6A8A9", text: "#56343C", soft: "#66434B", Preview: CustomDesignPreview },
+  "invitation-rsvp": { label: "Before the big day", bg: "#F0ECF6", panel: "#E4DCEE", accent: "#C5B6D8", text: "#463A57", soft: "#554A66", Preview: InvitationDemo },
+};
+
+const FEATURE_ICONS: Record<InvitationFeatureId, LucideIcon> = {
+  calendar: CalendarDays,
+  contacts: Contact,
+  countdown: Timer,
+  navigation: Navigation,
+  song: Music,
+  effects: Sparkles,
+  attendance: UserCheck,
+  "rsvp-wish": MessageCircleHeart,
+  "guest-list": Users,
 };
 
 const CHOICE_KEY: Record<AddOnId, keyof AddOnChoices> = { "qr-cards": "qrCards", "custom-design": "customDesign", "invitation-rsvp": "invitationRsvp" };
 
-/** What a package pays for this add-on, as shown in the inclusion rows. */
+/** What a package pays for this add-on, as shown in the package row. */
 function packageValue(addOn: AddOn, packageId: PackageId): string {
   if (availabilityFor(addOn.id, packageId) === "included") return "Included";
-  return addOn.price === null ? "On enquiry" : `${rm(addOn.price)} optional`;
+  return addOn.price === null ? "Upon enquiry" : `${rm(addOn.price)} optional`;
 }
 
-function AddOnCard({ addOn, packageId, selected, onToggle }: { addOn: AddOn; packageId: PackageId; selected: boolean; onToggle: () => void }) {
-  const s = CARD_STYLES[addOn.id];
+function FeatureList({ addOn, s }: { addOn: AddOn; s: SectionStyle }) {
+  // The own-design option has its own callout below, so it is left out here.
+  const items = addOn.details.filter((d) => d !== addOn.ownDesign?.title);
+  return (
+    <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+      {items.map((d) => (
+        <li key={d} className="grid grid-cols-[1.25rem_1fr] gap-2.5 text-[1rem] leading-[1.5]" style={{ color: s.text }}>
+          <Check className="mt-[0.2rem] size-[1.1rem]" strokeWidth={2} aria-hidden />
+          {d}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function InvitationFeatures({ s }: { s: SectionStyle }) {
+  return (
+    <ol className="grid grid-cols-1 gap-2.5 min-[30rem]:grid-cols-2 xl:grid-cols-3">
+      {INVITATION_FEATURES.map((f) => {
+        const Icon = FEATURE_ICONS[f.id];
+        return (
+          <li key={f.id} className="flex gap-3 rounded-xl bg-white/60 p-3.5">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full" style={{ background: s.panel, color: s.text }}>
+              <Icon className="size-[1.1rem]" strokeWidth={1.75} aria-hidden />
+            </span>
+            <span>
+              <span className="block text-[1rem] font-semibold leading-tight" style={{ color: s.text }}>
+                {f.label}
+              </span>
+              <span className="mt-1 block text-[0.88rem] leading-snug" style={{ color: s.soft }}>
+                {f.text}
+              </span>
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function AddOnSection({
+  addOn,
+  packageId,
+  selected,
+  onToggle,
+  headingLevel,
+}: {
+  addOn: AddOn;
+  packageId: PackageId;
+  selected: boolean;
+  onToggle: () => void;
+  headingLevel: 2 | 3;
+}) {
+  const s = SECTION_STYLES[addOn.id];
   const pkg = getPackage(packageId)!;
   const included = availabilityFor(addOn.id, packageId) === "included";
   const enquiry = addOn.price === null;
   const active = selected && !included;
+  const invitation = addOn.id === "invitation-rsvp";
+  const Heading = headingLevel === 2 ? "h2" : "h3";
+  const SubHeading = headingLevel === 2 ? "h3" : "h4";
+  const titleId = `addon-${addOn.id}-title`;
 
   return (
     <li
       id={`addon-${addOn.id}`}
-      className="group relative flex scroll-mt-24 flex-col rounded-2xl border p-5 transition-[transform,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-1 hover:shadow-[0_22px_44px_-30px_rgb(43_3_12/0.45)] sm:p-7 lg:row-span-8 lg:grid lg:grid-rows-subgrid lg:gap-y-0"
-      style={{ background: s.bg, borderColor: active ? s.text : `${s.accent}`, boxShadow: active ? `0 0 0 1px ${s.text}` : undefined, color: s.text }}
+      aria-labelledby={titleId}
+      className="scroll-mt-24 overflow-hidden rounded-[1.75rem] border transition-[box-shadow,border-color] duration-300"
+      style={{ background: s.bg, borderColor: active ? s.text : s.accent, boxShadow: active ? `0 0 0 1px ${s.text}` : undefined, color: s.text }}
     >
-      <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em]" style={{ color: s.soft }}>
-        {s.label}
-      </p>
-      <h3 className="mt-2 font-serif text-[1.85rem] leading-[1.1] sm:text-[2rem]" style={{ color: s.text }}>
-        {addOn.name}
-      </h3>
-      <p className="mt-3 leading-relaxed" style={{ color: s.soft }}>
-        {addOn.description}
-      </p>
-
-      {/* Capped below desktop so the sample art keeps its proportions on wide single-column cards. */}
-      <div className="mx-auto mt-6 h-48 w-full max-w-[24rem] overflow-hidden rounded-xl border sm:h-56 lg:max-w-none" style={{ borderColor: `${s.accent}99` }}>
-        <s.Preview />
-      </div>
-
-      <ul className="mt-6 space-y-2 self-start text-[0.95rem]">
-        {addOn.details.map((d) => (
-          <li key={d} className="grid grid-cols-[1.1rem_1fr] gap-2 leading-snug">
-            <Check className="mt-0.5 size-4" strokeWidth={1.75} style={{ color: s.text }} aria-hidden />
-            {d}
-          </li>
-        ))}
-      </ul>
-
-      {/* Price for the chosen package */}
-      <div className="mt-7 border-t pt-5" style={{ borderColor: `${s.accent}` }}>
-        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em]" style={{ color: s.soft }}>
-          With {pkg.name}
-        </p>
-        {included ? (
-          <p className="mt-1 flex items-center gap-2 font-serif text-[1.9rem] leading-tight">
-            <Sparkles className="size-5" strokeWidth={1.5} aria-hidden /> Included
+      <div className={`group grid lg:grid-rows-[auto_1fr] ${invitation ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]"}`}>
+        {/* Title and description */}
+        <div className="px-6 pt-8 sm:px-10 sm:pt-10 lg:col-start-1 lg:row-start-1 lg:pl-12 lg:pr-6 lg:pt-12">
+          <p className="text-[0.82rem] font-semibold uppercase tracking-[0.14em]" style={{ color: s.soft }}>
+            {s.label}
           </p>
-        ) : enquiry ? (
-          <p className="mt-1 font-serif text-[1.55rem] leading-tight">{ENQUIRY_LABEL.replace("Price available", "Available")}</p>
-        ) : (
-          <p className="mt-1 font-sans text-[2.2rem] font-semibold leading-none tracking-tight tabular-nums">{rm(addOn.price!)}</p>
-        )}
+          <Heading id={titleId} className="mt-2 font-serif text-[2.35rem] leading-[1.05] sm:text-[2.9rem]" style={{ color: s.text }}>
+            {addOn.name}
+          </Heading>
+          <p className="mt-4 max-w-[36rem] text-[1.1rem] leading-relaxed" style={{ color: s.text }}>
+            {addOn.description}
+          </p>
+        </div>
+
+        {/* Sample visual */}
+        <div className="px-4 pt-7 sm:px-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:py-8 lg:pl-2 lg:pr-8">
+          {invitation ? (
+            <div className="flex h-full items-center justify-center rounded-[1.4rem] px-3 py-8 sm:px-8" style={{ background: s.panel }}>
+              <s.Preview />
+            </div>
+          ) : (
+            <div className="h-[19rem] overflow-hidden rounded-[1.4rem] sm:h-[25rem] lg:h-full lg:min-h-[25rem]" style={{ background: s.panel }}>
+              <s.Preview />
+            </div>
+          )}
+        </div>
+
+        {/* Features */}
+        <div className="px-6 pb-8 pt-8 sm:px-10 lg:col-start-1 lg:row-start-2 lg:pb-12 lg:pl-12 lg:pr-6">
+          <SubHeading className="mb-4 text-[0.82rem] font-semibold uppercase tracking-[0.14em]" style={{ color: s.soft }}>
+            {invitation ? "Interactive features" : "What's included"}
+          </SubHeading>
+          {invitation ? <InvitationFeatures s={s} /> : <FeatureList addOn={addOn} s={s} />}
+
+          {addOn.ownDesign && (
+            <div className="mt-5 flex gap-3.5 rounded-xl border border-dashed p-4" style={{ borderColor: s.text, background: "rgb(255 255 255 / 0.45)" }}>
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-white" style={{ background: s.text }}>
+                {invitation ? <Palette className="size-[1.1rem]" strokeWidth={1.75} aria-hidden /> : <WandSparkles className="size-[1.1rem]" strokeWidth={1.75} aria-hidden />}
+              </span>
+              <span>
+                <span className="block text-[1.02rem] font-semibold leading-tight">{addOn.ownDesign.title}</span>
+                <span className="mt-1 block text-[0.95rem] leading-relaxed" style={{ color: s.soft }}>
+                  {addOn.ownDesign.text}
+                </span>
+              </span>
+            </div>
+          )}
+
+          {addOn.id === "qr-cards" && (
+            <p className="mt-5 flex gap-2.5 text-[0.95rem] leading-relaxed" style={{ color: s.soft }}>
+              <Truck className="mt-0.5 size-[1.1rem] shrink-0" strokeWidth={1.75} aria-hidden />
+              {DELIVERY_NOTE}
+            </p>
+          )}
+        </div>
       </div>
 
-      {/* Every package at a glance; the chosen one is marked. */}
-      <dl className="mt-4 text-[0.9rem]">
-        {PACKAGES.map((p) => {
-          const current = p.id === packageId;
-          return (
-            <div key={p.id} className={`flex items-baseline justify-between gap-4 rounded-md px-2.5 py-1.5 ${current ? "bg-white/70 font-semibold" : ""}`}>
-              <dt style={{ color: current ? s.text : s.soft }}>{p.name}</dt>
-              <dd className="text-right tabular-nums">{packageValue(addOn, p.id)}</dd>
-            </div>
-          );
-        })}
-      </dl>
+      {/* Price bar: this package's price, every package at a glance, and the action. */}
+      <div
+        className="grid gap-5 border-t px-6 py-6 sm:px-10 lg:grid-cols-[minmax(11rem,auto)_1fr_minmax(15rem,auto)] lg:items-center lg:gap-8 lg:px-12"
+        style={{ borderColor: s.accent, background: "rgb(255 255 255 / 0.4)" }}
+      >
+        <div aria-live="polite">
+          <p className="text-[0.85rem] font-semibold" style={{ color: s.soft }}>
+            With {pkg.name}
+          </p>
+          {included ? (
+            <p className="mt-0.5 flex items-center gap-2 font-serif text-[2rem] leading-tight">
+              <Sparkles className="size-5" strokeWidth={1.5} aria-hidden /> Included
+            </p>
+          ) : enquiry ? (
+            <p className="mt-0.5 font-serif text-[1.6rem] leading-tight">Available upon enquiry</p>
+          ) : (
+            <p className="mt-0.5 font-sans text-[2.4rem] font-semibold leading-none tracking-tight tabular-nums">{rm(addOn.price!)}</p>
+          )}
+        </div>
 
-      <div className="mt-6">
-        {addOn.id === "qr-cards" && <p className="mb-4 text-[0.82rem] leading-relaxed" style={{ color: s.soft }}>{DELIVERY_NOTE}</p>}
+        <dl className="grid grid-cols-3 gap-1.5 text-center">
+          {PACKAGES.map((p) => {
+            const current = p.id === packageId;
+            return (
+              <div
+                key={p.id}
+                className="rounded-lg px-2 py-2"
+                style={current ? { background: "#FFFFFF", boxShadow: `inset 0 0 0 1.5px ${s.text}` } : { background: "rgb(255 255 255 / 0.45)" }}
+              >
+                <dt className="text-[0.85rem] font-semibold" style={{ color: s.text }}>
+                  {p.name}
+                </dt>
+                <dd className="mt-0.5 text-[0.85rem] tabular-nums" style={{ color: s.soft }}>
+                  {packageValue(addOn, p.id)}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+
         {included ? (
-          <p className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-dashed text-sm font-semibold" style={{ borderColor: s.accent }}>
-            <Check className="size-4" strokeWidth={2} aria-hidden /> Included with {pkg.name}
+          <p className="inline-flex h-13 w-full items-center justify-center gap-2 rounded-xl border border-dashed px-6 text-[0.95rem] font-semibold" style={{ borderColor: s.text }}>
+            <Check className="size-4" strokeWidth={2.25} aria-hidden /> Included with {pkg.name}
           </p>
         ) : (
           <button
             type="button"
             onClick={onToggle}
             aria-pressed={selected}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="inline-flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-6 text-[0.95rem] font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2"
             style={
               selected
                 ? { background: s.text, borderColor: s.text, color: "#FFFFFF", outlineColor: s.text }
-                : { background: "rgb(255 255 255 / 0.65)", borderColor: s.text, color: s.text, outlineColor: s.text }
+                : { background: "rgb(255 255 255 / 0.8)", borderColor: s.text, color: s.text, outlineColor: s.text }
             }
           >
             {selected ? <Check className="size-4" strokeWidth={2.25} aria-hidden /> : <Plus className="size-4" aria-hidden />}
-            {selected ? (enquiry ? "Requested" : "Added") : enquiry ? "Request on enquiry" : `Add for ${rm(addOn.price!)}`}
+            {selected ? (enquiry ? "Enquiry added" : "Added") : enquiry ? "Request on enquiry" : `Add for ${rm(addOn.price!)}`}
             <span className="sr-only"> {addOn.name}</span>
           </button>
         )}
@@ -150,7 +281,7 @@ export function AddOnsSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
   return (
     <div id="add-ons" className="scroll-mt-24">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-[0.75rem] font-semibold uppercase tracking-[0.3em] text-rosewood">Add-ons</p>
+        <p className="text-[0.8rem] font-semibold uppercase tracking-[0.24em] text-rosewood">Add-ons</p>
         <Heading className="mt-4 font-serif text-[2.4rem] leading-[1.05] sm:text-[3.4rem]">
           Make Your Memories <em className="italic text-rosewood">Even More Special</em>
         </Heading>
@@ -158,26 +289,33 @@ export function AddOnsSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
       </div>
 
       <fieldset className="mx-auto mt-10 w-full max-w-md">
-        <legend className="mb-3 w-full text-center text-sm font-semibold text-ink">Show prices for my package</legend>
+        <legend className="mb-3 w-full text-center text-[0.95rem] font-semibold text-ink">Show prices for my package</legend>
         <div className="grid grid-cols-3 rounded-full border border-line bg-cream p-1">
           {PACKAGES.map((p) => (
             <label
               key={p.id}
-              className={`flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-full px-2 py-1 text-center transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-burgundy ${
+              className={`flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-full px-2 py-1 text-center transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-burgundy ${
                 p.id === packageId ? "bg-burgundy text-ivory" : "text-ink hover:bg-burgundy/[0.06]"
               }`}
             >
               <input type="radio" name="addon-package" value={p.id} checked={p.id === packageId} onChange={() => setPackageId(p.id)} className="sr-only" />
-              <span className="text-sm font-semibold leading-tight">{p.name}</span>
-              <span className={`text-xs tabular-nums ${p.id === packageId ? "text-ivory/80" : "text-muted"}`}>{rm(p.price)}</span>
+              <span className="text-[0.95rem] font-semibold leading-tight">{p.name}</span>
+              <span className={`text-[0.8rem] tabular-nums ${p.id === packageId ? "text-ivory/85" : "text-muted"}`}>{rm(p.price)}</span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <ul className="mt-10 grid gap-5 lg:grid-cols-3 lg:gap-x-6">
+      <ul className="mt-10 space-y-6 lg:space-y-8">
         {ADD_ONS.map((addOn) => (
-          <AddOnCard key={addOn.id} addOn={addOn} packageId={packageId} selected={selected.includes(addOn.id)} onToggle={() => toggle(addOn.id)} />
+          <AddOnSection
+            key={addOn.id}
+            addOn={addOn}
+            packageId={packageId}
+            selected={selected.includes(addOn.id)}
+            onToggle={() => toggle(addOn.id)}
+            headingLevel={headingLevel === 1 ? 2 : 3}
+          />
         ))}
       </ul>
 
@@ -185,7 +323,7 @@ export function AddOnsSection({ headingLevel = 2 }: { headingLevel?: 1 | 2 }) {
         <SubHeading className="font-serif text-[2rem] leading-tight sm:text-[2.4rem]">Ready to make it yours?</SubHeading>
         <p className="mx-auto mt-3 max-w-lg text-muted">Choose the extras you love and continue to create your Evermory booking request.</p>
 
-        <div aria-live="polite" className="mx-auto mt-6 max-w-lg text-[0.95rem] text-ink">
+        <div aria-live="polite" className="mx-auto mt-6 max-w-lg text-[1rem] text-ink">
           <p>
             <span className="font-semibold text-burgundy">{pkg.name}</span> {rm(pkg.price)}
             {price.fixed.map((f) => (

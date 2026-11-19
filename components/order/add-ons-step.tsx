@@ -15,7 +15,7 @@ export interface ReferenceImage {
   url: string;
 }
 
-/** Step 4: physical QR cards, Custom Design, and Digital Invitation & RSVP. */
+/** Step 4: physical QR cards, Custom Design, and Digital Invitation. */
 export function AddOnsStep({
   details,
   errors,
@@ -153,7 +153,7 @@ export function AddOnsStep({
         {!details.customDesign && <FieldError id={errorId("references")} message={errors.references} />}
       </section>
 
-      {/* Digital Invitation & RSVP */}
+      {/* Digital Invitation */}
       <section aria-labelledby="rsvp-title" className="space-y-4">
         <SectionTitle id="rsvp-title" title={rsvp.name} badge={rsvpFree ? "Free with Signature" : undefined} />
         <CheckCard
@@ -161,14 +161,14 @@ export function AddOnsStep({
           checked={details.invitationRsvp}
           onChange={(on) => update({ invitationRsvp: on })}
           highlight={rsvpFree}
-          title={rsvpFree ? "Yes, set up my free Digital Invitation & RSVP" : `Add ${rsvp.name}`}
+          title={rsvpFree ? "Yes, set up my free Digital Invitation" : `Add ${rsvp.name}`}
           aside={rsvpFree ? "FREE" : ENQUIRY_LABEL}
           detail={rsvp.description}
         />
         {details.invitationRsvp && (
           <div className="space-y-4 border-l-2 border-champagne pl-4 sm:pl-6">
             <Note>{rsvp.selectedNote}</Note>
-            <Field name="rsvpNotes" label="RSVP requirements" hint="e.g. event time, dress code, questions to ask guests" error={errors.rsvpNotes}>
+            <Field name="rsvpNotes" label="Invitation and RSVP / Wish requirements" hint="e.g. event time, dress code, features you want, questions to ask guests" error={errors.rsvpNotes}>
               <textarea
                 {...fieldProps("rsvpNotes", errors.rsvpNotes, false)}
                 rows={3}

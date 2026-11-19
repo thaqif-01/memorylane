@@ -65,7 +65,7 @@ export function PackageStyleStep({ details, errors, update }: StepProps) {
                 <span className="inline-flex flex-wrap items-center gap-2">
                   {p.name}
                   {p.recommended && <Tag>Recommended</Tag>}
-                  {p.premium && <Tag>Free Custom Design &amp; RSVP</Tag>}
+                  {p.premium && <Tag>Free Custom Design &amp; Invitation</Tag>}
                 </span>
               }
               aside={rm(p.price)}

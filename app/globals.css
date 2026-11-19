@@ -196,7 +196,28 @@ dialog.bb-dialog::backdrop {
   }
 }
 
+/* The Digital Invitation sample's falling petals (components/marketing/invitation-demo.tsx). */
+@keyframes petal-fall {
+  from {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(var(--drift, 30px), 720px, 0) rotate(var(--spin, 260deg));
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .petal-fall {
+    animation: petal-fall var(--dur, 9s) linear var(--delay, 0s) infinite both;
+  }
   .hero-in {
     animation: hero-in 600ms var(--ease-soft) both;
     animation-delay: var(--d, 0ms);

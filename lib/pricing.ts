@@ -23,7 +23,7 @@ export interface Package {
   summary: string;
   /** Memories is the recommended package, set in burgundy. */
   recommended?: boolean;
-  /** Signature: the premium card with free Custom Design and RSVP. */
+  /** Signature: the premium card with free Custom Design and Digital Invitation. */
   premium?: boolean;
   media: {
     /** "Up to 500 photos" */
@@ -116,7 +116,7 @@ export const PACKAGES: Package[] = [
       "Digital event QR code",
       QR_INCLUDED,
       "FREE Custom Design",
-      "FREE Digital Invitation & RSVP",
+      "FREE Digital Invitation",
       "Priority support",
       "Guest names and messages",
       "Shared gallery",
@@ -125,7 +125,7 @@ export const PACKAGES: Package[] = [
       "ZIP download",
       "21-day post-event access",
     ],
-    highlights: [QR_INCLUDED, "FREE Custom Design", "FREE Digital Invitation & RSVP"],
+    highlights: [QR_INCLUDED, "FREE Custom Design", "FREE Digital Invitation"],
   },
 ];
 
@@ -169,7 +169,7 @@ export interface PriceBreakdown {
   packagePrice: number;
   /** Paid add-ons with a fixed price (QR cards RM30, Custom Design RM49). */
   fixed: (PriceLine & { price: number })[];
-  /** Benefits the package includes at no charge (QR cards, free Custom Design, free RSVP). */
+  /** Benefits the package includes at no charge (QR cards, free Custom Design, free Digital Invitation). */
   included: PriceLine[];
   /** Selected services whose price is confirmed by the team. Never added to the total. */
   enquiry: PriceLine[];

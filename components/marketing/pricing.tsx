@@ -53,7 +53,7 @@ export function PricingCard({ pkg }: { pkg: Package }) {
       )}
       {premium && (
         <p className="flex items-center justify-center gap-2 bg-champagne px-3 py-2 text-center text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-wine">
-          <Sparkles className="size-3.5 shrink-0" strokeWidth={2} aria-hidden /> Free Custom Design &amp; RSVP
+          <Sparkles className="size-3.5 shrink-0" strokeWidth={2} aria-hidden /> Free Custom Design &amp; Invitation
         </p>
       )}
 

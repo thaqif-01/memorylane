@@ -25,6 +25,8 @@ export interface AddOn {
   details: string[];
   /** Shown in the order form when the customer selects it. */
   selectedNote?: string;
+  /** A design-on-request option, with a sentence explaining it. */
+  ownDesign?: { title: string; text: string };
 }
 
 export const ENQUIRY_LABEL = "Price available upon enquiry";
@@ -36,8 +38,22 @@ export const QR_CARDS = {
   quantity: 100,
   size: "A7",
   dimensions: "74 × 105 mm",
-  stock: "300–350 GSM matte cardstock recommended",
 } as const;
+
+/** What a Digital Invitation can include. Short labels plus one line each. */
+export const INVITATION_FEATURES = [
+  { id: "calendar", label: "Calendar", text: "Guests save the date to their phone calendar." },
+  { id: "contacts", label: "Contacts", text: "Call or message the hosts in one tap." },
+  { id: "countdown", label: "Countdown", text: "A live countdown to the big day." },
+  { id: "navigation", label: "Navigation", text: "Directions to the venue in Google Maps or Waze." },
+  { id: "song", label: "Song", text: "Your chosen song plays as guests open the card." },
+  { id: "effects", label: "Effects", text: "Gentle falling petals and animated details." },
+  { id: "attendance", label: "Attendance", text: "Guests confirm whether they can come, and how many." },
+  { id: "rsvp-wish", label: "RSVP / Wish", text: "Guests reply and leave you a wish." },
+  { id: "guest-list", label: "Guest List", text: "See every reply and wish in one list." },
+] as const;
+
+export type InvitationFeatureId = (typeof INVITATION_FEATURES)[number]["id"];
 
 export const CUSTOM_DESIGN = {
   revisions: 2,
@@ -55,11 +71,15 @@ export const ADD_ONS: AddOn[] = [
     details: [
       `${QR_CARDS.quantity} physical QR cards`,
       `${QR_CARDS.size} size (${QR_CARDS.dimensions})`,
-      "300–350 GSM matte cardstock recommendation",
       "Suitable for event tables",
-      "Guests scan the QR code to access the guestbook",
+      "Guests scan the QR code to access their event guestbook",
+      "Can request your own card design",
     ],
     selectedNote: DELIVERY_NOTE,
+    ownDesign: {
+      title: "Can request your own card design",
+      text: "Ask for a personalised card design to match your event theme: your colors, flowers, names and wording.",
+    },
   },
   {
     id: "custom-design",
@@ -79,12 +99,16 @@ export const ADD_ONS: AddOn[] = [
   },
   {
     id: "invitation-rsvp",
-    name: "Digital Invitation & RSVP",
-    description: "Share a beautifully designed digital invitation and let your guests confirm their attendance online.",
+    name: "Digital Invitation",
+    description: "Share a beautifully designed digital invitation with interactive features that make it easy for guests to explore your event and respond.",
     price: null,
     availability: { essential: "optional", memories: "optional", signature: "included" },
-    details: ["Personalised digital invitation", "Event date, time and venue", "Shareable invitation link", "RSVP form", "Attendance summary for the organiser"],
-    selectedNote: "Our team will contact you to discuss the invitation design and RSVP requirements.",
+    details: [...INVITATION_FEATURES.map((f) => f.label), "Can request your own design"],
+    selectedNote: "Our team will contact you to discuss your invitation design, features and RSVP / Wish questions.",
+    ownDesign: {
+      title: "Can request your own design",
+      text: "Ask for a personalised invitation style based on your preferred colors, flowers, layout and visual inspiration.",
+    },
   },
 ];
 

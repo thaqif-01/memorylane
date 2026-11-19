@@ -114,7 +114,7 @@ function qrSection({ details: d, pkg }: OrderEmailInput): Section {
     title: "Physical QR",
     rows: [
       row("Status", included ? `Included with ${pkg.name}` : d.qrCards ? `Paid add-on, ${rm(getAddOn("qr-cards").price ?? 0)}` : "Not requested (digital QR only)"),
-      row("Size", wanted ? `${QR_CARDS.size} (${QR_CARDS.dimensions}), ${QR_CARDS.stock}` : "—"),
+      row("Size", wanted ? `${QR_CARDS.size} (${QR_CARDS.dimensions})` : "—"),
       row("Quantity", wanted ? `${QR_CARDS.quantity} pieces` : "—"),
       row("Delivery", wanted ? "Fee to be confirmed separately with the customer" : "—"),
     ],
@@ -140,13 +140,13 @@ function customDesignSection({ details: d, pkg, attachmentNames }: OrderEmailInp
 
 function rsvpSection({ details: d, pkg }: OrderEmailInput): Section {
   const free = availabilityFor("invitation-rsvp", pkg.id) === "included";
-  if (!d.invitationRsvp) return { title: "Digital Invitation & RSVP", rows: [row("Status", free ? `Not used (free with ${pkg.name})` : "Not selected")] };
+  if (!d.invitationRsvp) return { title: "Digital Invitation", rows: [row("Status", free ? `Not used (free with ${pkg.name})` : "Not selected")] };
   return {
-    title: "Digital Invitation & RSVP",
+    title: "Digital Invitation",
     rows: [
       row("Status", free ? `Included free with ${pkg.name}` : "Paid add-on"),
       ...(free ? [] : [row("Price", "Enquiry required")]),
-      row("RSVP requirements", d.rsvpNotes || "—"),
+      row("Invitation and RSVP / Wish requirements", d.rsvpNotes || "—"),
     ],
   };
 }
@@ -331,7 +331,7 @@ function addOnRows(input: OrderEmailInput): Row[] {
   }
   if (d.invitationRsvp) {
     const free = availabilityFor("invitation-rsvp", pkg.id) === "included";
-    rows.push(row("Digital Invitation & RSVP", free ? "Included free" : "Requested (price and details to be confirmed by our team)"));
+    rows.push(row("Digital Invitation", free ? "Included free" : "Requested (price and details to be confirmed by our team)"));
   }
   return rows.length ? rows : [row("Add-ons", "None selected")];
 }

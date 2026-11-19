@@ -68,7 +68,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
               ],
               [
                 signature,
-                `${signature.media.allowance} (${signature.media.suggested?.replace("Suggested allocation: ", "suggested ")}), ${signature.media.video.toLowerCase()}. 100 physical A7 QR cards, a free Custom Design, free Digital Invitation & RSVP and priority support. ${signature.accessDays}-day access.`,
+                `${signature.media.allowance} (${signature.media.suggested?.replace("Suggested allocation: ", "suggested ")}), ${signature.media.video.toLowerCase()}. 100 physical A7 QR cards, a free Custom Design, a free Digital Invitation and priority support. ${signature.accessDays}-day access.`,
               ],
             ].map(([pkg, text]) => (
               <div key={(pkg as (typeof PACKAGES)[number]).id}>
@@ -147,7 +147,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
         q: "What is the physical QR card size?",
         a: (
           <p>
-            {QR_CARDS.size} ({QR_CARDS.dimensions}), a good size for event tables. We recommend {QR_CARDS.stock.replace(" recommended", "")}.
+            {QR_CARDS.size} ({QR_CARDS.dimensions}), a good size for event tables. You can also request your own card design to match your event theme.
           </p>
         ),
       },
@@ -184,11 +184,11 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     title: "Additional services",
     items: [
       {
-        q: "Do you provide digital invitations and RSVP?",
+        q: "Do you provide digital invitations with RSVP?",
         a: (
           <p>
-            Yes. Digital Invitation &amp; RSVP gives you a personalised invitation with your date, time and venue, a shareable link, an RSVP form and an
-            attendance summary. It&apos;s included free with {signature.name} and available on enquiry with {essential.name} and {memories.name}.
+            Yes. Our Digital Invitation is a personalised invitation with calendar, contacts, countdown, navigation, song, effects, attendance, RSVP / Wish
+            and a guest list, and you can request your own design. It&apos;s included free with {signature.name} and available on enquiry with {essential.name} and {memories.name}.
           </p>
         ),
       },
