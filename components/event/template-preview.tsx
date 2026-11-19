@@ -43,11 +43,12 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
 
   return (
     <div className="flex min-h-dvh flex-col bg-ivory">
-      {/* Toolbar in the Evermory brand, outside the event theme. */}
-      <div className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur">
+      {/* Toolbar in the Evermory brand burgundy, outside the event theme, so it
+          never blends into the palette being previewed. */}
+      <div className="sticky top-0 z-40 border-b border-wine bg-burgundy text-ivory">
         <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-          <div className="flex items-center justify-between gap-3">
-            <Link href="/themes" className="inline-flex min-h-10 items-center gap-1.5 text-sm text-ink hover:text-burgundy">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <Link href="/themes" className="inline-flex min-h-10 items-center gap-1.5 text-sm text-ivory/85 hover:text-white">
               <ArrowLeft className="size-4" aria-hidden /> Templates
             </Link>
             <nav aria-label="Templates">
@@ -57,7 +58,7 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
                     <Link
                       href={`/themes/${t.id}?sample=${sampleId}&page=${page}`}
                       aria-current={t.id === template.id ? "page" : undefined}
-                      className={`block px-2.5 py-1.5 text-sm font-semibold ${t.id === template.id ? "bg-burgundy text-ivory" : "text-ink hover:bg-burgundy/5"}`}
+                      className={`block px-2.5 py-1.5 text-sm font-semibold ${t.id === template.id ? "bg-ivory text-burgundy" : "text-ivory/85 hover:bg-ivory/10 hover:text-white"}`}
                     >
                       {t.name}
                     </Link>
@@ -77,8 +78,9 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
               variant="compact"
               legend="Palette"
               name="preview-palette"
+              tone="dark"
             />
-            <label className="flex flex-col gap-1 text-sm font-semibold">
+            <label className="flex flex-col gap-1 text-sm font-semibold text-ivory">
               Sample event
               <select
                 value={sampleId}
@@ -86,7 +88,7 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
                   setSampleId(e.target.value as SampleEventId);
                   remember({ sample: e.target.value });
                 }}
-                className="h-10 border border-line bg-card px-2.5 text-sm font-normal"
+                className="h-10 border border-champagne/50 bg-ivory px-2.5 text-sm font-normal text-ink"
               >
                 {SAMPLE_EVENTS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -95,13 +97,13 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
                 ))}
               </select>
             </label>
-            <Link href={orderHref} className="inline-flex h-10 items-center bg-burgundy px-4 text-sm font-semibold text-ivory hover:bg-wine">
+            <Link href={orderHref} className="inline-flex h-10 items-center bg-ivory px-4 text-sm font-semibold text-burgundy hover:bg-cream">
               Choose This Template
             </Link>
           </div>
         </div>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-line px-4 sm:px-8">
-          <div role="tablist" aria-label="Page" className="-mb-px flex gap-5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 border-t border-champagne/25 px-4 sm:px-8">
+          <div role="tablist" aria-label="Page" className="-mb-px flex gap-4 sm:gap-5">
             {PAGES.map((p) => (
               <button
                 key={p.id}
@@ -113,13 +115,13 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
                   remember({ page: p.id });
                   window.scrollTo({ top: 0 });
                 }}
-                className={`min-h-11 border-b-2 text-sm font-semibold ${page === p.id ? "border-burgundy text-burgundy" : "border-transparent text-muted hover:text-ink"}`}
+                className={`min-h-11 whitespace-nowrap border-b-2 text-sm font-semibold ${page === p.id ? "border-champagne text-white" : "border-transparent text-ivory/75 hover:text-white"}`}
               >
                 {p.label}
               </button>
             ))}
           </div>
-          <p className="hidden items-center gap-1.5 text-sm text-muted sm:flex">
+          <p className="hidden items-center gap-1.5 text-sm text-ivory/75 sm:flex">
             <Eye className="size-4" aria-hidden /> Sample design with demo content
           </p>
         </div>
@@ -133,16 +135,16 @@ export function TemplatePreview({ templateId }: { templateId: TemplateId }) {
         </div>
       </ThemeScope>
 
-      <section aria-labelledby="template-cta" className="border-t border-line bg-ivory px-4 py-14 text-center sm:px-8">
-        <h2 id="template-cta" className="font-serif text-[2rem] leading-tight">
-          {template.name}, in {palette.name}
+      <section aria-labelledby="template-cta" className="bg-burgundy px-4 py-14 text-center text-ivory sm:px-8">
+        <h2 id="template-cta" className="font-serif text-[2rem] leading-tight text-ivory">
+          {template.name}, in <em className="italic text-champagne">{palette.name}</em>
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-muted">Your names, date, venue and cover photo, in any of the five palettes. Every template suits every kind of event.</p>
+        <p className="mx-auto mt-2 max-w-md text-ivory/80">Your names, date, venue and cover photo, in any of the five palettes. Every template suits every kind of event.</p>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href={orderHref} className="inline-flex h-12 items-center justify-center bg-burgundy px-6 font-semibold text-ivory hover:bg-wine">
+          <Link href={orderHref} className="inline-flex h-12 items-center justify-center bg-ivory px-6 font-semibold text-burgundy hover:bg-cream">
             Choose This Template
           </Link>
-          <Link href="/event/demo" className="inline-flex h-12 items-center justify-center border border-burgundy/40 px-6 font-semibold text-burgundy hover:bg-petal">
+          <Link href="/event/demo" className="inline-flex h-12 items-center justify-center border border-ivory/60 px-6 font-semibold text-ivory hover:border-ivory hover:bg-ivory/10">
             Try the working demo
           </Link>
         </div>

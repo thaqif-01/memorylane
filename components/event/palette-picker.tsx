@@ -72,8 +72,16 @@ export function PalettePicker({
               <label key={p.id} className="relative cursor-pointer" title={p.name}>
                 <input type="radio" name={group} value={p.id} checked={active} onChange={() => onChange(p.id)} className="peer sr-only" />
                 <span
-                  className={`block size-9 rounded-full border-2 p-[3px] transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rosewood ${
-                    active ? "border-burgundy" : "border-transparent hover:border-line"
+                  className={`block size-9 rounded-full border-2 p-[3px] transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${
+                    tone === "dark" ? "peer-focus-visible:outline-champagne" : "peer-focus-visible:outline-rosewood"
+                  } ${
+                    active
+                      ? tone === "dark"
+                        ? "border-ivory"
+                        : "border-burgundy"
+                      : tone === "dark"
+                        ? "border-transparent hover:border-ivory/40"
+                        : "border-transparent hover:border-line"
                   }`}
                 >
                   <span
