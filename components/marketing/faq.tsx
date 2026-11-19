@@ -151,7 +151,7 @@ const GROUPS: { title: string; items: Faq[] }[] = [
           </p>
         ),
       },
-      { q: "Is delivery included?", a: <p>Delivery is not included in any price. {DELIVERY_NOTE} The fee depends on your event location.</p> },
+      { q: "Is delivery included?", a: <p>Delivery is not included in any price. {DELIVERY_NOTE}</p> },
     ],
   },
   {
@@ -183,15 +183,6 @@ const GROUPS: { title: string; items: Faq[] }[] = [
   {
     title: "Additional services",
     items: [
-      {
-        q: "What is the Audio Guestbook?",
-        a: (
-          <p>
-            A physical telephone guestbook: guests pick up the phone and record a voice message for you, and you receive the recordings as digital audio files.
-            It&apos;s available on enquiry with every package; our team confirms availability, location and price with you.
-          </p>
-        ),
-      },
       {
         q: "Do you provide digital invitations and RSVP?",
         a: (

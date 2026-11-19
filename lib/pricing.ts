@@ -151,14 +151,12 @@ export interface AddOnChoices {
   /** Essential only: Memories and Signature include 100 cards. */
   qrCards: boolean;
   customDesign: boolean;
-  audioGuestbook: boolean;
   invitationRsvp: boolean;
 }
 
 const CHOICE_KEYS: Record<AddOnId, keyof AddOnChoices> = {
   "qr-cards": "qrCards",
   "custom-design": "customDesign",
-  "audio-guestbook": "audioGuestbook",
   "invitation-rsvp": "invitationRsvp",
 };
 

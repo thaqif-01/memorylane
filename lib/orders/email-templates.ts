@@ -138,13 +138,6 @@ function customDesignSection({ details: d, pkg, attachmentNames }: OrderEmailInp
   };
 }
 
-function audioSection({ details: d }: OrderEmailInput): Section {
-  return {
-    title: "Audio Guestbook",
-    rows: [row("Status", d.audioGuestbook ? "Selected" : "Not selected"), ...(d.audioGuestbook ? [row("Price", "Enquiry required: confirm availability, location and price")] : [])],
-  };
-}
-
 function rsvpSection({ details: d, pkg }: OrderEmailInput): Section {
   const free = availabilityFor("invitation-rsvp", pkg.id) === "included";
   if (!d.invitationRsvp) return { title: "Digital Invitation & RSVP", rows: [row("Status", free ? `Not used (free with ${pkg.name})` : "Not selected")] };
@@ -290,7 +283,6 @@ export function internalOrderEmail(input: OrderEmailInput): { subject: string; h
     templateSection(input),
     qrSection(input),
     customDesignSection(input),
-    audioSection(input),
     rsvpSection(input),
     customerSection(input),
     eventSection(input),
@@ -341,7 +333,6 @@ function addOnRows(input: OrderEmailInput): Row[] {
     const free = availabilityFor("invitation-rsvp", pkg.id) === "included";
     rows.push(row("Digital Invitation & RSVP", free ? "Included free" : "Requested (price and details to be confirmed by our team)"));
   }
-  if (d.audioGuestbook) rows.push(row("Audio Guestbook", "Requested (availability and price to be confirmed by our team)"));
   return rows.length ? rows : [row("Add-ons", "None selected")];
 }
 

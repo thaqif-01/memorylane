@@ -73,7 +73,6 @@ function initialDetails(params: URLSearchParams): OrderDetails {
     // Kept even when the package includes cards (then it is ignored), so
     // switching to Essential later remembers the choice.
     qrCards: addOns.includes("qr-cards"),
-    audioGuestbook: addOns.includes("audio-guestbook"),
     invitationRsvp: free("invitation-rsvp") || addOns.includes("invitation-rsvp"),
     rsvpNotes: "",
     agreed: false,

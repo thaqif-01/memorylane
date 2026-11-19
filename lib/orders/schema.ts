@@ -47,8 +47,6 @@ export interface OrderDetails {
   designNotes: string;
   /** Essential only: add 100 physical A7 QR cards (RM30). Memories and Signature include them. */
   qrCards: boolean;
-  /** On enquiry with every package. */
-  audioGuestbook: boolean;
   /** On enquiry with Essential and Memories, free with Signature. */
   invitationRsvp: boolean;
   rsvpNotes: string;
@@ -99,7 +97,6 @@ export const STEP_FIELDS: OrderField[][] = [
     "designNotes",
     "invitationRsvp",
     "rsvpNotes",
-    "audioGuestbook",
   ],
   ["agreed"],
 ];
@@ -274,7 +271,7 @@ export const FORM_KEYS = {
   startedAt: "startedAt",
 } as const;
 
-type BooleanField = "customDesign" | "qrCards" | "audioGuestbook" | "invitationRsvp" | "agreed";
+type BooleanField = "customDesign" | "qrCards" | "invitationRsvp" | "agreed";
 
 /** Serialises OrderDetails into FormData fields ("yes" or "" for booleans). */
 export function appendDetails(body: FormData, d: OrderDetails) {
@@ -308,8 +305,9 @@ export function detailsFromFormData(form: FormData): OrderDetails {
     designColors: text("designColors").trim(),
     designDecor: text("designDecor").trim(),
     designNotes: text("designNotes").trim(),
+    // Fields from retired add-ons (such as an old "audioGuestbook" flag) are
+    // never read, so stale requests and links are accepted without them.
     qrCards: flag("qrCards"),
-    audioGuestbook: flag("audioGuestbook"),
     invitationRsvp: flag("invitationRsvp"),
     rsvpNotes: text("rsvpNotes").trim(),
     agreed: flag("agreed"),
@@ -318,5 +316,5 @@ export function detailsFromFormData(form: FormData): OrderDetails {
 
 /** The add-on choices used for pricing. */
 export function addOnChoices(d: OrderDetails) {
-  return { qrCards: d.qrCards, customDesign: d.customDesign, audioGuestbook: d.audioGuestbook, invitationRsvp: d.invitationRsvp };
+  return { qrCards: d.qrCards, customDesign: d.customDesign, invitationRsvp: d.invitationRsvp };
 }

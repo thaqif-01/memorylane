@@ -15,7 +15,7 @@ export interface ReferenceImage {
   url: string;
 }
 
-/** Step 4: physical QR cards, Custom Design, Digital Invitation & RSVP and the Audio Guestbook. */
+/** Step 4: physical QR cards, Custom Design, and Digital Invitation & RSVP. */
 export function AddOnsStep({
   details,
   errors,
@@ -36,7 +36,6 @@ export function AddOnsStep({
   const rsvpFree = availabilityFor("invitation-rsvp", pkg.id) === "included";
   const customDesign = getAddOn("custom-design");
   const rsvp = getAddOn("invitation-rsvp");
-  const audio = getAddOn("audio-guestbook");
   const qr = getAddOn("qr-cards");
 
   return (
@@ -181,20 +180,6 @@ export function AddOnsStep({
             </Field>
           </div>
         )}
-      </section>
-
-      {/* Audio Guestbook */}
-      <section aria-labelledby="audio-title" className="space-y-4">
-        <SectionTitle id="audio-title" title={audio.name} />
-        <CheckCard
-          name="audioGuestbook"
-          checked={details.audioGuestbook}
-          onChange={(on) => update({ audioGuestbook: on })}
-          title={`Add ${audio.name}`}
-          aside={ENQUIRY_LABEL}
-          detail={audio.description}
-        />
-        {details.audioGuestbook && <Note>{audio.selectedNote}</Note>}
       </section>
     </div>
   );

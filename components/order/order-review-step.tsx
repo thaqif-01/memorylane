@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { PaletteSwatches } from "@/components/event/palette-picker";
-import { addOnPriceLabel, availabilityFor, CUSTOM_DESIGN, ENQUIRY_LABEL, QR_CARDS } from "@/lib/add-ons";
+import { addOnPriceLabel, availabilityFor, CUSTOM_DESIGN, QR_CARDS } from "@/lib/add-ons";
 import { getEventTemplate, getPalette } from "@/lib/event-design";
 import { displayPhone, formatEventDate, normalizePhone, qrCardsWanted, type OrderDetails, type OrderErrors } from "@/lib/orders/schema";
 import { accessLabel, getPackage, PACKAGES, rm } from "@/lib/pricing";
@@ -92,7 +92,6 @@ export function OrderReviewStep({
         )}
         <Row label="Digital Invitation & RSVP" value={details.invitationRsvp ? addOnPriceLabel("invitation-rsvp", pkg.id) : "Not selected"} />
         {details.invitationRsvp && details.rsvpNotes && <Row label="RSVP requirements" value={details.rsvpNotes} />}
-        <Row label="Audio Guestbook" value={details.audioGuestbook ? ENQUIRY_LABEL : "Not selected"} />
       </ReviewGroup>
 
       <div className="bg-burgundy px-5 py-6 text-ivory sm:px-7">

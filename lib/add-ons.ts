@@ -9,7 +9,7 @@
 
 import type { PackageId } from "./pricing";
 
-export type AddOnId = "qr-cards" | "custom-design" | "audio-guestbook" | "invitation-rsvp";
+export type AddOnId = "qr-cards" | "custom-design" | "invitation-rsvp";
 
 /** included: part of the package at no charge. optional: can be added. */
 export type Availability = "included" | "optional";
@@ -29,7 +29,7 @@ export interface AddOn {
 
 export const ENQUIRY_LABEL = "Price available upon enquiry";
 
-export const DELIVERY_NOTE = "Delivery charges may apply. Our team will confirm the delivery fee separately.";
+export const DELIVERY_NOTE = "Delivery charges may apply depending on your event location. Our team will confirm the delivery fee separately.";
 
 /** Physical QR cards: one fixed format. */
 export const QR_CARDS = {
@@ -49,41 +49,33 @@ export const ADD_ONS: AddOn[] = [
   {
     id: "qr-cards",
     name: "Physical QR Cards",
-    description: "Printed cards for your event tables. Guests scan the code to open your guestbook.",
+    description: "Make sharing memories effortless. Provide your guests with beautifully printed QR cards for easy access to your event guestbook.",
     price: 30,
     availability: { essential: "optional", memories: "included", signature: "included" },
     details: [
       `${QR_CARDS.quantity} physical QR cards`,
       `${QR_CARDS.size} size (${QR_CARDS.dimensions})`,
-      QR_CARDS.stock,
-      "Designed for event tables",
-      "Guests scan the QR code to open the event guestbook",
+      "300–350 GSM matte cardstock recommendation",
+      "Suitable for event tables",
+      "Guests scan the QR code to access the guestbook",
     ],
     selectedNote: DELIVERY_NOTE,
   },
   {
     id: "custom-design",
     name: "Custom Design",
-    description: "A look made for your event, built around the colors and inspiration you share with us.",
+    description: "Give your event a more personal touch with a design inspired by your ideas, colors and story.",
     price: 49,
     availability: { essential: "optional", memories: "optional", signature: "included" },
     details: [
       "Personalised visual direction",
       "Share your inspiration and preferred colors",
       "Personalised event cover",
-      "Matching invitation, upload page and gallery",
+      "Matching invitation page",
+      "Matching upload page",
+      "Matching shared gallery",
       "Up to two reasonable revision rounds",
     ],
-  },
-  {
-    id: "audio-guestbook",
-    name: "Audio Guestbook",
-    description:
-      "Let your guests leave something more personal than a photograph. Guests pick up a telephone and record heartfelt voice messages for you to keep.",
-    price: null,
-    availability: { essential: "optional", memories: "optional", signature: "optional" },
-    details: ["Physical wedding phone guestbook", "Guests record voice messages", "Digital audio recordings provided to you"],
-    selectedNote: "Our team will contact you to discuss availability, event location and pricing.",
   },
   {
     id: "invitation-rsvp",
