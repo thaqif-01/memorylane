@@ -9,6 +9,16 @@ import { Occasions } from "@/components/marketing/occasions";
 import { Showcase } from "@/components/marketing/showcase";
 import { TemplatesAndPricing } from "@/components/marketing/templates";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
+import type { CSSProperties, ReactNode } from "react";
+
+/** Skips rendering a section while it is off-screen (.cv-auto in globals.css). */
+function Deferred({ height, children }: { height: string; children: ReactNode }) {
+  return (
+    <div className="cv-auto" style={{ "--cv-h": height } as CSSProperties}>
+      {children}
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -17,14 +27,28 @@ export default function HomePage() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        <HowItWorks />
-        <Occasions />
-        <Showcase />
-        <TemplatesAndPricing />
-        <FaqInvite />
-        <FinalCta />
+        <Deferred height="800px">
+          <HowItWorks />
+        </Deferred>
+        <Deferred height="1000px">
+          <Occasions />
+        </Deferred>
+        <Deferred height="1000px">
+          <Showcase />
+        </Deferred>
+        <Deferred height="9000px">
+          <TemplatesAndPricing />
+        </Deferred>
+        <Deferred height="500px">
+          <FaqInvite />
+        </Deferred>
+        <Deferred height="600px">
+          <FinalCta />
+        </Deferred>
       </main>
-      <SiteFooter />
+      <Deferred height="900px">
+        <SiteFooter />
+      </Deferred>
       <RevealOnScroll />
     </>
   );

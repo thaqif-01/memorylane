@@ -103,7 +103,7 @@ export function Occasions() {
                 href={o.href}
                 className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line bg-cream transition-[transform,box-shadow] duration-500 ease-[var(--ease-soft)] hover:-translate-y-1.5 hover:shadow-[0_26px_50px_-30px_rgb(68_5_18/0.45)]"
               >
-                <div className="relative m-2.5 aspect-[5/4] overflow-hidden rounded-[1.2rem]" style={{ background: o.tint }}>
+                <div className="cv-auto-ratio relative m-2.5 aspect-[5/4] overflow-hidden rounded-[1.2rem]" style={{ background: o.tint }}>
                   <div className="absolute inset-0 transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]">
                     <o.Art />
                   </div>

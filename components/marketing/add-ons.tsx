@@ -157,7 +157,7 @@ function AddOnSection({
     <li
       id={`addon-${addOn.id}`}
       aria-labelledby={titleId}
-      className="scroll-mt-24 overflow-hidden rounded-[1.75rem] border transition-[box-shadow,border-color] duration-300"
+      className="cv-auto scroll-mt-24 overflow-hidden rounded-[1.75rem] border transition-[box-shadow,border-color] duration-300 [--cv-h:1200px]"
       style={{ background: s.bg, borderColor: active ? s.text : s.accent, boxShadow: active ? `0 0 0 1px ${s.text}` : undefined, color: s.text }}
     >
       <div className={`group grid lg:grid-rows-[auto_1fr] ${invitation ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]"}`}>

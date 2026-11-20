@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { AddOnsSection } from "./add-ons";
 import { Pricing } from "./pricing";
 import { TemplateGrid } from "./template-grid";
@@ -18,7 +19,7 @@ export function TemplatesAndPricing() {
           <TemplateGrid mode="tabs" />
         </div>
 
-        <div className="mt-24 border-t border-line pt-20 lg:mt-32 lg:pt-28">
+        <div className="cv-auto mt-24 border-t border-line pt-20 lg:mt-32 lg:pt-28" style={{ "--cv-h": "2400px" } as CSSProperties}>
           <Pricing />
         </div>
 

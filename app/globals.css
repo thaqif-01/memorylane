@@ -603,6 +603,23 @@ html:has(.grand-entrance:is([data-phase="closed"], [data-phase="opening"])) {
   [data-reveal="stagger"] > :nth-child(5) { transition-delay: 360ms; }
 }
 
+/*
+ * Off-screen rendering skip. The browser does no layout, paint or animation
+ * work for a .cv-auto block until it nears the viewport, so the homepage's
+ * looping scene, sparkle and petal animations only run where someone can see
+ * them. --cv-h is the estimated height used until the block has been shown
+ * once (after that the browser remembers the real height). Descendants are
+ * clipped to the block, so use it on blocks whose content stays inside.
+ */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--cv-h, 900px);
+}
+/* For boxes whose height comes from aspect-ratio: no estimate needed. */
+.cv-auto-ratio {
+  content-visibility: auto;
+}
+
 /* Gentle image zoom inside a hovered card (the card's .group sets the trigger). */
 .zoom-on-hover {
   transition: transform 600ms var(--ease-soft);

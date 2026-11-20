@@ -15,7 +15,7 @@ import { EVENT_TEMPLATES, getSampleEvent, type EventTemplate } from "@/lib/event
 function TemplateStage({ template, paletteId }: { template: EventTemplate; paletteId: string }) {
   const sample = getSampleEvent(template.defaultSample)!;
   return (
-    <ThemeScope templateId={template.id} paletteId={paletteId} className={`relative overflow-hidden bg-paper ${template.id === "modern" ? "ev-columns" : template.id === "joyful" ? "ev-dots" : ""}`}>
+    <ThemeScope templateId={template.id} paletteId={paletteId} className={`cv-auto relative overflow-hidden bg-paper [--cv-h:36rem] ${template.id === "modern" ? "ev-columns" : template.id === "joyful" ? "ev-dots" : ""}`}>
       <div className="relative flex min-h-[33rem] items-end justify-center px-4 pt-10 sm:min-h-[36rem]">
         <div className="relative flex items-end justify-center">
           <LivePhone width={196} label={`${template.name} upload page`} className="relative z-0 -mr-14 mb-6 hidden -rotate-[5deg] sm:block">
