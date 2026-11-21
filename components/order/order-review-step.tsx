@@ -5,7 +5,7 @@ import { PaletteSwatches } from "@/components/event/palette-picker";
 import { addOnPriceLabel, availabilityFor, CUSTOM_DESIGN, QR_CARDS } from "@/lib/add-ons";
 import { getEventTemplate, getPalette } from "@/lib/event-design";
 import { displayPhone, formatEventDate, normalizePhone, qrCardsWanted, type OrderDetails, type OrderErrors } from "@/lib/orders/schema";
-import { accessLabel, getPackage, PACKAGES, rm } from "@/lib/pricing";
+import { accessLabel, getPackage, PACKAGES, PROMO, promoFor, rm } from "@/lib/pricing";
 import { errorId, FieldError, StepHeading } from "./fields";
 import { PriceSummary } from "./price-summary";
 
@@ -26,6 +26,7 @@ export function OrderReviewStep({
   onAgree: (agreed: boolean) => void;
 }) {
   const pkg = getPackage(details.packageId) ?? PACKAGES[1];
+  const promo = promoFor(pkg);
   const phone = normalizePhone(details.phoneCountry, details.phoneNumber);
   const template = getEventTemplate(details.templateId);
   const palette = getPalette(details.templateId, details.paletteId);
@@ -52,7 +53,7 @@ export function OrderReviewStep({
       </ReviewGroup>
 
       <ReviewGroup title="Package & style" onEdit={() => onEdit(2)}>
-        <Row label="Package" value={`${pkg.name} · ${rm(pkg.price)}`} />
+        <Row label="Package" value={`${pkg.name} · ${rm(pkg.price)}${promo ? ` (${PROMO.label}, usually ${rm(promo.regular)})` : ""}`} />
         <Row label="Media" value={[pkg.media.allowance, pkg.media.video].join(" · ")} />
         <Row label="Access" value={accessLabel(pkg)} />
         <Row label="Template" value={template?.name ?? ""} />

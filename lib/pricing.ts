@@ -17,8 +17,13 @@ export type PackageId = "essential" | "memories" | "signature";
 export interface Package {
   id: PackageId;
   name: string;
-  /** Whole ringgit, shown as "RM79". */
+  /** Whole ringgit, shown as "RM79". What the customer pays. */
   price: number;
+  /**
+   * The normal price, shown struck through above `price` while PROMO runs.
+   * Display only: totals always use `price`.
+   */
+  regularPrice?: number;
   /** One line under the price. */
   summary: string;
   /** Memories is the recommended package, set in burgundy. */
@@ -41,6 +46,9 @@ export interface Package {
   highlights: string[];
 }
 
+/** The launch offer. Set `active` to false to hide every struck-through price. */
+export const PROMO = { active: true, label: "Launch promo" };
+
 const TEMPLATE_FEATURES = ["Three ready-made templates", "Five color palettes per template", "Choose one template and color palette"];
 const QR_INCLUDED = "100 physical A7 QR cards included";
 
@@ -49,6 +57,7 @@ export const PACKAGES: Package[] = [
     id: "essential",
     name: "Essential",
     price: 79,
+    regularPrice: 129,
     summary: "A photo guestbook for intimate events.",
     media: { allowance: "Up to 500 photos", video: "Photo-only uploads" },
     accessDays: 7,
@@ -70,6 +79,7 @@ export const PACKAGES: Package[] = [
     id: "memories",
     name: "Memories",
     price: 149,
+    regularPrice: 199,
     summary: "Photos and short videos, with printed QR cards.",
     recommended: true,
     media: {
@@ -98,6 +108,7 @@ export const PACKAGES: Package[] = [
     id: "signature",
     name: "Signature",
     price: 229,
+    regularPrice: 299,
     summary: "Your event. Your vision. Your own custom-designed guestbook.",
     premium: true,
     media: {
@@ -142,6 +153,12 @@ export const accessLabel = (pkg: Package) => `${pkg.accessDays} days after the e
 
 /** "RM79" */
 export const rm = (amount: number) => `RM${amount.toLocaleString("en-MY")}`;
+
+/** The struck-through regular price and the saving, while the promo runs. */
+export function promoFor(pkg: Package): { regular: number; saving: number } | null {
+  if (!PROMO.active || !pkg.regularPrice || pkg.regularPrice <= pkg.price) return null;
+  return { regular: pkg.regularPrice, saving: pkg.regularPrice - pkg.price };
+}
 
 // ---------------------------------------------------------------------------
 // Price calculation

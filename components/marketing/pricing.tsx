@@ -2,7 +2,7 @@ import { Check, Clock, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { addOnPriceLabel, optionalAddOns } from "@/lib/add-ons";
-import { PACKAGES, rm, type Package } from "@/lib/pricing";
+import { PACKAGES, PROMO, promoFor, rm, type Package } from "@/lib/pricing";
 
 /** Essential, Memories and Signature, each with its complete feature list and optional add-ons. */
 export function Pricing() {
@@ -45,6 +45,7 @@ export function PricingCard({ pkg }: { pkg: Package }) {
   const rule = featured ? "border-champagne/35" : "border-line";
   const subtle = featured ? "text-ivory/80" : "text-muted";
   const addOns = optionalAddOns(pkg.id);
+  const promo = promoFor(pkg);
 
   return (
     <li className={`relative flex flex-col ${surface}`}>
@@ -61,8 +62,38 @@ export function PricingCard({ pkg }: { pkg: Package }) {
         <h3 className={`font-serif text-[1.9rem] leading-tight ${featured ? "text-ivory" : "text-burgundy"}`}>{pkg.name}</h3>
         <p className={`mt-1.5 min-h-[3rem] leading-snug ${premium ? "font-serif text-[1.05rem] italic text-rosewood" : subtle}`}>{pkg.summary}</p>
 
-        <p className="mt-5 flex items-baseline gap-2">
+        {promo && (
+          <div className="mt-5">
+            <p
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.18em] ${
+                featured ? "bg-champagne text-wine" : "bg-burgundy text-ivory"
+              }`}
+            >
+              <Sparkles className="size-3 shrink-0" strokeWidth={2} aria-hidden /> {PROMO.label}
+            </p>
+            <p className="mt-3 flex items-center gap-3">
+              <s className="relative text-[1.25rem] font-semibold tabular-nums no-underline">
+                <span className="sr-only">Usual price </span>
+                <span className={featured ? "text-ivory/60" : "text-muted"}>{rm(promo.regular)}</span>
+                {/* a hand-drawn style strike, slightly tilted */}
+                <span
+                  aria-hidden
+                  className={`absolute -inset-x-1.5 top-1/2 h-[2px] -translate-y-1/2 -rotate-[14deg] rounded-full ${featured ? "bg-champagne" : "bg-[#b3343f]"}`}
+                />
+              </s>
+              <span
+                className={`rounded-full border px-2.5 py-0.5 text-[0.8rem] font-semibold ${
+                  featured ? "border-champagne/60 text-champagne" : "border-[#b3343f]/35 text-[#9c2a35]"
+                }`}
+              >
+                Save {rm(promo.saving)}
+              </span>
+            </p>
+          </div>
+        )}
+        <p className={`${promo ? "mt-2" : "mt-5"} flex items-baseline gap-2`}>
           <span className={`font-sans text-[2.9rem] font-semibold leading-none tracking-tight tabular-nums ${featured ? "text-ivory" : "text-burgundy"}`}>
+            {promo && <span className="sr-only">{PROMO.label} price </span>}
             {rm(pkg.price)}
           </span>
           <span className={`text-sm ${subtle}`}>per event</span>

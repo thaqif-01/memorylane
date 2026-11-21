@@ -6,7 +6,7 @@ import { PalettePicker, PaletteSwatches } from "@/components/event/palette-picke
 import { availabilityFor } from "@/lib/add-ons";
 import { EVENT_TEMPLATES, getEventTemplate, getPalette, type TemplateId } from "@/lib/event-design";
 import { coverImages } from "@/lib/image-assets";
-import { accessLabel, getPackage, PACKAGES, rm, type PackageId } from "@/lib/pricing";
+import { accessLabel, getPackage, PACKAGES, PROMO, promoFor, rm, type Package, type PackageId } from "@/lib/pricing";
 import type { EventCategory, ImageAsset } from "@/lib/types";
 import type { StepProps } from "./customer-details-step";
 import { ChoiceCard, errorId, FieldError, StepHeading } from "./fields";
@@ -68,7 +68,7 @@ export function PackageStyleStep({ details, errors, update }: StepProps) {
                   {p.premium && <Tag>Free Custom Design &amp; Invitation</Tag>}
                 </span>
               }
-              aside={rm(p.price)}
+              aside={<PackagePrice pkg={p} />}
               detail={`${p.media.allowance} · ${p.media.video} · ${p.accessDays}-day access${
                 availabilityFor("qr-cards", p.id) === "included" ? " · 100 A7 QR cards" : ""
               }`}
@@ -164,6 +164,24 @@ export function PackageStyleStep({ details, errors, update }: StepProps) {
         </div>
       )}
     </div>
+  );
+}
+
+/** "RM79" with the usual price struck through above it during the launch promo. */
+function PackagePrice({ pkg }: { pkg: Package }) {
+  const promo = promoFor(pkg);
+  if (!promo) return rm(pkg.price);
+  return (
+    <span className="flex flex-col items-end leading-tight">
+      <s className="text-[0.8rem] font-medium text-muted decoration-[#b3343f] decoration-2">
+        <span className="sr-only">Usual price </span>
+        {rm(promo.regular)}
+      </s>
+      <span>
+        <span className="sr-only">{PROMO.label} price </span>
+        {rm(pkg.price)}
+      </span>
+    </span>
   );
 }
 
