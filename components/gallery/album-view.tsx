@@ -11,6 +11,7 @@ import { demoActions, useDemoState } from "@/lib/demo-store";
 import { formatEventDate } from "@/lib/format";
 import { MasonryGrid } from "./masonry-grid";
 import { MemoryCard } from "./memory-card";
+import { MemoryImage } from "./memory-image";
 import { MemoryModal } from "./memory-modal";
 
 // The shared wedding album. Deliberately simple: no sorting, no filters, just
@@ -97,16 +98,29 @@ export function AlbumView() {
           ) : (
             <MasonryGrid
               memories={shown}
-              renderItem={(memory) => (
-                <MemoryCard
-                  templateId={event.templateId}
-                  memory={memory}
-                  onOpen={(m) => setOpenId(m.id)}
-                  highlighted={memory.id === lastAddedId}
-                  priority={memory.id === shown[0].id}
-                  index={shown.indexOf(memory)}
-                />
-              )}
+              renderItem={(memory, compact) =>
+                compact ? (
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(memory.id)}
+                    aria-label={`Open memory${memory.guestName ? ` from ${memory.guestName}` : ""}: ${memory.caption}`}
+                    className={`block w-full cursor-pointer overflow-hidden rounded-md shadow-[0_6px_16px_-10px_rgb(43_3_12/0.5)] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosewood ${
+                      memory.id === lastAddedId ? "ring-2 ring-rosewood ring-offset-2 ring-offset-ivory" : ""
+                    }`}
+                  >
+                    <MemoryImage image={memory.image} sizes="33vw" priority={shown.indexOf(memory) < 3} />
+                  </button>
+                ) : (
+                  <MemoryCard
+                    templateId={event.templateId}
+                    memory={memory}
+                    onOpen={(m) => setOpenId(m.id)}
+                    highlighted={memory.id === lastAddedId}
+                    priority={memory.id === shown[0].id}
+                    index={shown.indexOf(memory)}
+                  />
+                )
+              }
             />
           )}
         </div>
