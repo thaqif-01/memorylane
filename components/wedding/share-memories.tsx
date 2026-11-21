@@ -4,7 +4,7 @@ import { Camera, Check, FlipHorizontal2, ImagePlus, Loader2, Lock, X } from "luc
 import Link from "next/link";
 import { createContext, use, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { isFrontCameraPhoto } from "@/lib/events/exif";
-import { FRAMES, type FrameDetails, type FrameId } from "@/lib/events/frames";
+import { FRAMES, type FrameId } from "@/lib/events/frames";
 import { CAPTION_MAX, GUEST_NAME_MAX, MAX_PHOTOS_PER_SUBMISSION } from "@/lib/events/limits";
 import { renderFramePreviews, submitMemories, type SubmitProgress } from "@/lib/events/upload-client";
 import { ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/image-utils";
@@ -32,14 +32,11 @@ export function ShareMemoriesProvider({
   slug,
   uploadsEnabled,
   albumHref,
-  frameDetails,
   children,
 }: {
   slug: string;
   uploadsEnabled: boolean;
   albumHref: string;
-  /** The couple's names and date, printed by some photo frames. */
-  frameDetails: FrameDetails;
   children: ReactNode;
 }) {
   const [isOpen, setOpen] = useState(false);
@@ -53,7 +50,6 @@ export function ShareMemoriesProvider({
         <ShareDialog
           slug={slug}
           albumHref={albumHref}
-          frameDetails={frameDetails}
           open={isOpen}
           onClose={() => setOpen(false)}
           onShared={() => setVersion((v) => v + 1)}
@@ -122,14 +118,12 @@ function revokeAll(urls: Record<string, string>) {
 function ShareDialog({
   slug,
   albumHref,
-  frameDetails,
   open,
   onClose,
   onShared,
 }: {
   slug: string;
   albumHref: string;
-  frameDetails: FrameDetails;
   open: boolean;
   onClose: () => void;
   onShared: () => void;
@@ -167,7 +161,7 @@ function ShareDialog({
   useEffect(() => {
     if (!open) return;
     let cancelled = false;
-    renderFramePreviews(firstFile, frameDetails, 560, firstFlip)
+    renderFramePreviews(firstFile, 560, firstFlip)
       .then((urls) => {
         if (cancelled) return revokeAll(urls);
         const old = previewRef.current;
@@ -181,7 +175,7 @@ function ShareDialog({
     return () => {
       cancelled = true;
     };
-  }, [open, firstFile, firstFlip, frameDetails]);
+  }, [open, firstFile, firstFlip]);
   useEffect(
     () => () => {
       if (previewRef.current) revokeAll(previewRef.current);
@@ -280,7 +274,7 @@ function ShareDialog({
     try {
       const saved = await submitMemories(
         slug,
-        { files: picked.map((p) => p.file), flips: picked.map((p) => p.flip), guestName, caption: wish.trim(), frame, frameDetails },
+        { files: picked.map((p) => p.file), flips: picked.map((p) => p.flip), guestName, caption: wish.trim(), frame },
         setProgress,
         abort.current.signal,
       );

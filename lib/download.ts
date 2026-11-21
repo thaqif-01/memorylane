@@ -2,7 +2,6 @@
 // this site (or read from in-browser data URLs) and saved locally.
 
 import { formatEventDate, formatTimestamp } from "./format";
-import { MOMENT_LABELS } from "./mock-data";
 import type { EventDetails, Memory } from "./types";
 
 export class NoImagesError extends Error {}
@@ -87,7 +86,6 @@ export async function downloadMemoriesZip(
       lines.push(
         `${file}`,
         `  Guest:   ${memory.guestName ?? "Anonymous guest"}`,
-        `  Moment:  ${MOMENT_LABELS[memory.moment]}`,
         `  Added:   ${formatTimestamp(memory.createdAt)}`,
         `  Caption: ${memory.caption}`,
         "",

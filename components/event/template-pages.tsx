@@ -25,6 +25,16 @@ function SampleBar({ back }: { back: string }) {
   );
 }
 
+/** A static frame choice on the sample upload page (the real picker draws the guest's photo). */
+function FrameTile({ name, selected = false, children }: { name: string; selected?: boolean; children: React.ReactNode }) {
+  return (
+    <span className={`flex flex-col items-center gap-1 rounded-xl p-1 ${selected ? "bg-card ring-2 ring-rosewood" : ""}`}>
+      <span className="relative block aspect-[4/5] w-full overflow-hidden rounded-lg bg-petal/40">{children}</span>
+      <span className="text-center text-[0.7rem] font-semibold leading-tight text-ink">{name}</span>
+    </span>
+  );
+}
+
 export function InvitationPagePreview({ templateId, sample, frame }: { templateId: TemplateId; sample: SampleEvent; frame?: boolean }) {
   return <EventInvitation templateId={templateId} category={sample.category} content={sample} uploadHref="#upload" albumHref="#gallery" badge="Sample design" frame={frame} />;
 }
@@ -45,6 +55,30 @@ export function UploadPagePreview({ templateId, sample, frame }: { templateId: T
             </span>
             <p className="font-display mt-2 text-xl text-burgundy">Add a photo from today</p>
             <p className="text-sm text-muted">Choose from your gallery or take one now</p>
+          </div>
+          <div>
+            <p className="font-semibold text-ink">Choose a frame</p>
+            <div className="mt-2 grid grid-cols-4 gap-2">
+              <FrameTile name="Original" selected>
+                <span className="absolute inset-[12%] rounded-sm bg-gradient-to-br from-petal to-champagne" />
+              </FrameTile>
+              <FrameTile name="Rose Arch">
+                <span className="absolute inset-0 bg-[#fbf7f2]" />
+                <span className="absolute inset-x-[15%] bottom-[16%] top-[9%] rounded-t-full bg-gradient-to-br from-petal to-champagne" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- small static frame artwork */}
+                <img src="/images/frames/rose-arch.webp" alt="" className="absolute inset-0 size-full object-fill" />
+              </FrameTile>
+              <FrameTile name="Gold Flourish">
+                <span className="absolute inset-0 bg-[#fbf7ef]" />
+                <span className="absolute inset-[13%] bg-gradient-to-br from-petal to-champagne" />
+                <span className="absolute inset-[10%] border-2 border-double border-[#c8963c]" />
+              </FrameTile>
+              <FrameTile name="Polaroid">
+                <span className="absolute inset-[6%] bottom-[4%] bg-white shadow-sm" />
+                <span className="absolute inset-x-[13%] bottom-[24%] top-[11%] bg-gradient-to-br from-petal to-champagne" />
+                <Heart className="absolute bottom-[9%] right-[16%] size-2.5 text-[#8d8d8b]" />
+              </FrameTile>
+            </div>
           </div>
           <div>
             <p className="font-semibold text-ink">Your name</p>

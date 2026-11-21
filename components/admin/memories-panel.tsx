@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { demoActions, useDemoState } from "@/lib/demo-store";
 import { formatTimestamp } from "@/lib/format";
-import { MOMENT_LABELS } from "@/lib/mock-data";
 import type { Memory } from "@/lib/types";
 import { Feedback, PageHeader } from "./admin-ui";
 import { useDownloads } from "./use-downloads";
@@ -200,7 +199,7 @@ export function MemoriesPanel() {
                   <p className="line-clamp-2 text-sm leading-relaxed text-ink">{memory.caption}</p>
                   <p className="mt-3 font-bold text-burgundy">{memory.guestName ?? "Anonymous guest"}</p>
                   <p className="text-sm text-muted">
-                    {MOMENT_LABELS[memory.moment]} · {formatTimestamp(memory.createdAt)}
+                    {formatTimestamp(memory.createdAt)}
                   </p>
                   <div className="mt-4 flex items-center gap-1 border-t border-line pt-3">
                     <IconAction label="Preview" onClick={() => setPreviewId(memory.id)}>

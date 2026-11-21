@@ -3,7 +3,7 @@
 
 import { DEFAULT_DESIGN } from "./event-design";
 import { coverImages, galleryImages, occasionImages } from "./image-assets";
-import type { EventDetails, GallerySettings, Memory, MemoryMoment, Occasion } from "./types";
+import type { EventDetails, GallerySettings, Memory, Occasion } from "./types";
 
 export const DEMO_EVENT: EventDetails = {
   id: "evt_aisyah_daniel",
@@ -38,18 +38,9 @@ export const DEMO_CREDENTIALS = {
   hostName: "Aisyah",
 } as const;
 
-export const MOMENT_LABELS: Record<MemoryMoment, string> = {
-  ceremony: "Ceremony",
-  reception: "Reception",
-  portraits: "Portraits",
-  candid: "Candid",
-  details: "Details",
-};
-
 const memory = (
   id: string,
   image: Memory["image"],
-  moment: MemoryMoment,
   createdAt: string,
   likes: number,
   caption: string,
@@ -58,7 +49,6 @@ const memory = (
   id,
   eventId: DEMO_EVENT.id,
   image,
-  moment,
   createdAt,
   likes,
   caption,
@@ -67,37 +57,37 @@ const memory = (
 });
 
 export const SEED_MEMORIES: Memory[] = [
-  memory("m01", galleryImages.firstLook, "portraits", "2026-10-24T15:12:00+08:00", 42,
+  memory("m01", galleryImages.firstLook, "2026-10-24T15:12:00+08:00", 42,
     "The second he turned around. I've never seen Daniel go that quiet. Absolutely worth the 6am drive.", "Hafiz Rahman"),
-  memory("m02", galleryImages.kompangArrival, "ceremony", "2026-10-24T15:40:00+08:00", 27,
+  memory("m02", galleryImages.kompangArrival, "2026-10-24T15:40:00+08:00", 27,
     "The kompang started and every single phone went up. Goosebumps.", "Nurul Huda"),
-  memory("m03", galleryImages.ringExchange, "ceremony", "2026-10-24T16:05:00+08:00", 35,
+  memory("m03", galleryImages.ringExchange, "2026-10-24T16:05:00+08:00", 35,
     "Hands shaking just a little. Congratulations, you two.", "Mei Ling Tan"),
-  memory("m04", galleryImages.grandparents, "candid", "2026-10-24T16:22:00+08:00", 51,
+  memory("m04", galleryImages.grandparents, "2026-10-24T16:22:00+08:00", 51,
     "Tok Wan held Nenek's hand through the whole akad. Fifty-two years married and still like this.", "Auntie Rosmah"),
-  memory("m05", galleryImages.ceremonyAisle, "ceremony", "2026-10-24T16:30:00+08:00", 18,
+  memory("m05", galleryImages.ceremonyAisle, "2026-10-24T16:30:00+08:00", 18,
     "Front row view from the aunties' section. We came prepared with tissues.", "Siti Aminah"),
-  memory("m06", galleryImages.gardenFlorals, "details", "2026-10-24T16:48:00+08:00", 14,
+  memory("m06", galleryImages.gardenFlorals, "2026-10-24T16:48:00+08:00", 14,
     "Whoever did these flowers deserves an award. The whole garden smelled like roses.", "Priya Nair"),
-  memory("m07", galleryImages.familyPortrait, "portraits", "2026-10-24T17:10:00+08:00", 23,
+  memory("m07", galleryImages.familyPortrait, "2026-10-24T17:10:00+08:00", 23,
     "Took eleven tries to get everyone looking at the camera. This is try number twelve.", "Uncle Ramli"),
-  memory("m08", galleryImages.littleGuests, "candid", "2026-10-24T17:35:00+08:00", 46,
+  memory("m08", galleryImages.littleGuests, "2026-10-24T17:35:00+08:00", 46,
     "Our flower girls planning their next move. Pretty sure it involved the dessert table.", "Farah Idris"),
-  memory("m09", galleryImages.goldenHour, "portraits", "2026-10-24T18:52:00+08:00", 39,
+  memory("m09", galleryImages.goldenHour, "2026-10-24T18:52:00+08:00", 39,
     "Caught them sneaking off for golden hour photos. Didn't even have to pose them."),
-  memory("m10", galleryImages.candlelitTable, "reception", "2026-10-24T19:30:00+08:00", 16,
+  memory("m10", galleryImages.candlelitTable, "2026-10-24T19:30:00+08:00", 16,
     "Table 7 before the chaos began. Thank you for seating all the cousins together, brave decision.", "Kavin Raj"),
-  memory("m11", galleryImages.friendsLaughing, "reception", "2026-10-24T20:05:00+08:00", 31,
+  memory("m11", galleryImages.friendsLaughing, "2026-10-24T20:05:00+08:00", 31,
     "UM Class of 2017 reunited. Daniel's best man speech had us crying for the wrong reasons.", "Jason Lim"),
-  memory("m12", galleryImages.cakeCutting, "reception", "2026-10-24T20:40:00+08:00", 22,
+  memory("m12", galleryImages.cakeCutting, "2026-10-24T20:40:00+08:00", 22,
     "Three tiers of pandan and gula melaka. Aisyah, I want the recipe.", "Sarah & Adam"),
-  memory("m13", galleryImages.firstDance, "reception", "2026-10-24T21:02:00+08:00", 58,
+  memory("m13", galleryImages.firstDance, "2026-10-24T21:02:00+08:00", 58,
     "First dance to the song from their first road trip. Not a dry eye in the hall.", "Nurul Huda"),
-  memory("m14", galleryImages.bouquetDetail, "details", "2026-10-24T21:20:00+08:00", 12,
+  memory("m14", galleryImages.bouquetDetail, "2026-10-24T21:20:00+08:00", 12,
     "Snuck a close-up of the bouquet while everyone was dancing. Blush, ivory and a little eucalyptus.", "Mei Ling Tan"),
-  memory("m15", galleryImages.handwrittenNote, "details", "2026-10-24T21:45:00+08:00", 29,
+  memory("m15", galleryImages.handwrittenNote, "2026-10-24T21:45:00+08:00", 29,
     "Left this at the guest table: may your home always be as full of laughter as tonight was.", "Cikgu Zainab"),
-  memory("m16", galleryImages.sparklerExit, "candid", "2026-10-24T22:30:00+08:00", 64,
+  memory("m16", galleryImages.sparklerExit, "2026-10-24T22:30:00+08:00", 64,
     "The sparkler send-off. Blurry, bright and exactly how tonight felt.", "Hafiz Rahman"),
 ];
 

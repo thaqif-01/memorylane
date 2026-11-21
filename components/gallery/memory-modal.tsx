@@ -1,11 +1,10 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, Clock, Tag } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Modal } from "@/components/ui/modal";
 import { formatTimestamp } from "@/lib/format";
-import { MOMENT_LABELS } from "@/lib/mock-data";
 import type { Memory } from "@/lib/types";
 import { LikeButton } from "./like-button";
 
@@ -18,7 +17,7 @@ interface MemoryModalProps {
   /** Extra controls, e.g. organiser actions in the dashboard. */
   actions?: ReactNode;
   showLike?: boolean;
-  /** Organiser view adds upload time and moment; guests see just the memory. */
+  /** Organiser view adds the upload time; guests see just the memory. */
   showDetails?: boolean;
 }
 
@@ -95,11 +94,6 @@ export function MemoryModal({
                 <dt className="sr-only">Added</dt>
                 <Clock className="size-4" aria-hidden />
                 <dd>{formatTimestamp(memory.createdAt)}</dd>
-              </div>
-              <div className="flex items-center gap-2">
-                <dt className="sr-only">Moment</dt>
-                <Tag className="size-4" aria-hidden />
-                <dd>{MOMENT_LABELS[memory.moment]}</dd>
               </div>
             </dl>
             )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, ArrowLeft, Camera, CheckCircle2, ImagePlus, Images, Loader2, Lock, RefreshCw } from "lucide-react";
+import { AlertCircle, ArrowLeft, Camera, Check, CheckCircle2, ImagePlus, Images, Loader2, Lock, RefreshCw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type DragEvent, type FormEvent } from "react";
@@ -16,8 +16,9 @@ import {
   prepareImageForDemo,
   validateImageFile,
 } from "@/lib/image-utils";
-import { MOMENT_LABELS } from "@/lib/mock-data";
-import type { Memory, MemoryMoment } from "@/lib/types";
+import { FRAMES, type FrameId } from "@/lib/events/frames";
+import { preparePhoto, renderFramePreviews } from "@/lib/events/upload-client";
+import type { Memory } from "@/lib/types";
 
 const CAPTION_LIMIT = 280;
 const NAME_LIMIT = 60;
@@ -28,7 +29,7 @@ export function UploadMemoryForm() {
   const { event, storageWarning } = useDemoState();
   const cameraInput = useRef<HTMLInputElement>(null);
   const libraryInput = useRef<HTMLInputElement>(null);
-  const ids = { caption: useId(), name: useId(), moment: useId(), photo: useId() };
+  const ids = { caption: useId(), name: useId(), photo: useId(), frame: useId() };
 
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -36,7 +37,8 @@ export function UploadMemoryForm() {
   const [caption, setCaption] = useState("");
   const [captionError, setCaptionError] = useState<string | null>(null);
   const [guestName, setGuestName] = useState("");
-  const [moment, setMoment] = useState<MemoryMoment>("candid");
+  const [frame, setFrame] = useState<FrameId>("none");
+  const [framePreviews, setFramePreviews] = useState<Record<FrameId, string> | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [saved, setSaved] = useState<Memory | null>(null);
@@ -48,6 +50,23 @@ export function UploadMemoryForm() {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
     };
   }, [previewUrl]);
+
+  // The guest's photo in every frame (a stand-in photo until they choose one).
+  useEffect(() => {
+    let cancelled = false;
+    let made: Record<FrameId, string> | null = null;
+    renderFramePreviews(file, 900)
+      .then((urls) => {
+        if (cancelled) return Object.values(urls).forEach((url) => URL.revokeObjectURL(url));
+        made = urls;
+        setFramePreviews(urls);
+      })
+      .catch(() => setFramePreviews(null)); // previews are a nicety; the frame is still applied when sharing
+    return () => {
+      cancelled = true;
+      if (made) Object.values(made).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [file]);
 
   function acceptFile(next: File | undefined) {
     if (!next) return;
@@ -88,12 +107,13 @@ export function UploadMemoryForm() {
     setStatus("saving");
     setSubmitError(null);
     try {
-      const { dataUrl, width, height } = await prepareImageForDemo(file);
+      // Draw the chosen frame onto the photo first, so the album shows it.
+      const photo = frame === "none" ? file : new File([(await preparePhoto(file, frame)).full], "framed.jpg", { type: "image/jpeg" });
+      const { dataUrl, width, height } = await prepareImageForDemo(photo);
       const memory = demoActions.addMemory({
         image: { src: dataUrl, width, height, alt: trimmed },
         caption: trimmed,
         guestName: guestName.trim(),
-        moment,
       });
       setSaved(memory);
       setStatus("success");
@@ -109,7 +129,7 @@ export function UploadMemoryForm() {
     setPreviewUrl(null);
     setCaption("");
     setGuestName("");
-    setMoment("candid");
+    setFrame("none");
     setSaved(null);
     setStatus("idle");
     setFileError(null);
@@ -219,7 +239,11 @@ export function UploadMemoryForm() {
                     <div className="relative flex max-h-[60vh] justify-center bg-paper">
                       {/* Object URLs can't go through the image optimiser. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={previewUrl} alt="Preview of your selected photo" className="max-h-[60vh] w-auto object-contain" />
+                      <img
+                        src={frame !== "none" && framePreviews ? framePreviews[frame] : previewUrl}
+                        alt={frame === "none" ? "Preview of your selected photo" : `Preview of your photo in the ${FRAMES.find((f) => f.id === frame)?.name} frame`}
+                        className="max-h-[60vh] w-auto object-contain"
+                      />
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3">
                       <p className="min-w-0 truncate text-sm text-muted">
@@ -257,6 +281,50 @@ export function UploadMemoryForm() {
                   <AlertCircle className="size-4 shrink-0" aria-hidden /> {fileError}
                 </p>
               )}
+            </fieldset>
+
+            <fieldset>
+              <legend id={ids.frame} className="font-bold text-burgundy">
+                Choose a frame
+              </legend>
+              <p className="mt-1 text-sm text-muted">
+                {file ? "Your photo is shown in each frame." : "Pick one now or after you add your photo."}
+              </p>
+              <div className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+                {FRAMES.map((option) => {
+                  const selected = option.id === frame;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setFrame(option.id)}
+                      className={`flex cursor-pointer flex-col items-center gap-1.5 rounded-2xl p-1.5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rosewood ${
+                        selected ? "bg-card ring-2 ring-rosewood" : "hover:bg-card/70"
+                      }`}
+                    >
+                      <span className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl bg-petal/50">
+                        {framePreviews ? (
+                          // Canvas previews (object URLs) can't go through the image optimiser.
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={framePreviews[option.id]} alt="" className="max-h-full max-w-full object-contain" />
+                        ) : (
+                          <Loader2 className="size-4 animate-spin text-rosewood" aria-hidden />
+                        )}
+                        {selected && (
+                          <span className="absolute right-1 top-1 inline-flex size-5 items-center justify-center rounded-full bg-burgundy text-ivory">
+                            <Check className="size-3" aria-hidden />
+                          </span>
+                        )}
+                      </span>
+                      <span className="text-center text-xs font-bold leading-tight text-burgundy">{option.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-2.5 text-sm text-muted" aria-live="polite">
+                {FRAMES.find((option) => option.id === frame)?.hint}
+              </p>
             </fieldset>
 
             <div>
@@ -303,26 +371,6 @@ export function UploadMemoryForm() {
                   <AlertCircle className="size-4 shrink-0" aria-hidden /> {captionError}
                 </p>
               )}
-            </div>
-
-            <div>
-              <div>
-                <label htmlFor={ids.moment} className="font-bold text-burgundy">
-                  Which moment?
-                </label>
-                <select
-                  id={ids.moment}
-                  value={moment}
-                  onChange={(e) => setMoment(e.target.value as MemoryMoment)}
-                  className="mt-2 h-12 w-full rounded-xl border border-line bg-card px-4 text-base text-burgundy focus:border-rosewood focus:outline-none focus:ring-2 focus:ring-rosewood/20"
-                >
-                  {Object.entries(MOMENT_LABELS).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
             </div>
 
             {submitError && (

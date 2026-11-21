@@ -13,7 +13,7 @@
 import { useSyncExternalStore } from "react";
 import { DEFAULT_DESIGN, getPalette } from "./event-design";
 import { DEMO_CREDENTIALS, DEMO_EVENT, DEMO_SETTINGS, SEED_MEMORIES } from "./mock-data";
-import type { EventDetails, GallerySettings, ImageAsset, Memory, MemoryMoment } from "./types";
+import type { EventDetails, GallerySettings, ImageAsset, Memory } from "./types";
 
 export interface DemoState {
   event: EventDetails;
@@ -155,7 +155,6 @@ export interface NewMemoryInput {
   image: ImageAsset;
   caption: string;
   guestName?: string;
-  moment: MemoryMoment;
 }
 
 export const demoActions = {
@@ -166,7 +165,6 @@ export const demoActions = {
       image: input.image,
       caption: input.caption,
       guestName: input.guestName || undefined,
-      moment: input.moment,
       createdAt: new Date().toISOString(),
       likes: 0,
       hidden: false,

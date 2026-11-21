@@ -5,7 +5,6 @@ import type { TemplateId } from "./event-design";
 
 export type EventCategory = "wedding" | "annual-dinner" | "birthday" | "special-event";
 
-export type MemoryMoment = "ceremony" | "reception" | "portraits" | "candid" | "details";
 
 export interface ImageAsset {
   src: string;
@@ -39,7 +38,6 @@ export interface Memory {
   image: ImageAsset;
   caption: string;
   guestName?: string;
-  moment: MemoryMoment;
   /** ISO timestamp. */
   createdAt: string;
   likes: number;

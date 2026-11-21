@@ -8,7 +8,7 @@
 //   4. ask the server to record the memories.
 // The server re-checks everything in steps 2 and 4; nothing here is trusted.
 
-import { drawFramed, samplePhoto, FRAMES, type FrameDetails, type FrameId, type FrameSource } from "./frames";
+import { drawFramed, samplePhoto, FRAMES, type FrameId, type FrameSource } from "./frames";
 import type { UploadSlotsResponse } from "./types";
 
 const FULL_EDGE = 2560;
@@ -89,14 +89,13 @@ function render(image: FrameSource, maxEdge: number, quality: number): Promise<{
 export async function preparePhoto(
   file: File,
   frame: FrameId = "none",
-  details?: FrameDetails,
   flip = false,
 ): Promise<PreparedPhoto> {
   const image = await decode(file);
   try {
     let source: FrameSource = flip ? mirror(image) : image;
-    if (frame !== "none" && details) {
-      const framed = await drawFramed(source, frame, FULL_EDGE, details);
+    if (frame !== "none") {
+      const framed = await drawFramed(source, frame, FULL_EDGE);
       source = { source: framed, width: framed.width, height: framed.height };
     }
     let full = await render(source, FULL_EDGE, 0.86);
@@ -114,7 +113,6 @@ export async function preparePhoto(
  */
 export async function renderFramePreviews(
   file: File | null,
-  details: FrameDetails,
   edge = 420,
   flip = false,
 ): Promise<Record<FrameId, string>> {
@@ -123,7 +121,7 @@ export async function renderFramePreviews(
     const photo = file && flip ? mirror(image) : image;
     const entries = await Promise.all(
       FRAMES.map(async ({ id }) => {
-        const canvas = await drawFramed(photo, id, edge, details);
+        const canvas = await drawFramed(photo, id, edge);
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
         if (!blob) throw new Error("We couldn't preview the frames.");
         return [id, URL.createObjectURL(blob)] as const;
@@ -192,7 +190,6 @@ export async function submitMemories(
     guestName: string;
     caption: string;
     frame?: FrameId;
-    frameDetails?: FrameDetails;
     /** Per photo: flip left to right before framing. */
     flips?: boolean[];
   },
@@ -204,7 +201,7 @@ export async function submitMemories(
   const prepared: PreparedPhoto[] = [];
   for (const [i, file] of files.entries()) {
     signal?.throwIfAborted();
-    prepared.push(await preparePhoto(file, input.frame, input.frameDetails, input.flips?.[i] ?? false));
+    prepared.push(await preparePhoto(file, input.frame, input.flips?.[i] ?? false));
     onProgress({ phase: "preparing", fraction: ((i + 1) / files.length) * 0.1 });
   }
 
