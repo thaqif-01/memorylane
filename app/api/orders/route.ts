@@ -19,7 +19,8 @@ const SEND_FAILED = `We couldn't send your booking request just now. Please try 
  * entitlement per package, QR card size, reference images. Prices come from
  * lib/pricing.ts and lib/add-ons.ts, never from the browser; enquiry-based
  * services are listed but never priced.
- * Success is returned only after Resend accepts the internal order email.
+ * Success is returned only after the mail service (Gmail or Resend, see
+ * lib/orders/send-email.ts) accepts the internal order email.
  */
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return jsonError("Please send your request from the Evermory order page.", 403);
@@ -113,7 +114,7 @@ export async function POST(request: Request) {
     idempotencyKey: `order-${reference}`,
   });
   if (!sent.ok) {
-    // Status and Resend's error only: no customer details in the logs.
+    // Status and the mail service's error only: no customer details in the logs.
     console.error(`[orders] Order email rejected: ${sent.status} ${sent.code}: ${sent.message.slice(0, 200)}`);
     return jsonError(SEND_FAILED, 502);
   }
