@@ -39,7 +39,7 @@ export interface OrderDetails {
   templateId: TemplateId | "";
   paletteId: string;
   // Step 4: add-ons
-  /** Paid (RM49) with Essential and Memories, free with Signature. */
+  /** Paid add-on with Essential and Memories, free with Signature. */
   customDesign: boolean;
   designDescription: string;
   designColors: string;
@@ -47,7 +47,7 @@ export interface OrderDetails {
   designNotes: string;
   /** Essential only: add 100 physical A7 QR cards (RM30). Memories and Signature include them. */
   qrCards: boolean;
-  /** RM49 with Essential and Memories, free with Signature. */
+  /** Paid add-on with Essential and Memories, free with Signature. */
   invitationRsvp: boolean;
   rsvpNotes: string;
   // Step 5: review

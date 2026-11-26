@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AddOnsSection } from "@/components/marketing/add-ons";
+import { getAddOn, type AddOnId } from "@/lib/add-ons";
+import { rm } from "@/lib/pricing";
+
+const price = (id: AddOnId) => rm(getAddOn(id).price ?? 0);
 
 export const metadata: Metadata = {
   title: "Add-ons",
   description:
-    "Physical QR Cards (RM30, included with Memories and Signature), Custom Design (RM49, included with Signature) and Digital Invitation with RSVP / Wish (RM49, included with Signature).",
+    `Physical QR Cards (${price("qr-cards")}, included with Memories and Signature), Custom Design (${price("custom-design")}, included with Signature) and Digital Invitation with RSVP / Wish (${price("invitation-rsvp")}, included with Signature).`,
 };
 
 export default function AddOnsPage() {

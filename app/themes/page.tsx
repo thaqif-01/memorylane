@@ -5,11 +5,15 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TemplateGrid } from "@/components/marketing/template-grid";
 import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
+import { getAddOn } from "@/lib/add-ons";
+import { rm } from "@/lib/pricing";
+
+const CUSTOM_DESIGN_PRICE = rm(getAddOn("custom-design").price ?? 0);
 
 export const metadata: Metadata = {
   title: "Templates",
   description:
-    "Botanical, Modern and Joyful: three general-purpose templates, each with five curated color palettes. Any template suits any event. Custom Design available from RM49, free with Signature.",
+    `Botanical, Modern and Joyful: three general-purpose templates, each with five curated color palettes. Any template suits any event. Custom Design available from ${CUSTOM_DESIGN_PRICE}, free with Signature.`,
 };
 
 export default function ThemesPage() {
@@ -31,7 +35,7 @@ export default function ThemesPage() {
             <TemplateGrid />
           </div>
           <p className="mt-14 border-t border-line pt-8 text-ink">
-            Want something of your own? <strong className="font-semibold text-burgundy">Custom Design</strong> is RM49 with Essential or Memories, and
+            Want something of your own? <strong className="font-semibold text-burgundy">Custom Design</strong> is {CUSTOM_DESIGN_PRICE} with Essential or Memories, and
             free with Signature.{" "}
             <Link href="/add-ons#addon-custom-design" className="inline-flex items-center gap-1 font-semibold text-burgundy underline underline-offset-4">
               How Custom Design works <ArrowRight className="size-4" aria-hidden />

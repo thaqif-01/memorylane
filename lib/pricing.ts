@@ -56,7 +56,7 @@ export const PACKAGES: Package[] = [
   {
     id: "essential",
     name: "Essential",
-    price: 79,
+    price: 69,
     regularPrice: 129,
     summary: "A photo guestbook for intimate events.",
     media: { allowance: "Up to 500 photos", video: "Photo-only uploads" },
@@ -78,7 +78,7 @@ export const PACKAGES: Package[] = [
   {
     id: "memories",
     name: "Memories",
-    price: 149,
+    price: 139,
     regularPrice: 199,
     summary: "Photos and short videos, with printed QR cards.",
     recommended: true,
@@ -107,7 +107,7 @@ export const PACKAGES: Package[] = [
   {
     id: "signature",
     name: "Signature",
-    price: 229,
+    price: 219,
     regularPrice: 299,
     summary: "Your event. Your vision. Your own custom-designed guestbook.",
     premium: true,
@@ -184,7 +184,7 @@ export interface PriceLine {
 
 export interface PriceBreakdown {
   packagePrice: number;
-  /** Paid add-ons with a fixed price (QR cards RM30, Custom Design RM49, Digital Invitation RM49). */
+  /** Paid add-ons with a fixed price (QR cards, Custom Design, Digital Invitation; prices in lib/add-ons.ts). */
   fixed: (PriceLine & { price: number })[];
   /** Benefits the package includes at no charge (QR cards, free Custom Design, free Digital Invitation). */
   included: PriceLine[];
@@ -232,7 +232,7 @@ export function calculateTotal(pkg: Package, choices: AddOnChoices): PriceBreakd
 
 export const ENQUIRY_TOTAL_NOTE = "Your final total may be confirmed by our team depending on selected enquiry-based add-ons.";
 
-/** Custom Design price for this package: 49 for Essential and Memories, 0 (included) for Signature. */
+/** Custom Design price for this package: the add-on price for Essential and Memories, 0 (included) for Signature. */
 export function customDesignPrice(pkg: Package): number {
   return availabilityFor("custom-design", pkg.id) === "included" ? 0 : (getAddOn("custom-design").price ?? 0);
 }

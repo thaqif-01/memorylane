@@ -127,7 +127,7 @@ function customDesignSection({ details: d, pkg, attachmentNames }: OrderEmailInp
   return {
     title: "Custom Design",
     rows: [
-      row("Status", free ? `Included free with ${pkg.name}` : "Paid add-on, RM49"),
+      row("Status", free ? `Included free with ${pkg.name}` : `Paid add-on, ${rm(getAddOn("custom-design").price ?? 0)}`),
       row("Design description", d.designDescription),
       row("Preferred colors", d.designColors || "—"),
       row("Decorative preferences", d.designDecor || "—"),

@@ -85,7 +85,7 @@ export const ADD_ONS: AddOn[] = [
     id: "custom-design",
     name: "Custom Design",
     description: "Give your event a more personal touch with a design inspired by your ideas, colors and story.",
-    price: 49,
+    price: 39,
     availability: { essential: "optional", memories: "optional", signature: "included" },
     details: [
       "Personalised visual direction",
@@ -101,7 +101,7 @@ export const ADD_ONS: AddOn[] = [
     id: "invitation-rsvp",
     name: "Digital Invitation",
     description: "Share a beautifully designed digital invitation with interactive features that make it easy for guests to explore your event and respond.",
-    price: 49,
+    price: 39,
     availability: { essential: "optional", memories: "optional", signature: "included" },
     details: [...INVITATION_FEATURES.map((f) => f.label), "Can request your own design"],
     selectedNote: "Our team will contact you to discuss your invitation design, features and RSVP / Wish questions.",
