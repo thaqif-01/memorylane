@@ -1,6 +1,7 @@
 "use client";
 
 import { Camera, Check, FlipHorizontal2, ImagePlus, Loader2, Lock, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { createContext, use, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { isFrontCameraPhoto } from "@/lib/events/exif";
@@ -9,6 +10,9 @@ import { CAPTION_MAX, GUEST_NAME_MAX, MAX_PHOTOS_PER_SUBMISSION } from "@/lib/ev
 import { renderFramePreviews, submitMemories, type SubmitProgress } from "@/lib/events/upload-client";
 import { ACCEPT_ATTRIBUTE, validateImageFile } from "@/lib/image-utils";
 import { Floral } from "./floral";
+
+// The live film camera is only loaded when a guest taps "Take a photo".
+const LiveCamera = dynamic(() => import("@/components/camera/live-camera").then((m) => m.LiveCamera), { ssr: false });
 
 // "Share Your Memories": one dialog per page, opened from any button on it.
 // Mobile first: full screen on phones, a centred sheet on larger screens.
@@ -152,6 +156,7 @@ function ShareDialog({
   const [done, setDone] = useState<number | null>(null);
   const [frame, setFrame] = useState<FrameId>("none");
   const [previews, setPreviews] = useState<Record<FrameId, string> | null>(null);
+  const [cameraOpen, setCameraOpen] = useState(false);
   const busy = progress !== null;
 
   // Frame previews use the guest's first photo, or a stand-in until they pick one.
@@ -218,7 +223,7 @@ function ShareDialog({
    * opposite way round from the mirrored camera screen, so front-camera shots
    * start flipped to match what the guest saw. Gallery photos stay as they are.
    */
-  async function addFiles(list: FileList | null, fromCamera = false) {
+  async function addFiles(list: FileList | File[] | null, fromCamera = false) {
     if (!list || list.length === 0) return;
     const files = Array.from(list);
     const room = MAX_PHOTOS_PER_SUBMISSION - picked.length;
@@ -358,7 +363,7 @@ function ShareDialog({
                     </button>
                     <button
                       type="button"
-                      onClick={() => cameraInput.current?.click()}
+                      onClick={() => setCameraOpen(true)}
                       className="flex min-h-24 flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-bb-soft bg-white px-3 py-4 text-center font-bold text-bb-ink transition-colors hover:border-bb-slate hover:bg-bb-sky/40"
                     >
                       <Camera className="size-6 text-bb-slate" aria-hidden />
@@ -537,6 +542,16 @@ function ShareDialog({
             </form>
           )}
         </div>
+      )}
+
+      {cameraOpen && (
+        <LiveCamera
+          onClose={() => setCameraOpen(false)}
+          // Already the way the guest saw it on screen, so it needs no selfie flip.
+          onCapture={(file) => void addFiles([file])}
+          // If a live camera isn't possible, open the phone's own camera app instead.
+          onFallback={() => cameraInput.current?.click()}
+        />
       )}
     </dialog>
   );

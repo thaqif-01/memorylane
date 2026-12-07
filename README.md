@@ -170,6 +170,27 @@ never overwrites existing files unless you pass `--force`.
 This table describes the sample demo only. Real customer events use Supabase
 (see above) and share none of this simulated state.
 
+## Live film camera
+
+"Take a photo" on the guest upload page (demo and real events) opens a
+full-screen camera that shows the phone's camera live with a film look applied.
+The guest picks a look, optionally keeps the orange date stamp, takes the shot,
+then retakes or uses it. The result is an ordinary JPEG, so it goes through the
+same frame picker and upload path as any other photo.
+
+| File | What it does |
+| --- | --- |
+| `lib/camera/filters.ts` | The looks (Sunday Film, Golden Hour, Soft Rose, Flash Roll, Mono Grain, Midnight, plus Original) as plain numbers. Add or tune a look here. |
+| `lib/camera/renderer.ts` | The WebGL shader that draws the live picture and the saved photo, so they match. |
+| `lib/camera/date-stamp.ts` | The seven-segment date stamp. |
+| `components/camera/live-camera.tsx` | The camera screen: permission handling, look picker, shutter, review. |
+
+Everything runs in the browser; video is never recorded or uploaded, only the
+photo a guest chooses to share. The camera needs HTTPS (or localhost). When it
+is denied, busy, missing, or blocked by an in-app browser, the screen offers
+"Use my phone's camera", which opens the phone's own camera app as before. The
+camera code is loaded only when a guest taps the button.
+
 ## Customer events (Supabase)
 
 Every customer event (`thaqif-aina`, later `daniel-aishah`, `akmal-sarah`, …)

@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertCircle, ArrowLeft, Camera, Check, CheckCircle2, ImagePlus, Images, Loader2, Lock, RefreshCw } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type DragEvent, type FormEvent } from "react";
@@ -19,6 +20,9 @@ import {
 import { FRAMES, type FrameId } from "@/lib/events/frames";
 import { preparePhoto, renderFramePreviews } from "@/lib/events/upload-client";
 import type { Memory } from "@/lib/types";
+
+// The live film camera is only loaded when a guest taps "Take a photo".
+const LiveCamera = dynamic(() => import("@/components/camera/live-camera").then((m) => m.LiveCamera), { ssr: false });
 
 const CAPTION_LIMIT = 280;
 const NAME_LIMIT = 60;
@@ -43,6 +47,7 @@ export function UploadMemoryForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [saved, setSaved] = useState<Memory | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
 
   // Release the previous preview URL whenever it changes or the form unmounts.
   useEffect(() => {
@@ -249,9 +254,14 @@ export function UploadMemoryForm() {
                       <p className="min-w-0 truncate text-sm text-muted">
                         {file.name} · {formatBytes(file.size)}
                       </p>
-                      <Button variant="ghost" size="sm" onClick={() => libraryInput.current?.click()}>
-                        <RefreshCw className="size-4" aria-hidden /> Change photo
-                      </Button>
+                      <div className="flex items-center gap-1">
+                        <Button variant="ghost" size="sm" onClick={() => setCameraOpen(true)}>
+                          <Camera className="size-4" aria-hidden /> Retake
+                        </Button>
+                        <Button variant="ghost" size="sm" onClick={() => libraryInput.current?.click()}>
+                          <RefreshCw className="size-4" aria-hidden /> Change photo
+                        </Button>
+                      </div>
                     </div>
                   </div>
                 ) : (
@@ -265,14 +275,14 @@ export function UploadMemoryForm() {
                       <span className="hidden sm:inline"> · or drag a photo here</span>
                     </p>
                     <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-                      <Button onClick={() => cameraInput.current?.click()} aria-describedby={ids.photo}>
+                      <Button onClick={() => setCameraOpen(true)} aria-describedby={ids.photo}>
                         <Camera className="size-4" aria-hidden /> Take a photo
                       </Button>
                       <Button variant="secondary" onClick={() => libraryInput.current?.click()} aria-describedby={ids.photo}>
                         <Images className="size-4" aria-hidden /> Choose from device
                       </Button>
                     </div>
-                    <p className="mt-4 text-xs text-muted">&ldquo;Take a photo&rdquo; opens your camera on most phones.</p>
+                    <p className="mt-4 text-xs text-muted">&ldquo;Take a photo&rdquo; opens a live film camera with looks and a date stamp.</p>
                   </div>
                 )}
               </div>
@@ -393,6 +403,15 @@ export function UploadMemoryForm() {
           </form>
         )}
       </main>
+
+      {cameraOpen && (
+        <LiveCamera
+          onClose={() => setCameraOpen(false)}
+          onCapture={acceptFile}
+          // If a live camera isn't possible, open the phone's own camera app instead.
+          onFallback={() => cameraInput.current?.click()}
+        />
+      )}
     </div>
   );
 }
